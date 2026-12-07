@@ -1,0 +1,407 @@
+# Architecture
+
+How the weather-aware truck routing app is built, and why. The brief is the spec: where it is ambiguous, the decision is recorded in §6 and pinned by a named test.
+
+**Contents**
+1. System context
+2. Request flow
+3. Backend
+4. Frontend
+5. Domain model
+6. Decisions
+7. Quality
+
+---
+
+## 1. System context
+
+```mermaid
+flowchart LR
+  subgraph Browser["Browser: React, MapLibre, deck.gl"]
+    UI[App]
+  end
+  UI -->|static assets| CDN[Vercel CDN]
+  UI -->|"/api/* (rewrite, same origin)"| API[Django + DRF on Render]
+  UI -->|weather, free mode| OM[Open-Meteo]
+  UI -->|map tiles| OFM[OpenFreeMap]
+  API --> TT[TomTom routing + search]
+  API --> OSRM[OSRM, routing fallback]
+  API --> PH[Photon / Nominatim]
+  API --> NWS[National Weather Service, fallback]
+  API -->|paid mode only| OMP[Open-Meteo customer API]
+  API --> R[(Redis cache)]
+```
+
+- The UI is a static build on Vercel's CDN, so it loads instantly even while the API is cold. Vercel rewrites `/api/*` to the Render service, so there is no CORS between the app and its API.
+- The API holds every rule: routing, checkpoints, schedules, risk, ranking. API keys stay on the server.
+- **There is no database.** Plans, routes, forecasts and place lookups are cached in Redis (LocMem when Redis is absent). Nothing needs to outlive its cache entry.
+
+**Why the browser fetches the weather.** Open-Meteo's free tier is limited per IP (10,000 calls a day). Hosted services share outbound IPs, and a shared IP can hit the daily limit before this app makes a single call. Open-Meteo allows cross-origin `POST` from any origin, so in free mode each user's browser fetches the forecast with its own quota, and the server validates what comes back (§2). With `OPEN_METEO_API_KEY` set, the server fetches instead and the browser step disappears.
+
+## 2. Request flow
+
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant A as API
+  participant O as Open-Meteo
+  B->>A: POST /api/plan/prepare (trip)
+  A->>A: validate, route, time profile, checkpoints
+  A-->>B: routes, checkpoints, weather_request, prepare_id
+  B->>O: POST forecast batches (≤ 200 points each, parallel)
+  O-->>B: hourly series + hourly_units
+  B->>A: POST /api/plan/evaluate (prepare_id, weather)
+  A->>A: validate weather, schedule, hour selection, risk, coverage, ranking
+  A-->>B: ranked plan
+```
+
+- **Paid mode:** `prepare` fetches the weather itself and returns the finished plan in one call. The frontend handles both modes.
+- **Rate limited:** if the browser gets a 429, it calls `evaluate` with `weather: null`. The server falls back to NWS for checkpoints, and anything still missing becomes `Unknown`.
+- **Heatmap:** the same two-phase shape (`/api/heatmap/prepare`, browser fetch, `/api/heatmap/evaluate`), requested after the plan renders so it never blocks the routes.
+
+**Pipeline steps:**
+1. **Validate** the input (§5.1). Hash it; a plan for the same input in the last 10 min is returned from cache.
+2. **Routes.** TomTom truck routing with up to 5 alternatives.
+   - Near-duplicates are removed: two routes are duplicates when ≥ 90 % of the shorter route's 1 mi samples lie within 500 m of the other.
+   - With fewer than 3 left, detours are requested in parallel through via-points at ±10 % and ±20 % of the trip length, perpendicular to the route at its midpoint. Anything over 1.6× the fastest route's length is dropped.
+   - OSRM is the fallback when no TomTom key is set; its durations are scaled to the 65 mph cap.
+3. **Time profile** per route: cumulative distance → cumulative driving seconds, from TomTom guidance, or proportional to distance when unavailable.
+4. **Checkpoints** at the chosen interval, each with road bearing, local time zone and covered miles.
+5. **Weather** per checkpoint, snapped to a 0.05° lattice and de-duplicated across routes. Conversion follows the response's `hourly_units`.
+6. **Schedule:** continuous driving, then the hours-of-service baseline, then the rest planner. ETAs come from the schedule, then hour selection, risk, coverage and metrics.
+7. **Ranking:** order, recommendation, the "why", advisories and notices.
+8. **Response:** geometry simplified with Douglas–Peucker (≤ 1,500 points, 5 decimals), checkpoints, the stop timeline, metrics, and `meta` with per-stage timings, data sources and fallback flags. Each plan writes one structured log line.
+
+## 3. Backend
+
+### 3.1 Layout
+
+**All backend logic lives in `services/`.** URLs only map paths to views. Views only parse the request, call one service function and return its result. Serializers only describe shapes.
+
+```
+backend/
+  config/                 settings (env-driven, validated at startup), root urls, wsgi
+  api/                    CONTROLLERS ONLY, no business logic
+    urls.py               URL → view mapping
+    views/                one thin view per endpoint (≤ 15 lines, calls exactly one service)
+    serializers/          request/response shape only
+    errors.py             typed service exceptions → HTTP error envelope
+    throttles.py
+  services/               ALL LOGIC
+    domain/               pure: no Django, no I/O, mypy --strict, 100 % covered
+      rules.py  hos_rules.py  units.py  geo.py  risk.py  advisories.py  coverage.py
+      hour_selection.py  schedule.py  hos.py  rest_planner.py  ranking.py  types.py
+    routing/              protocol.py  tomtom.py  osrm.py  alternatives.py (dedupe, detours, cap)
+    weather/              protocol.py  openmeteo.py  nws.py  scenario.py  lattice.py  validation.py
+    places/               protocol.py  photon.py  nominatim.py  tomtom_search.py  timezones.py
+    planning/             validation.py  prepare.py  evaluate.py  heatmap.py  scenarios.py
+    infra/                http.py  cache.py  quotas.py  logging.py  errors.py
+  tests/                  mirrors services/; API tests; test_architecture.py
+```
+
+### 3.2 Layering rules
+
+Enforced in CI by `import-linter` contracts and `tests/test_architecture.py`.
+
+| Layer | May import | Must not import |
+|---|---|---|
+| `api` | public functions of `services.planning`, `services.places`, `services.infra.errors` | anything else in `services` |
+| `services.*` | each other, as below | `api`, `rest_framework`, `django.http` |
+| `services.domain` | the standard library and itself | Django, I/O, providers |
+| `services.routing`, `.weather`, `.places` | `domain`, `infra` | `planning` |
+| `services.planning` | everything in `services` | `api` |
+
+The architecture test also parses every view with `ast` and fails if a view body exceeds 15 lines or calls anything other than one `services.*` function.
+
+### 3.3 Providers and outbound HTTP
+
+- Each provider family has a `Protocol` (`routing/protocol.py`, `weather/protocol.py`, `places/protocol.py`). Implementations are injected, so tests run on recorded fixtures and never touch the network.
+- `ScenarioWeatherProvider` serves the simulated storms used by the demo scenarios; it needs no keys and no network.
+- Every outbound call goes through `infra/http.py`: a timeout, retries with jitter, `Retry-After` honoured, and mapping to the typed errors in §3.4.
+- TomTom: `travelMode=truck`, `vehicleWeight` (gross, kg), `vehicleMaxSpeed=105` km/h (≈ 65 mph), `maxAlternatives=5`, `departAt`, `traffic=true`.
+- Open-Meteo: `best_match` model, `POST` bodies of ≤ 200 locations, `wind_speed_unit=mph`, `precipitation_unit=inch`, `timezone=GMT`, a per-request `forecast_days` (departure + trip with stops + 48 h, capped at 14). Variables: `wind_speed_10m, wind_gusts_10m, wind_direction_10m, rain, showers, snowfall, temperature_2m`.
+- NWS: checkpoints only. Its rain and snow are 6-hour totals, labelled "6-hour average" in the UI.
+- Places: Photon filtered to places and biased to the US, labelled "City, ST"; Nominatim as fallback; TomTom Search when a key is set. Time zones come from `timezonefinder`, offline.
+
+### 3.4 Endpoints and errors
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /api/plan/prepare` | routes, checkpoints, weather request (or the full plan in paid mode) |
+| `POST /api/plan/evaluate` | score a prepared plan with browser-supplied weather |
+| `POST /api/heatmap/prepare`, `POST /api/heatmap/evaluate` | corridor heatmap, 49 hourly frames |
+| `GET /api/places/suggest?q=` | up to 8 place suggestions with coordinates and time zone |
+| `GET /api/scenarios`, `POST /api/plan` with `scenario` | deterministic simulated scenarios |
+| `GET /api/health`, `/api/schema`, `/api/docs` | health, OpenAPI schema, Swagger UI |
+
+Heatmap: lattice points within 25 mi of any route, spacing adapted to keep ≤ 300 points, 49 hourly frames from the departure hour, returned as flat arrays (`level` int8 with −1 for no data, plus quantised wind, rain and snow).
+
+Every error uses one envelope: `{"error": {"code", "message", "details"}}`.
+
+| Code | HTTP |
+|---|---|
+| `VALIDATION_ERROR` | 400 |
+| `NO_ROUTE` | 422 |
+| `FORECAST_OUT_OF_RANGE` | 422 |
+| `RATE_LIMITED` | 429, with `Retry-After` |
+| `UPSTREAM_ERROR` | 502 |
+| `UPSTREAM_TIMEOUT` | 504 |
+
+### 3.5 Caching, quotas and throttles
+
+| Cache | TTL |
+|---|---|
+| Plan (by input hash) | 10 min |
+| Routes | 15 min |
+| Forecast series, per lattice cell | 60 min |
+| Place suggestions | 1 h |
+
+Changing the sampling interval re-scores cached routes without calling the routing API again.
+
+**Weather quota per new trip** (1,000 mi, 25 mi interval):
+
+| Item | Calls |
+|---|---|
+| Checkpoints for 3 routes, after lattice de-duplication | about 110 |
+| Heatmap | ≤ 300 |
+| **Total** | **about 410** |
+
+- Free mode: each user's own 10,000 a day, about 24 new trips per user per day. Repeats cost nothing.
+- Paid mode (`OPEN_METEO_API_KEY`, 1M calls a month): about 2,400 new trips a month.
+- The UI shows the remaining quota from Open-Meteo's `X-RateLimit-Remaining` header.
+
+**Throttles** (per IP): plan and heatmap 30 an hour, suggest 300 an hour. A daily TomTom ceiling (default 1,500) protects the free routing quota.
+
+**Latency budget:** p50 under 5 s on a cold cache for a 1,000 mi trip; under 300 ms cached.
+
+## 4. Frontend
+
+### 4.1 Layout and rules
+
+- **No `.tsx` file exceeds 100 lines** (ESLint `max-lines`, blank lines and comments excluded). Hooks and `.ts` modules are capped at 150.
+- Components only render and wire events. Behaviour lives in hooks; pure logic lives in `model/` and `lib/` and is tested without React.
+- deck.gl layers are built by factory functions in `.ts` files.
+- Only `api/hooks` may import the API client (`no-restricted-imports`). Components never call `fetch`.
+
+```
+frontend/src/
+  app/          App.tsx, Providers.tsx, ErrorBoundary.tsx, theme
+  api/          client.ts, schema.d.ts (generated by openapi-typescript), hooks/ (usePlan, useHeatmap, useSuggest)
+  weather/      openMeteoClient.ts: browser POST batches, rate-limit headers, abort
+  state/        timeStore.ts (slider hour, playing), selectionStore.ts (route, hovered checkpoint)
+  design/       tokens.css, riskTokens.ts, shields.ts, icons/, basemap/{light,dark}.json
+  features/
+    trip-form/  components/ (PlaceInput, DepartureField, LoadField, IntervalField, AdvancedHos, ExampleTrips)
+                hooks/ (usePlaceSearch, useTripForm)   model/ (validation.ts)
+    verdict/    components/ (Verdict, WhyThisRoute, RestPlanLine, EarliestSafeDeparture)   model/ (copy.ts)
+    compare/    components/ (RouteComparison, RouteRow, MilesByLevelBar, RiskStrip, ContinuousVsHosToggle)   model/
+    map/        components/ (MapView, Legend, LayerToggle, CheckpointTooltip)   hooks/ (useMapLayers, useLinkedHover)
+                layers/ (routes.ts, checkpoints.ts, stops.ts, trucks.ts, heatmap.ts, shields.ts)
+    time-dock/  components/ (TimeDock, TimeAxis, Slider, PlayButton, GanttRow, Playhead)   hooks/ (usePlayback)   model/ (timeScale.ts)
+    table/      components/ (CheckpointTable, CheckpointRow)
+    status/     components/ (Banner, Skeletons)   model/ (stateMessages.ts)
+  workers/      heatmap.worker.ts, renderFrame.ts
+  lib/          time.ts, geo.ts, format.ts
+```
+
+### 4.2 State
+
+- **Server state** lives in TanStack Query, keyed by trip hash. **UI state** lives in zustand. Neither is copied into the other.
+- `timeStore` holds the slider hour. Only the truck, heatmap and playhead layers subscribe to it, through zustand's transient `subscribe` outside React, so scrubbing never re-renders the panel.
+- API types are generated from the backend's OpenAPI schema; CI fails if the generated file is stale.
+
+### 4.3 Rendering performance
+
+| Metric | Budget |
+|---|---|
+| Initial JS (shell, gzip) | ≤ 180 KB; map, deck.gl and the worker load lazily |
+| LCP (desktop) | < 1.8 s |
+| CLS | < 0.02 |
+| INP | < 100 ms |
+| Slider scrub | 60 fps average, p95 frame < 20 ms, 0 network requests, 0 panel re-renders |
+| Plan data → first route paint | < 100 ms |
+| Heatmap data → first frame | < 300 ms |
+| Lighthouse | Performance ≥ 90, Accessibility 100, Best Practices 100, SEO ≥ 90 |
+
+How:
+- Static layers (routes, checkpoints, shields) never rebuild on a slider move; deck.gl `updateTriggers` are scoped to the time field.
+- Geometry is decoded once into `Float32Array` binary attributes, memoised by plan.
+- The worker renders heatmap frames and transfers `ImageBitmap`s (zero-copy); two `BitmapLayer`s alternate for a 150 ms crossfade. The current hour renders first, the rest in idle time.
+- Every marker is a GPU layer (a long trip at 10 mi has 840+ checkpoints).
+- Place search is debounced 200 ms and aborts the previous request. Plan requests are cancelled when the inputs change.
+- Fonts are preloaded; tiles use `preconnect`; skeleton and dock heights are fixed.
+
+### 4.4 Design system
+
+**Direction:** "road atlas meets weather radar", built on US highway signage. The map and the time dock carry the visual weight; the panel stays quiet.
+
+- **Type:** Overpass (Highway Gothic lineage), weights 400/600/800, self-hosted woff2, tabular numbers for times and miles. Scale 1.25 on a 16 px base: 28/34, 20/26, 16/24, 14/20, 12/16. Sentence case.
+- **Colour tokens:**
+
+| Token | Light | Dark |
+|---|---|---|
+| `surface` | `#ffffff` | `#1b1f23` |
+| `plane` | `#f2f4f5` | `#121518` |
+| `ink` | `#1c2126` | `#e8ecef` |
+| `ink-2` | `#58626b` | `#9aa4ad` |
+| `hairline` | `rgba(28,33,38,.12)` | `rgba(232,236,239,.12)` |
+| `accent` (interaction and recommendation only) | `#00684a` | `#3cc48f` |
+| `unknown` (with 45° hatch) | `#8a9299` | `#6f777e` |
+
+- **Risk encoding:** one hue, lightness changing in one direction, validated as an ordinal ramp in both themes. Dark mode has its own ramp where higher risk is brighter.
+
+| Level | Light | Dark | Shape | Map line |
+|---|---|---|---|---|
+| Low | `#f4a28c` | `#93403a` | small circle | thin solid |
+| Moderate | `#e8705a` | `#b9503f` | diamond | solid |
+| High | `#cf3f33` | `#dc6450` | diamond with "!" | thicker |
+| Severe | `#9e1f22` | `#f09482` | triangle | thickest |
+| No Travel | `#5e0d14` | `#fac9bd` | octagon | dashed + octagons |
+| Unknown | `#8a9299` | `#6f777e` | hollow circle | dotted grey |
+
+- **Rules:**
+  - Never colour alone: every risk mark has a shape and a text label.
+  - Text is set in `ink`, never in a risk colour.
+  - Low is transparent on the heatmap.
+  - All values come from `riskTokens.ts` and `tokens.css`; no raw hex or px in components.
+  - Forced colours and print fall back to shape and hatch.
+- **Not used:** cream backgrounds with a terracotta accent, black with acid green, identical rounded cards with grey shadows, gradient washes, all-caps eyebrow labels, meta strings joined with middle dots, arrows on buttons, monospace data labels, entrance animations on every section.
+- **Layout:** desktop has a 400 px trip panel, a full-bleed map and a time dock under the map (one time axis, the slider, one hours-of-service row per route and a playhead; scrubbing moves the heatmap, the trucks and the playhead together). Routes are compared in aligned rows, not cards. Under 768 px the panel becomes a bottom sheet with three snap points; 768–1023 px uses a drawer.
+- **Motion:** one orchestrated moment when a plan arrives (fit, routes draw in, verdict appears); everything else responds to the user. `prefers-reduced-motion` turns it off.
+- **Accessibility:** a full keyboard path, slider keys (arrows ±1 h, PageUp/PageDown ±6 h, Home/End, Space), a visible 2 px focus ring, an `aria-live` plan summary, a checkpoint table as the alternative to the map, targets ≥ 44 px (48 on touch), usable at 200 % zoom and 320 px width.
+
+## 5. Domain model
+
+### 5.1 Risk and load rules
+
+The brief's table, read literally:
+
+| | Low | Moderate | High | Severe | No Travel |
+|---|---|---|---|---|---|
+| Wind (mph) | < 25 | 25 ≤ w < 35 | 35 ≤ w < 45 | 45 ≤ w < 55 | ≥ 55 |
+| Rain (in/hr) | < 0.10 | 0.10 ≤ r < 0.25 | 0.25 ≤ r < 0.50 | 0.50 ≤ r ≤ 1.00 | > 1.00 |
+| Snow (in/hr) | < 0.5 | 0.5 ≤ s < 1.0 | 1.0 ≤ s < 2.0 | 2.0 ≤ s ≤ 3.0 | > 3.0 |
+
+- A value on a shared edge goes to the higher band, except where the brief writes a strict `>` for No Travel: 1.00 in/hr rain and 3.0 in/hr snow stay Severe.
+- **Load rules** apply to wind only, can only raise a level, and are strict (30,000 lb does not trigger; 30,001 lb does):
+  - wind ≥ 55 mph → No Travel for any load;
+  - 45 ≤ wind < 55 and load > 30,000 lb → No Travel;
+  - 35 ≤ wind < 45 and load > 40,000 lb → Severe.
+- **Load** is the cargo weight the driver enters, 0–50,000 lb. Routing receives the gross weight (cargo + a 35,000 lb tare) in kg. Cargo over 45,000 lb puts the truck over the 80,000 lb federal gross limit: the app warns and still plans.
+- **Checkpoint level** = the worst of load-adjusted wind, rain and snow. The condition that set it is shown as the cause.
+- **Inputs:** wind is sustained `wind_speed_10m`; rain is `rain + showers`; snow is `snowfall`.
+- **Hour selection:** instantaneous values (wind speed, direction, temperature) use the hour nearest the ETA. Totals and maxima (rain, showers, snowfall, gusts) use the hour ending at or after the ETA, because they describe the preceding hour.
+- **Unknown is never Low.** Missing data is grey, excluded from risk miles and the average, and counted as unassessed miles. A known No Travel stays No Travel even if other values are missing.
+
+### 5.2 Sampling and coverage
+
+- Interval of 10, 25 or 50 mi (default 25), the same for all routes. Origin and destination are always checkpoints.
+- Each checkpoint covers half the gap before it and half the gap after it, so covered miles add up to the route length exactly.
+- Departure: from now − 15 min to now + 5 days, entered in the origin's time zone. Times are UTC internally and shown in the local time of each point.
+
+### 5.3 Ranking
+
+Routes fall into three groups, ranked in this order:
+1. **assessed** routes;
+2. routes with **insufficient data** (more than 25 % of their miles unassessed), never recommended over an assessed route;
+3. **blocked** routes (any No Travel miles), never recommended.
+
+Within each group, in the brief's order:
+   1. fewest Severe miles (compared at 0.1 mi);
+   2. fewest High miles (0.1 mi);
+   3. lowest distance-weighted average risk, Low 0 to No Travel 4 (compared at 0.01);
+   4. shortest total trip time, including hours-of-service stops.
+
+- "Why this route" names the first criterion that separated the winner from each alternative, with both values.
+- When every route is blocked there is no recommendation: "Do not travel at this departure", plus the earliest departure (and rest plan) that unblocks a route.
+
+### 5.4 Hours of service
+
+All ETAs go through one interface, `Schedule.wallclock_at(mile) -> datetime`. `ContinuousDriving` comes first; `HosSchedule` replaces it without changing the rest of the pipeline, and the comparison view just runs the pipeline with both.
+
+`services/domain/hos.py` simulates the FMCSA property-carrying rules:
+- 11 h of driving within a 14 h on-duty window; breaks do not pause the window;
+- a 30 min break after 8 h of cumulative driving; on-duty time that isn't driving counts as the break;
+- a 10 h off-duty rest resets the 11 h and 14 h clocks;
+- the 70 h / 8-day cycle, with a 34 h restart when it runs out;
+- a 30 min fuel stop every 1,000 mi, which also counts as the break (a planning convention, not an FMCSA rule).
+
+Input: the route's time profile, the departure, the driver's starting state (optional: hours driven today, on-duty start, cycle hours used; default a fresh driver) and the rest plan. Output: a timeline of `DRIVE`, `BREAK_30`, `FUEL`, `REST_10` and `RESTART_34` events with start and end times and miles. Trips under about 8 h of driving are identical to continuous driving.
+
+**The adverse-driving extension (49 CFR §395.1(b)) is never planned for.** It covers conditions that were not known and could not reasonably be known at dispatch, and a forecast checked at dispatch is arguably knowable. This is our reading of the rule, not legal advice.
+
+### 5.5 Rest planning
+
+`services/domain/rest_planner.py` starts from "drive to the legal limit, then rest" and searches for a safer schedule per route:
+- each 10 h rest may start up to 6 h earlier (30 min steps) and be extended by 0, 1, 2, 3, 4 or 6 h;
+- the departure may be delayed by 0–12 h (1 h steps), only for the all-blocked case and the "leave later" suggestion;
+- each candidate re-times the checkpoints against the hourly series already fetched, so it costs no extra API calls;
+- the search is greedy, rest by rest, with the remaining rests following the baseline policy;
+- a change is accepted only if it is strictly safer by the ranking key, or equally safe and faster; ties prefer a rest location that is not High or worse during the rest.
+
+The output is the schedule, the baseline and the difference, e.g. "Rest at mile 412 near Laramie, WY from 18:30 to 06:30 (+2 h). The wind event passes overnight. Avoids 63 Severe miles. Adds 2 h." Ranking uses the optimised schedule by default; a toggle shows the baseline and continuous driving.
+
+### 5.6 Advisories
+
+Informational only: they never change a level or the ranking.
+
+| Advisory | Condition |
+|---|---|
+| Gusts | the gust-implied level is High or worse and higher than the sustained level |
+| Crosswind | wind × \|sin(wind direction − road bearing)\| ≥ 35 mph |
+| Freezing precipitation | temperature ≤ 32 °F with rain |
+| Light trailer | load < 10,000 lb and wind ≥ 35 mph (empty trailers blow over at lower winds than the brief's load rules cover) |
+| Low confidence | forecast lead time > 36 h |
+| Parked in severe weather | a rest location is High or worse during the rest |
+
+## 6. Decisions
+
+### 6.1 Interpretation of the brief
+
+| Question | Decision |
+|---|---|
+| Which band owns a shared edge (e.g. wind 35)? | The higher band |
+| Rain exactly 1.00 in/hr, snow exactly 3.0 in/hr | Severe: the brief writes `>` for No Travel |
+| Load rule at exactly 30,000 / 40,000 lb | Not triggered: the brief writes `>` |
+| What is "load weight"? | Cargo; gross = cargo + 35,000 lb tare for routing |
+| Gusts or sustained wind? | Sustained for the level; gusts as an advisory |
+| Where do No Travel routes rank? | Blocked, last, never recommended |
+| Missing weather | Unknown, never Low; > 25 % unassessed is insufficient data |
+| "Balancing risk and travel time" | The brief's strict order, plus a 1.6× detour cap instead of a risk tolerance |
+| Travel time | Includes legally required stops |
+| Which forecast hour? | Nearest hour for instantaneous values; hour ending at or after the ETA for totals |
+
+### 6.2 Technology
+
+| Choice | Over | Why |
+|---|---|---|
+| TomTom routing | HERE, Mapbox, OSRM only | Truck-aware, free tier without a card; behind an adapter so HERE can drop in |
+| Open-Meteo fetched by the browser | Server-side free tier, NWS as primary | Per-IP quota on shared hosting IPs; NWS gives only 6 h precipitation totals |
+| Server validates browser weather | Duplicating the rules in TypeScript | One implementation of the rules, tested once |
+| MapLibre + deck.gl | Leaflet | GPU rendering for hundreds of checkpoints and a 60 fps heatmap |
+| zustand for the slider | React state | Transient subscriptions keep the panel from re-rendering while scrubbing |
+| No database | Postgres | Nothing outlives its cache entry |
+| No forecast ensembles | GFS ensemble | ×31 quota cost; a lead-time badge shows confidence instead |
+| No live truck-stop lookup | Overpass | Rate limits and inconsistent tagging; rests sit at a mile marker near a named town |
+
+## 7. Quality
+
+**Backend** (pytest, hypothesis, respx, time-machine):
+- every band edge and load-rule edge from the brief as a named, parametrised test (wind 24.99/25/34.99/35/44.99/45/54.99/55; rain 0.0999/0.10/0.25/0.50/1.00/1.0001; snow 0.49/0.5/1.0/2.0/3.0/3.01; load 30,000/30,001 and 40,000/40,001);
+- properties: more wind or load never lowers a level; covered miles sum to the route length; hours-of-service limits are never exceeded;
+- hours of service, rest planning, ranking (each criterion deciding in turn), hour selection across time zones and DST, snowfall in inches and centimetres;
+- providers against recorded fixtures: de-duplication, detours and the cap, 429 → NWS, timeouts;
+- API: every error code, scenarios end to end, the plan cache, a valid OpenAPI schema.
+- `services/domain/`: mypy `--strict` and 100 % line + branch coverage; the backend overall ≥ 90 %.
+
+**Frontend** (Vitest, Testing Library, MSW): form validation, combobox keyboard navigation, every verdict outcome, the slider causing no fetch and no panel re-render, time-zone and DST formatting.
+
+**End to end** (Playwright): user flows, visual regression at 1440×900, 1024×768 and 390×844 in both themes, axe with 0 violations, a slider performance sweep written to `perf-report.json`, Lighthouse CI.
+
+**CI order:** lint → types → generated API types up to date → architecture rules → unit tests with coverage gates → build → Playwright → Lighthouse → Docker build.
+
+**Security:**
+- `DEBUG` off, explicit `ALLOWED_HOSTS` and `SECURE_*` headers in production.
+- Settings validated at startup; secrets only from the environment, never logged or returned.
+- Throttles and a request size limit.
+- Browser-supplied weather is untrusted input: its shape, value ranges and `hourly_units` are validated, and its points must match the ones the server asked for.
