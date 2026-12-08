@@ -24,24 +24,24 @@ const CIRCLE = "M12 6a6 6 0 1 1 0 12a6 6 0 1 1 0-12z";
 const DIAMOND = "M12 2.5l9.5 9.5-9.5 9.5-9.5-9.5z";
 
 export const RISK: Record<RiskKey, RiskToken> = {
-  low: { label: "Low", light: "#f4a28c", dark: "#93403a", shape: { path: CIRCLE } },
-  moderate: { label: "Moderate", light: "#e8705a", dark: "#b9503f", shape: { path: DIAMOND } },
+  low: { label: "Low", light: "#1d9a62", dark: "#3fcf8e", shape: { path: CIRCLE } },
+  moderate: { label: "Moderate", light: "#bd8100", dark: "#f2bd2c", shape: { path: DIAMOND } },
   high: {
     label: "High",
-    light: "#cf3f33",
-    dark: "#dc6450",
+    light: "#e4521a",
+    dark: "#ff8a4c",
     shape: { path: DIAMOND, mark: "M11 7h2v6.5h-2zM11 15h2v2h-2z" },
   },
   severe: {
     label: "Severe",
-    light: "#9e1f22",
-    dark: "#f09482",
+    light: "#b3202c",
+    dark: "#ff6b6b",
     shape: { path: "M12 2.5l10 18H2z" },
   },
   no_travel: {
     label: "No Travel",
-    light: "#5e0d14",
-    dark: "#fac9bd",
+    light: "#3a0a12",
+    dark: "#ffe3e3",
     shape: { path: "M8.4 3h7.2L21 8.4v7.2L15.6 21H8.4L3 15.6V8.4z" },
   },
   unknown: {
