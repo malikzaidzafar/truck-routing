@@ -1,0 +1,171 @@
+/* MapLibre sets position: relative on its container, so size it rather than place it. */
+.canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.legend {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  border: var(--line) solid var(--hairline);
+  border-radius: var(--radius-control);
+}
+
+.legendTitle {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-5);
+  line-height: var(--line-5);
+  font-weight: var(--weight-bold);
+}
+
+.legendList {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-5);
+  line-height: var(--line-5);
+}
+
+@media (max-width: 47.99rem) {
+  .legend {
+    top: var(--space-3);
+    bottom: auto;
+  }
+
+  .legendList {
+    grid-template-columns: repeat(3, auto);
+    column-gap: var(--space-3);
+  }
+}
+
+/* MapLibre's controls, on the theme's surfaces. */
+.canvas :global(.maplibregl-ctrl-group),
+.canvas :global(.maplibregl-ctrl.maplibregl-ctrl-attrib),
+.canvas :global(.maplibregl-ctrl-attrib.maplibregl-compact) {
+  background: var(--surface);
+  color: var(--ink-2);
+  box-shadow: none;
+  border: var(--line) solid var(--hairline);
+}
+
+.canvas :global(.maplibregl-ctrl-attrib a) {
+  color: var(--ink-2);
+}
+
+:global([data-theme="dark"]) .canvas :global(.maplibregl-ctrl-icon),
+:global([data-theme="dark"]) .canvas :global(.maplibregl-ctrl-attrib-button) {
+  filter: invert(1);
+}
+
+.tooltip {
+  --gap: var(--space-4);
+
+  position: absolute;
+  z-index: var(--layer-dock);
+  width: max-content;
+  max-width: 18rem;
+  padding: var(--space-3);
+  background: var(--surface);
+  border: var(--line) solid var(--ink-2);
+  border-radius: var(--radius-control);
+  font-size: var(--text-5);
+  line-height: var(--line-5);
+  pointer-events: none;
+  transform: translate(var(--gap), var(--gap));
+}
+
+.tooltip[data-flip-x="true"] {
+  transform: translate(calc(-100% - var(--gap)), var(--gap));
+}
+
+.tooltip[data-flip-y="true"] {
+  transform: translate(var(--gap), calc(-100% - var(--gap)));
+}
+
+.tooltip[data-flip-x="true"][data-flip-y="true"] {
+  transform: translate(calc(-100% - var(--gap)), calc(-100% - var(--gap)));
+}
+
+.tooltipTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-4);
+  line-height: var(--line-4);
+  font-weight: var(--weight-heavy);
+}
+
+.tooltipMeta {
+  margin: var(--space-1) 0 var(--space-2);
+  color: var(--ink-2);
+}
+
+.tooltipValues {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  column-gap: var(--space-3);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.tooltipValues dt {
+  color: var(--ink-2);
+}
+
+.tooltipValues dd {
+  margin: 0;
+}
+
+.tooltipNotes {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-4);
+}
+
+.heatLegend {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: var(--line) solid var(--hairline);
+}
+
+.ramp {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-5);
+  line-height: var(--line-5);
+  font-variant-numeric: tabular-nums;
+}
+
+.rampStop {
+  display: grid;
+  justify-items: center;
+}
+
+.swatch {
+  width: var(--space-5);
+  height: var(--space-2);
+  border-radius: var(--line);
+}
+
+/* High contrast themes would blank the heatmap swatches; they show the map's own colours. */
+@media (forced-colors: active) {
+  .swatch {
+    forced-color-adjust: none;
+    outline: var(--line) solid CanvasText;
+  }
+}
