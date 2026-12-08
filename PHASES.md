@@ -22,7 +22,7 @@ Status: ☐ not started, ◐ in progress, ☑ done.
 
 **Exit criteria:** all four are reviewed and approved.
 
-## Phase 2: Scaffold & deploy ☐
+## Phase 2: Scaffold & deploy ◐
 **Goal:** a working path from commit to live URL.
 **Deliverables:**
 - Django (`backend/`) and Vite + React + TypeScript (`frontend/`) skeletons in the layout of `ARCHITECTURE.md` §3.1 and §4.1.
@@ -37,7 +37,7 @@ Status: ☐ not started, ◐ in progress, ☑ done.
 
 **Exit criteria:** the live URL serves; CI is green with the architecture rules active; fixtures are committed.
 
-## Phase 3: Domain services ☐
+## Phase 3: Domain services ☑
 **Goal:** the rules engine, correct and proven.
 **Deliverables:** `services/domain/` with tests:
 - `rules.py`, `units.py`, `geo.py`;
@@ -48,7 +48,7 @@ Status: ☐ not started, ◐ in progress, ☑ done.
 - 100 % line and branch coverage of `services/domain/`, and mypy `--strict` clean.
 - Every band edge and load-rule edge from the brief has a named test.
 
-## Phase 4: Providers, planning & API ☐
+## Phase 4: Providers, planning & API ☑
 **Goal:** real trips scored end to end.
 **Deliverables:**
 - `services/routing`: TomTom, OSRM, near-duplicate removal, detours, the detour cap.
@@ -64,7 +64,7 @@ Status: ☐ not started, ◐ in progress, ☑ done.
 - Every view is ≤ 15 lines.
 - Contract tests pass on the recorded fixtures.
 
-## Phase 5: Design system & shell ☐
+## Phase 5: Design system & shell ☑
 **Goal:** the look is settled before any feature UI.
 **Deliverables:**
 - `tokens.css` (light and dark), `riskTokens.ts`, the Overpass font.
@@ -72,9 +72,9 @@ Status: ☐ not started, ◐ in progress, ☑ done.
 - Muted basemap styles.
 - The layout shell: trip panel, map, time dock, mobile bottom sheet, tablet drawer.
 
-**Exit criteria:** the shell matches the layout at 1440, 1024 and 390 px in both themes, and a visual baseline is captured.
+**Exit criteria:** the shell matches the layout at 1440, 1024 and 390 px in both themes, and the Playwright screenshots are recorded.
 
-## Phase 6: Core UI ☐
+## Phase 6: Core UI ◐
 **Goal:** plan a trip and read the answer.
 **Deliverables:**
 - Trip form with place search (combobox).
@@ -86,7 +86,7 @@ Status: ☐ not started, ◐ in progress, ☑ done.
 
 **Exit criteria:** a live trip renders on the deployed site, and every component is ≤ 100 lines.
 
-## Phase 7: Heatmap & time dock ★ ☐
+## Phase 7: Heatmap & time dock ★ ◐
 **Goal:** every requirement of the brief is met.
 **Deliverables:**
 - Heatmap prepare/evaluate.
@@ -99,7 +99,7 @@ Status: ☐ not started, ◐ in progress, ☑ done.
 - Scrubbing the slider makes 0 network requests.
 - The gate review is passed.
 
-## Phase 8: Hours of service ☐
+## Phase 8: Hours of service ☑
 **Goal:** ETAs that include the stops a truck must legally make.
 **Deliverables:**
 - `services/domain/hos.py` with tests.
@@ -109,7 +109,7 @@ Status: ☐ not started, ◐ in progress, ☑ done.
 
 **Exit criteria:** the HOS rule tests pass, and trips under 8 h of driving are identical to continuous driving.
 
-## Phase 9: Rest planning ★ ☐
+## Phase 9: Rest planning ★ ◐
 **Goal:** plan the required rest stops around the weather.
 **Deliverables:**
 - `services/domain/rest_planner.py` with tests.
@@ -120,7 +120,7 @@ Status: ☐ not started, ◐ in progress, ☑ done.
 
 **Exit criteria:** in the storm test case, the planner reaches 0 Severe miles without breaking any hours-of-service rule, and the gate review is passed.
 
-## Phase 10: Scenarios & examples ☐
+## Phase 10: Scenarios & examples ☑
 **Goal:** a convincing demo on a calm day.
 **Deliverables:**
 - 4 simulated scenarios with fixtures:
@@ -133,7 +133,7 @@ Status: ☐ not started, ◐ in progress, ☑ done.
 
 **Exit criteria:** all four scenarios work with no API keys and no network access.
 
-## Phase 11: Polish ★ ☐
+## Phase 11: Polish ★ ◐
 **Goal:** a finished product feel.
 **Deliverables:**
 - Every UI state in the state inventory.
@@ -143,7 +143,7 @@ Status: ☐ not started, ◐ in progress, ☑ done.
 
 **Exit criteria:** every state is checked in both themes at 3 viewports, and the gate review is passed.
 
-## Phase 12: Verification ☐
+## Phase 12: Verification ◐
 **Goal:** proof instead of claims.
 **Deliverables:**
 - Playwright end-to-end tests, visual regression and axe checks.
@@ -153,7 +153,7 @@ Status: ☐ not started, ◐ in progress, ☑ done.
 
 **Exit criteria:** every budget in `ARCHITECTURE.md` §4.3 is met, and the measurements are committed.
 
-## Phase 13: Submission ☐
+## Phase 13: Submission ◐
 **Goal:** ship it.
 **Deliverables:**
 - The final README: GIF, screenshots, measured numbers.

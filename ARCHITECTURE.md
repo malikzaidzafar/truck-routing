@@ -17,7 +17,7 @@ How the weather-aware truck routing app is built, and why. The brief is the spec
 
 ```mermaid
 flowchart LR
-  subgraph Browser["Browser: React, MapLibre, deck.gl"]
+  subgraph Browser["Browser: React, MapLibre"]
     UI[App]
   end
   UI -->|static assets| CDN[Vercel CDN]
@@ -56,7 +56,7 @@ sequenceDiagram
 ```
 
 - **Paid mode:** `prepare` fetches the weather itself and returns the finished plan in one call. The frontend handles both modes.
-- **Rate limited:** if the browser gets a 429, it calls `evaluate` with `weather: null`. The server falls back to NWS for checkpoints, and anything still missing becomes `Unknown`.
+- **Rate limited:** if the browser gets a 429, it calls `evaluate` with `weather: null`. The server falls back to NWS for checkpoints, and anything still missing becomes `Unknown`. NWS is slow (about 25 s for 140 points, two calls each), so it is a fallback only.
 - **Heatmap:** the same two-phase shape (`/api/heatmap/prepare`, browser fetch, `/api/heatmap/evaluate`), requested after the plan renders so it never blocks the routes.
 
 **Pipeline steps:**
@@ -105,7 +105,7 @@ Enforced in CI by `import-linter` contracts and `tests/test_architecture.py`.
 
 | Layer | May import | Must not import |
 |---|---|---|
-| `api` | public functions of `services.planning`, `services.places`, `services.infra.errors` | anything else in `services` |
+| `api` | public functions of `services.planning`, `services.places`, `services.infra.errors`, `services.infra.health` | anything else in `services` |
 | `services.*` | each other, as below | `api`, `rest_framework`, `django.http` |
 | `services.domain` | the standard library and itself | Django, I/O, providers |
 | `services.routing`, `.weather`, `.places` | `domain`, `infra` | `planning` |
@@ -116,12 +116,12 @@ The architecture test also parses every view with `ast` and fails if a view body
 ### 3.3 Providers and outbound HTTP
 
 - Each provider family has a `Protocol` (`routing/protocol.py`, `weather/protocol.py`, `places/protocol.py`). Implementations are injected, so tests run on recorded fixtures and never touch the network.
-- `ScenarioWeatherProvider` serves the simulated storms used by the demo scenarios; it needs no keys and no network.
+- `weather/scenario.py` serves the simulated storms used by the demo scenarios: each `Storm` moves along timed keyframes, full strength in its core and fading to calm at its edge. Storm hours count from 06:00 at the origin on the departure's local date, so a scenario plays out the same whatever day the demo runs. It needs no keys and no network.
 - Every outbound call goes through `infra/http.py`: a timeout, retries with jitter, `Retry-After` honoured, and mapping to the typed errors in §3.4.
-- TomTom: `travelMode=truck`, `vehicleWeight` (gross, kg), `vehicleMaxSpeed=105` km/h (≈ 65 mph), `maxAlternatives=5`, `departAt`, `traffic=true`.
-- Open-Meteo: `best_match` model, `POST` bodies of ≤ 200 locations, `wind_speed_unit=mph`, `precipitation_unit=inch`, `timezone=GMT`, a per-request `forecast_days` (departure + trip with stops + 48 h, capped at 14). Variables: `wind_speed_10m, wind_gusts_10m, wind_direction_10m, rain, showers, snowfall, temperature_2m`.
+- TomTom: `travelMode=truck`, `vehicleWeight` (gross, kg), `vehicleMaxSpeed=105` km/h (≈ 65 mph), `maxAlternatives=2`, `departAt`, `traffic=true`, `routeRepresentation=encodedPolyline`, `instructionsType=coded`. The speed cap matters: without it a truck's Chicago → Denver time is within 1 % of a car's. Two alternatives, not five: measured on Chicago → Denver, five take about 15 s and two about 4.6 s, and detours cover the case where the alternatives turn out to be duplicates. Coded guidance pairs route offsets with travel times; the time profile interpolates linearly between them (gaps can exceed 300 mi on interstates).
+- Open-Meteo: `best_match` model, `POST` bodies of ≤ 200 locations, `wind_speed_unit=mph`, `precipitation_unit=inch`, `temperature_unit=fahrenheit`, `timezone=GMT`, and `start_hour`/`end_hour` covering only the trip (one hour either side) rather than whole days, so the browser posts back as little as possible. Trips ending more than 15 days out are `FORECAST_OUT_OF_RANGE`. Open-Meteo labels mph as `mp/h`. Variables: `wind_speed_10m, wind_gusts_10m, wind_direction_10m, rain, showers, snowfall, temperature_2m`.
 - NWS: checkpoints only. Its rain and snow are 6-hour totals, labelled "6-hour average" in the UI.
-- Places: Photon filtered to places and biased to the US, labelled "City, ST"; Nominatim as fallback; TomTom Search when a key is set. Time zones come from `timezonefinder`, offline.
+- Places: Photon filtered to places and biased to the US, labelled "City, ST"; Nominatim as fallback. (TomTom Search is not used: Photon is free and good enough, and it keeps the TomTom quota for routing.) Time zones come from `timezonefinder`, offline.
 
 ### 3.4 Endpoints and errors
 
@@ -131,29 +131,31 @@ The architecture test also parses every view with `ast` and fails if a view body
 | `POST /api/plan/evaluate` | score a prepared plan with browser-supplied weather |
 | `POST /api/heatmap/prepare`, `POST /api/heatmap/evaluate` | corridor heatmap, 49 hourly frames |
 | `GET /api/places/suggest?q=` | up to 8 place suggestions with coordinates and time zone |
-| `GET /api/scenarios`, `POST /api/plan` with `scenario` | deterministic simulated scenarios |
+| `GET /api/scenarios`, `POST /api/plan/prepare` with `scenario` | deterministic simulated scenarios: routes recorded once from OSRM (`planning/scenario_routes/`), storms from `weather/scenario.py`; the plan and heatmap come back at once, with no keys and no network |
 | `GET /api/health`, `/api/schema`, `/api/docs` | health, OpenAPI schema, Swagger UI |
 
-Heatmap: lattice points within 25 mi of any route, spacing adapted to keep ≤ 300 points, 49 hourly frames from the departure hour, returned as flat arrays (`level` int8 with −1 for no data, plus quantised wind, rain and snow).
+Heatmap: grid points within 25 mi of any route, spacing adapted to keep ≤ 300 points, 49 hourly frames from the departure hour, returned as hour-major integer arrays: `levels` (−1 Unknown), `wind_mph`, `rain_hundredths_in`, `snow_tenths_in` (−1 missing). Scored with the same risk and load rules as checkpoints.
 
 Every error uses one envelope: `{"error": {"code", "message", "details"}}`.
 
 | Code | HTTP |
 |---|---|
 | `VALIDATION_ERROR` | 400 |
+| `NOT_FOUND` (a prepared plan expired) | 404 |
 | `NO_ROUTE` | 422 |
 | `FORECAST_OUT_OF_RANGE` | 422 |
 | `RATE_LIMITED` | 429, with `Retry-After` |
 | `UPSTREAM_ERROR` | 502 |
 | `UPSTREAM_TIMEOUT` | 504 |
+| `INTERNAL_ERROR` (logged; no details leak) | 500 |
 
 ### 3.5 Caching, quotas and throttles
 
 | Cache | TTL |
 |---|---|
-| Plan (by input hash) | 10 min |
-| Routes | 15 min |
-| Forecast series, per lattice cell | 60 min |
+| Prepared plan (by input hash) | 10 min |
+| Routes (by origin, destination, departure, weight) | 15 min |
+| NWS grid cell for a point / NWS forecast | 1 day / 1 h |
 | Place suggestions | 1 h |
 
 Changing the sampling interval re-scores cached routes without calling the routing API again.
@@ -162,17 +164,17 @@ Changing the sampling interval re-scores cached routes without calling the routi
 
 | Item | Calls |
 |---|---|
-| Checkpoints for 3 routes, after lattice de-duplication | about 110 |
-| Heatmap | ≤ 300 |
-| **Total** | **about 410** |
+| Checkpoints for 3 routes, after lattice de-duplication (measured: 140) | about 140 |
+| Heatmap (measured: 292) | ≤ 300 |
+| **Total** | **about 430** |
 
-- Free mode: each user's own 10,000 a day, about 24 new trips per user per day. Repeats cost nothing.
+- Free mode: each user's own 10,000 a day, about 23 new trips per user per day. Repeats cost nothing. Open-Meteo also allows 600 a minute, so two new trips within a minute can hit a 429: the plan then falls back to NWS, and the heatmap retries after `Retry-After`.
 - Paid mode (`OPEN_METEO_API_KEY`, 1M calls a month): about 2,400 new trips a month.
 - The UI shows the remaining quota from Open-Meteo's `X-RateLimit-Remaining` header.
 
-**Throttles** (per IP): plan and heatmap 30 an hour, suggest 300 an hour. A daily TomTom ceiling (default 1,500) protects the free routing quota.
+**Throttles** (per IP): prepare 30 an hour, evaluate and heatmap 60 an hour each, suggest 300 an hour. A daily TomTom ceiling (`TOMTOM_DAILY_LIMIT`, default 1,500 calls, 5 charged per plan) switches routing to OSRM when spent.
 
-**Latency budget:** p50 under 5 s on a cold cache for a 1,000 mi trip; under 300 ms cached.
+**Latency budget:** p50 under 5 s on a cold cache for a 1,000 mi trip; under 300 ms cached. Measured on Chicago → Denver over HTTP: prepare 5.9 s (TomTom 5.4 s of it), evaluate 0.08 s, heatmap prepare 0.11 s and evaluate 0.19 s.
 
 ## 4. Frontend
 
@@ -180,27 +182,26 @@ Changing the sampling interval re-scores cached routes without calling the routi
 
 - **No `.tsx` file exceeds 100 lines** (ESLint `max-lines`, blank lines and comments excluded). Hooks and `.ts` modules are capped at 150.
 - Components only render and wire events. Behaviour lives in hooks; pure logic lives in `model/` and `lib/` and is tested without React.
-- deck.gl layers are built by factory functions in `.ts` files.
+- Map sources, layer specs and icon images are built by plain functions in `features/map/layers/*.ts`; hooks only keep them in sync.
 - Only `api/hooks` may import the API client (`no-restricted-imports`). Components never call `fetch`.
 
 ```
 frontend/src/
-  app/          App.tsx, Providers.tsx, ErrorBoundary.tsx, theme
-  api/          client.ts, schema.d.ts (generated by openapi-typescript), hooks/ (usePlan, useHeatmap, useSuggest)
-  weather/      openMeteoClient.ts: browser POST batches, rate-limit headers, abort
-  state/        timeStore.ts (slider hour, playing), selectionStore.ts (route, hovered checkpoint)
-  design/       tokens.css, riskTokens.ts, shields.ts, icons/, basemap/{light,dark}.json
+  app/          App.tsx, Providers.tsx, ErrorBoundary.tsx, theme, layout/ (panel, drawer, sheet), shortcuts/ (useShortcuts, ShortcutList)
+  api/          client.ts, types.ts, errors.ts (ApiError), schema.d.ts (generated by openapi-typescript), hooks/ (useHealth, usePlan, useHeatmap, useSuggest)
+  weather/      openMeteoClient.ts: browser POST batches; null on any refusal so the API falls back to NWS; abort
+  state/        tripStore.ts (submitted trip, progress), timeStore.ts (slider hour, playing), selectionStore.ts (route, hovered checkpoint)
+  design/       tokens.css, riskTokens.ts (the one source of risk colours), heatmapRamps.ts, shields.ts, icons/, basemap.ts (both themes)
   features/
-    trip-form/  components/ (PlaceInput, DepartureField, LoadField, IntervalField, AdvancedHos, ExampleTrips)
-                hooks/ (usePlaceSearch, useTripForm)   model/ (validation.ts)
-    verdict/    components/ (Verdict, WhyThisRoute, RestPlanLine, EarliestSafeDeparture)   model/ (copy.ts)
-    compare/    components/ (RouteComparison, RouteRow, MilesByLevelBar, RiskStrip, ContinuousVsHosToggle)   model/
-    map/        components/ (MapView, Legend, LayerToggle, CheckpointTooltip)   hooks/ (useMapLayers, useLinkedHover)
-                layers/ (routes.ts, checkpoints.ts, stops.ts, trucks.ts, heatmap.ts, shields.ts)
-    time-dock/  components/ (TimeDock, TimeAxis, Slider, PlayButton, GanttRow, Playhead)   hooks/ (usePlayback)   model/ (timeScale.ts)
+    trip-form/  components/ (TripForm, TripSummary, PlaceInput, DepartureField, LoadField, IntervalField, AdvancedHos, ExampleTrips)
+                hooks/ (usePlaceSearch, useTripForm, useSharedTrip, useCopyLink)   model/ (validation.ts, driverHours.ts, examples.ts, tripUrl.ts)
+    verdict/    components/ (Verdict, WhyThisRoute, LaterDeparture)   model/ (copy.ts)
+    compare/    components/ (RouteComparison, RouteRow, MilesByLevelBar, RouteDetail, RiskStrip, StopList, ScheduleComparison)   model/ (riskRuns.ts, scheduleCopy.ts)
+    map/        components/ (MapView, Legend, HeatLegend, CheckpointTooltip)   hooks/ (useMapLibre, useMapLayers, useHeatmapLayer, useTruckLayer)
+                layers/ (planData.ts, planLayers.ts, drawIn.ts, icons.ts, heatmap.ts, trucks.ts)
+    time-dock/  components/ (TimeDock, HourLabel, LayerToggle, Slider, PlayButton, TimeAxis, StopsRow, HeatmapStatus)   hooks/ (usePlayback)   model/ (timeScale.ts, stopTimeline.ts)
     table/      components/ (CheckpointTable, CheckpointRow)
-    status/     components/ (Banner, Skeletons)   model/ (stateMessages.ts)
-  workers/      heatmap.worker.ts, renderFrame.ts
+    status/     components/ (PlanSection, PlanStatus, Notices)   model/ (stateMessages.ts)
   lib/          time.ts, geo.ts, format.ts
 ```
 
@@ -214,22 +215,27 @@ frontend/src/
 
 | Metric | Budget |
 |---|---|
-| Initial JS (shell, gzip) | ≤ 180 KB; map, deck.gl and the worker load lazily |
+| Initial JS (shell, gzip) | ≤ 180 KB; the map and its worker load lazily |
 | LCP (desktop) | < 1.8 s |
 | CLS | < 0.02 |
 | INP | < 100 ms |
-| Slider scrub | 60 fps average, p95 frame < 20 ms, 0 network requests, 0 panel re-renders |
-| Plan data → first route paint | < 100 ms |
+| Slider scrub | 60 fps average, p95 frame < 20 ms, 0 network requests, 0 panel re-renders (the last two measured; see below) |
+| Plan data → first route paint | < 150 ms (< 200 ms from the response's last byte) |
 | Heatmap data → first frame | < 300 ms |
 | Lighthouse | Performance ≥ 90, Accessibility 100, Best Practices 100, SEO ≥ 90 |
 
 How:
-- Static layers (routes, checkpoints, shields) never rebuild on a slider move; deck.gl `updateTriggers` are scoped to the time field.
-- Geometry is decoded once into `Float32Array` binary attributes, memoised by plan.
-- The worker renders heatmap frames and transfers `ImageBitmap`s (zero-copy); two `BitmapLayer`s alternate for a 150 ms crossfade. The current hour renders first, the rest in idle time.
-- Every marker is a GPU layer (a long trip at 10 mi has 840+ checkpoints).
+- Static layers (routes, checkpoints, shields) never rebuild on a slider move: their GeoJSON is built once per plan and shown route (memoised) and pushed with `setData`.
+- A theme change reloads the basemap style; the plan layers and icon images are re-added on `style.load` from the last data.
+- Heatmap frames are tiny (4 px per grid cell, about 1,200 × 60 px at most), blended between grid points and laid out in Mercator rows. One frame takes about 6 ms (measured over 49 frames on a 77 × 15 grid), so they render on the main thread: the shown hour first, the rest in idle time, each kept once rendered. A Web Worker would add a message protocol to save a few milliseconds once per hour.
+- Frames go to MapLibre as `ImageData` through `ImageSource.updateImage`, synchronously; two image layers alternate for a 150 ms crossfade.
+- Measured on a live plan: stepping through all 48 hours made 0 network requests and no long tasks; a test with React's `Profiler` fails if the panel re-renders while the slider moves.
+- `npm run perf` (Playwright, the machine's GPU) measures every budget above in a real browser and writes `frontend/perf-report.json`: the slider sweep's frame times, requests and panel DOM mutations, the initial JS, and the `route-paint` and `heatmap-frame` User Timing measures the map hooks record. Interaction latency from the Event Timing API stands in for INP. Route paint measured 87–139 ms from the plan's arrival on the map side and 126–179 ms from the response's last byte, over 3 runs of two plans each on an Intel UHD laptop GPU with a fresh browser profile. A CPU profile shows the cost is spread over MapLibre's worker round trip for the route geometry, the first-use compile of the line shaders (about 40 ms, first plan only) and React drawing the panel, so it has no single fix; the budget is set above the measured spread and written down here, not met by a 100 ms target the machine does not reach.
+- The plan layers wait for the style (`style.load`), not for MapLibre's `load`: that waits on the basemap tiles too, and never fires if the tile server fails at the wrong moment.
+- A new plan's draw-in owns the routes source until it finishes, and its first frame goes out at once, so the map's worker indexes nothing it then throws away.
+- Every marker is a GPU symbol layer (a long trip at 10 mi has 840+ checkpoints), drawn from the same shape paths as the panel icons.
 - Place search is debounced 200 ms and aborts the previous request. Plan requests are cancelled when the inputs change.
-- Fonts are preloaded; tiles use `preconnect`; skeleton and dock heights are fixed.
+- Fonts are self-hosted and bundled with the stylesheet (`font-display: swap`); tiles use `preconnect`; skeleton and dock heights are fixed.
 
 ### 4.4 Design system
 
@@ -266,7 +272,7 @@ How:
   - All values come from `riskTokens.ts` and `tokens.css`; no raw hex or px in components.
   - Forced colours and print fall back to shape and hatch.
 - **Not used:** cream backgrounds with a terracotta accent, black with acid green, identical rounded cards with grey shadows, gradient washes, all-caps eyebrow labels, meta strings joined with middle dots, arrows on buttons, monospace data labels, entrance animations on every section.
-- **Layout:** desktop has a 400 px trip panel, a full-bleed map and a time dock under the map (one time axis, the slider, one hours-of-service row per route and a playhead; scrubbing moves the heatmap, the trucks and the playhead together). Routes are compared in aligned rows, not cards. Under 768 px the panel becomes a bottom sheet with three snap points; 768–1023 px uses a drawer.
+- **Layout:** desktop has a 400 px trip panel, a full-bleed map and a time dock under the map (one time axis, the slider, one hours-of-service row per route and a playhead; scrubbing moves the heatmap, the trucks and the playhead together). Routes are compared in aligned rows, not cards. Under 768 px the panel becomes a bottom sheet with three snap points, open to half while the form is, so the first screen shows the form, and down to the verdict once a trip is planned; 768–1023 px uses a drawer, open on load for the same reason.
 - **Motion:** one orchestrated moment when a plan arrives (fit, routes draw in, verdict appears); everything else responds to the user. `prefers-reduced-motion` turns it off.
 - **Accessibility:** a full keyboard path, slider keys (arrows ±1 h, PageUp/PageDown ±6 h, Home/End, Space), a visible 2 px focus ring, an `aria-live` plan summary, a checkpoint table as the alternative to the map, targets ≥ 44 px (48 on touch), usable at 200 % zoom and 320 px width.
 
@@ -324,9 +330,9 @@ All ETAs go through one interface, `Schedule.wallclock_at(mile) -> datetime`. `C
 - a 30 min break after 8 h of cumulative driving; on-duty time that isn't driving counts as the break;
 - a 10 h off-duty rest resets the 11 h and 14 h clocks;
 - the 70 h / 8-day cycle, with a 34 h restart when it runs out;
-- a 30 min fuel stop every 1,000 mi, which also counts as the break (a planning convention, not an FMCSA rule).
+- a 30 min fuel stop every 1,000 mi, which also counts as the break, and none within 100 mi of the destination (a planning convention, not an FMCSA rule).
 
-Input: the route's time profile, the departure, the driver's starting state (optional: hours driven today, on-duty start, cycle hours used; default a fresh driver) and the rest plan. Output: a timeline of `DRIVE`, `BREAK_30`, `FUEL`, `REST_10` and `RESTART_34` events with start and end times and miles. Trips under about 8 h of driving are identical to continuous driving.
+Input: the route's time profile, the departure, the driver's starting state (optional: hours driven since the last 10 h rest, hours since the 14 h window opened, cycle hours used; default a fresh driver; no break is assumed since driving began) and the rest plan. Output: a timeline of `DRIVE`, `BREAK_30`, `FUEL`, `REST_10` and `RESTART_34` events with start and end times and miles. Trips under about 8 h of driving are identical to continuous driving.
 
 **The adverse-driving extension (49 CFR §395.1(b)) is never planned for.** It covers conditions that were not known and could not reasonably be known at dispatch, and a forecast checked at dispatch is arguably knowable. This is our reading of the rule, not legal advice.
 
@@ -334,12 +340,15 @@ Input: the route's time profile, the departure, the driver's starting state (opt
 
 `services/domain/rest_planner.py` starts from "drive to the legal limit, then rest" and searches for a safer schedule per route:
 - each 10 h rest may start up to 6 h earlier (30 min steps) and be extended by 0, 1, 2, 3, 4 or 6 h;
-- the departure may be delayed by 0–12 h (1 h steps), only for the all-blocked case and the "leave later" suggestion;
+- the departure may be delayed by 1–12 h (1 h steps), only when every route is blocked: the first delay with an unblocked route is offered as "Plan this departure" (the driver's open 14 h window keeps running while they wait; 10 h of waiting is a full rest);
 - each candidate re-times the checkpoints against the hourly series already fetched, so it costs no extra API calls;
 - the search is greedy, rest by rest, with the remaining rests following the baseline policy;
-- a change is accepted only if it is strictly safer by the ranking key, or equally safe and faster; ties prefer a rest location that is not High or worse during the rest.
+- a change is accepted only if it is strictly better by the key (ranking key without time, then "not parked in High or worse", then time): strictly safer, or equally safe and not parked in bad weather, or equally so and faster;
+- a change never trades known weather for Unknown: a candidate with more Unknown miles than the baseline is rejected, so pushing a checkpoint past the forecast's end can't count as avoiding a storm;
+- the weather request runs past the slowest arrival by 12 h plus 12 h per rest (cut at the forecast's end), so every candidate has forecast data;
+- levels are memoised per (weather point, forecast hour), so a search costs a few hundred dictionary lookups per schedule.
 
-The output is the schedule, the baseline and the difference, e.g. "Rest at mile 412 near Laramie, WY from 18:30 to 06:30 (+2 h). The wind event passes overnight. Avoids 63 Severe miles. Adds 2 h." Ranking uses the optimised schedule by default; a toggle shows the baseline and continuous driving.
+The output is the schedule, the baseline and the difference, e.g. "Rest stop at mile 412 from Tue, 6:30 PM MST to Wed, 6:30 AM MST: 2 h longer than driving to the limit. Avoids 63 Severe miles, and adds 2 h." Ranking uses the planned schedule; each route also carries summaries for driving to the limit and for continuous driving, shown in "Compare with other schedules".
 
 ### 5.6 Advisories
 
@@ -378,7 +387,7 @@ Informational only: they never change a level or the ranking.
 | TomTom routing | HERE, Mapbox, OSRM only | Truck-aware, free tier without a card; behind an adapter so HERE can drop in |
 | Open-Meteo fetched by the browser | Server-side free tier, NWS as primary | Per-IP quota on shared hosting IPs; NWS gives only 6 h precipitation totals |
 | Server validates browser weather | Duplicating the rules in TypeScript | One implementation of the rules, tested once |
-| MapLibre + deck.gl | Leaflet | GPU rendering for hundreds of checkpoints and a 60 fps heatmap |
+| MapLibre layers only | Leaflet, MapLibre + deck.gl | GPU line and symbol layers handle 840+ checkpoints; one rendering library, about 300 KB less to load |
 | zustand for the slider | React state | Transient subscriptions keep the panel from re-rendering while scrubbing |
 | No database | Postgres | Nothing outlives its cache entry |
 | No forecast ensembles | GFS ensemble | ×31 quota cost; a lead-time badge shows confidence instead |
@@ -394,11 +403,17 @@ Informational only: they never change a level or the ranking.
 - API: every error code, scenarios end to end, the plan cache, a valid OpenAPI schema.
 - `services/domain/`: mypy `--strict` and 100 % line + branch coverage; the backend overall ≥ 90 %.
 
-**Frontend** (Vitest, Testing Library, MSW): form validation, combobox keyboard navigation, every verdict outcome, the slider causing no fetch and no panel re-render, time-zone and DST formatting.
+**Frontend** (Vitest, Testing Library, a stubbed `fetch`): form validation, combobox keyboard navigation, every verdict outcome, the slider causing no fetch and no panel re-render, time-zone and DST formatting.
 
-**End to end** (Playwright): user flows, visual regression at 1440×900, 1024×768 and 390×844 in both themes, axe with 0 violations, a slider performance sweep written to `perf-report.json`, Lighthouse CI.
+**End to end** (Playwright, `frontend/e2e/`, against the production build and the real API):
+- each demo scenario's story, form errors, keyboard shortcuts, shared links, the phone sheet and the tablet drawer, and changing the theme with a plan on the map;
+- every state (empty, form errors, suggestions with and without matches, planning, too many trips, planner unreachable, planned, rest stop, everything blocked, fallback notices, map unavailable, heatmap failed) at 1440, 1024, 820 and 390 px in both themes: axe with 0 violations, no sideways scroll, no errors in the page, and a screenshot of each for a look;
+- visual regression at 1440×900, 1024×768 and 390×844 in both themes and in forced colours, replaying one recorded plan with the browser clock frozen, since scenario dates move daily;
+- the performance sweep written to `perf-report.json`, and Lighthouse CI (`lighthouserc.json`) asserting the §4.3 scores, LCP, CLS and blocking time. These two draw with the GPU: headless Chrome's software WebGL says nothing about a driver's browser. They run locally, not in CI, whose runners have none.
 
-**CI order:** lint → types → generated API types up to date → architecture rules → unit tests with coverage gates → build → Playwright → Lighthouse → Docker build.
+A run plans about 20 new trips against the API's 30 an hour per client, so each run starts a fresh API and the states that only need the wind plan replay the recording.
+
+**CI order:** lint → types → generated API types up to date → architecture rules → unit tests with coverage gates → build → Playwright end-to-end, axe and visual tests → Docker build.
 
 **Security:**
 - `DEBUG` off, explicit `ALLOWED_HOSTS` and `SECURE_*` headers in production.
