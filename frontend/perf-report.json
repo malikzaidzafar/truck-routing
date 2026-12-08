@@ -1,0 +1,41 @@
+{
+  "measuredAt": "2026-12-08T12:39:36.083Z",
+  "browser": "chromium 154.0.8037.97",
+  "renderer": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (CML GT2), OpenGL 4.6)",
+  "scenario": "wyoming-wind",
+  "sliderSteps": 288,
+  "worstFrameMs": 100,
+  "longTasksDuringSweep": 1,
+  "routePaints": [
+    {
+      "routePaintMs": 210.1,
+      "responseToRoutePaintMs": 318.6
+    },
+    {
+      "routePaintMs": 164.6,
+      "responseToRoutePaintMs": 202.6
+    }
+  ],
+  "measured": {
+    "initialJsGzipKb": 71.6,
+    "averageFps": 39,
+    "p95FrameMs": 50,
+    "networkRequests": 0,
+    "panelMutations": 0,
+    "routePaintMs": 210.1,
+    "responseToRoutePaintMs": 318.6,
+    "heatmapFrameMs": 114.4,
+    "slowestInteractionMs": 96
+  },
+  "budgets": {
+    "initialJsGzipKb": 180,
+    "averageFps": 60,
+    "p95FrameMs": 20,
+    "networkRequests": 0,
+    "panelMutations": 0,
+    "routePaintMs": 150,
+    "responseToRoutePaintMs": 200,
+    "heatmapFrameMs": 300,
+    "slowestInteractionMs": 100
+  }
+}
