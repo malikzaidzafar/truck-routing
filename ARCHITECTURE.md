@@ -254,15 +254,15 @@ How:
 | `accent` (interaction and recommendation only) | `#00684a` | `#3cc48f` |
 | `unknown` (with 45° hatch) | `#8a9299` | `#6f777e` |
 
-- **Risk encoding:** one hue, lightness changing in one direction, validated as an ordinal ramp in both themes. Dark mode has its own ramp where higher risk is brighter.
+- **Risk encoding:** the colours people already read as hazard levels: green, amber, orange, red, then near-black (light theme) or near-white (dark theme) for No Travel. Colour is never the only signal, because green and red are the pair colour-blind readers confuse: every level also has its own shape and a text label. `riskTokens.test.ts` checks that every level is at least 3:1 against its theme's surface and that neighbouring levels stay far apart (CIE L*a*b* distance over 25), and that Unknown never reads as Low.
 
 | Level | Light | Dark | Shape | Map line |
 |---|---|---|---|---|
-| Low | `#f4a28c` | `#93403a` | small circle | thin solid |
-| Moderate | `#e8705a` | `#b9503f` | diamond | solid |
-| High | `#cf3f33` | `#dc6450` | diamond with "!" | thicker |
-| Severe | `#9e1f22` | `#f09482` | triangle | thickest |
-| No Travel | `#5e0d14` | `#fac9bd` | octagon | dashed + octagons |
+| Low | `#1d9a62` | `#3fcf8e` | small circle | thin solid |
+| Moderate | `#bd8100` | `#f2bd2c` | diamond | solid |
+| High | `#e4521a` | `#ff8a4c` | diamond with "!" | thicker |
+| Severe | `#b3202c` | `#ff6b6b` | triangle | thickest |
+| No Travel | `#3a0a12` | `#ffe3e3` | octagon | dashed + octagons |
 | Unknown | `#8a9299` | `#6f777e` | hollow circle | dotted grey |
 
 - **Rules:**
@@ -272,6 +272,7 @@ How:
   - All values come from `riskTokens.ts` and `tokens.css`; no raw hex or px in components.
   - Forced colours and print fall back to shape and hatch.
 - **Not used:** cream backgrounds with a terracotta accent, black with acid green, identical rounded cards with grey shadows, gradient washes, all-caps eyebrow labels, meta strings joined with middle dots, arrows on buttons, monospace data labels, entrance animations on every section.
+- **The answer:** the verdict is a highway guide sign: light text on the accent green with the sign's inset border when there is a route to take, light on black when there isn't. On a phone the same sign heads the bottom sheet, so the answer shows without opening it.
 - **Layout:** desktop has a 400 px trip panel, a full-bleed map and a time dock under the map (one time axis, the slider, one hours-of-service row per route and a playhead; scrubbing moves the heatmap, the trucks and the playhead together). Routes are compared in aligned rows, not cards. Under 768 px the panel becomes a bottom sheet with three snap points, open to half while the form is, so the first screen shows the form, and down to the verdict once a trip is planned; 768–1023 px uses a drawer, open on load for the same reason.
 - **Motion:** one orchestrated moment when a plan arrives (fit, routes draw in, verdict appears); everything else responds to the user. `prefers-reduced-motion` turns it off.
 - **Accessibility:** a full keyboard path, slider keys (arrows ±1 h, PageUp/PageDown ±6 h, Home/End, Space), a visible 2 px focus ring, an `aria-live` plan summary, a checkpoint table as the alternative to the map, targets ≥ 44 px (48 on touch), usable at 200 % zoom and 320 px width.

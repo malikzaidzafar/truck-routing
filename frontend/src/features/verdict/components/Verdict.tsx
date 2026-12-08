@@ -24,11 +24,13 @@ export function Verdict({ plan }: { plan: Plan }) {
   const { recommended, order, why } = plan.ranking;
   return (
     <section className={styles.verdict} aria-labelledby="verdict-title">
-      <h2 id="verdict-title" className={styles.headline}>
-        {recommended && <RouteShield routeId={recommended} recommended />}
-        {headline}
-      </h2>
-      <p className={styles.detail}>{detail}</p>
+      <div className={styles.sign} data-tone={recommended ? "go" : "stop"}>
+        <h2 id="verdict-title" className={styles.headline}>
+          {recommended && <RouteShield routeId={recommended} onSign />}
+          {headline}
+        </h2>
+        <p className={styles.detail}>{detail}</p>
+      </div>
       {plan.ranking.outcome === "all_blocked" && <LaterDeparture plan={plan} />}
       {why.length > 0 && <WhyThisRoute leader={order[0] ?? ""} why={why} />}
       <p className={styles.source}>

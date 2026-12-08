@@ -44,9 +44,9 @@ describe("renderFrame", () => {
     expect([frame.width, frame.height]).toEqual([8, 8]);
     // South-west corner is the Low point: fully clear.
     expect(pixel(frame, 0, 7)).toEqual([0, 0, 0, 0]);
-    // Toward the Severe points the colour is Severe's (#9e1f22), fading at the corridor edge
+    // Toward the Severe points the colour is Severe's (#b3202c), fading at the corridor edge
     // and never stronger than Severe's own alpha (0.62 → 158).
-    expect(pixel(frame, 7, 0).slice(0, 3)).toEqual([158, 31, 34]);
+    expect(pixel(frame, 7, 0).slice(0, 3)).toEqual([179, 32, 44]);
     const alphas = Array.from(
       { length: frame.width * frame.height },
       (_, i) => frame.data[i * 4 + 3] ?? 0,

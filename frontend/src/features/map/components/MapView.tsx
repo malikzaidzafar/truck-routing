@@ -6,8 +6,9 @@ import { useHeatmap } from "../../../api/hooks/useHeatmap";
 import { usePlan } from "../../../api/hooks/usePlan";
 import { selectedRoute, useSelection } from "../../../state/selectionStore";
 import { useHeatmapLayer } from "../hooks/useHeatmapLayer";
-import { useMapLayers } from "../hooks/useMapLayers";
+import { FIT_PADDING, useMapLayers } from "../hooks/useMapLayers";
 import { useMapLibre } from "../hooks/useMapLibre";
+import { useRefit } from "../hooks/useRefit";
 import { useTruckLayer } from "../hooks/useTruckLayer";
 import { CheckpointTooltip } from "./CheckpointTooltip";
 import styles from "./Map.module.css";
@@ -20,6 +21,7 @@ export function MapView() {
   const routeId = useSelection((state) => state.routeId);
   const heatmap = useHeatmap(plan?.prepare_id);
   useMapLayers(map, plan);
+  useRefit(map, plan, FIT_PADDING);
   useHeatmapLayer(map, heatmap.data);
   useTruckLayer(map, plan, plan ? selectedRoute(plan, routeId).id : null);
   const hovered = useSelection((state) => state.hovered);

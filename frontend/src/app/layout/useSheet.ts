@@ -1,4 +1,4 @@
-import { type KeyboardEvent, type PointerEvent, useRef, useState } from "react";
+import { type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from "react";
 
 import { useTripStore } from "../../state/tripStore";
 import { DRAG_THRESHOLD_PX, settle, type Snap, step } from "./sheet";
@@ -18,6 +18,10 @@ export function useSheet() {
     setSnap(restingSnap(editing));
   }
   const sheetRef = useRef<HTMLElement>(null);
+  // Whatever was scrolled to while the sheet was open, the peek shows its top: the answer.
+  useEffect(() => {
+    if (snap === "peek" && sheetRef.current) sheetRef.current.scrollTop = 0;
+  }, [snap]);
   const startY = useRef<number | null>(null);
   const dragged = useRef(false);
 

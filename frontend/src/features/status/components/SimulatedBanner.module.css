@@ -15,3 +15,18 @@
   line-height: var(--line-4);
   text-align: center;
 }
+
+@media (max-width: 47.99rem) {
+  .banner {
+    top: 0;
+    left: 0;
+    /* Clear of the zoom buttons. */
+    right: calc(var(--space-8) + var(--space-3));
+    max-width: none;
+    transform: none;
+    border-width: 0 var(--focus-ring) var(--focus-ring) 0;
+    border-radius: 0 0 var(--radius-control) 0;
+    font-size: var(--text-5);
+    line-height: var(--line-5);
+  }
+}

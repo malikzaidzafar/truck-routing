@@ -167,31 +167,24 @@
 
 .summary {
   display: grid;
-  grid-template-columns: 1fr auto;
-  column-gap: var(--space-3);
-  align-items: center;
+  gap: var(--space-1);
 }
 
 .summaryRoute {
   margin: 0;
-  font-weight: var(--weight-bold);
-}
-
-.summary .hint {
-  grid-column: 1;
+  font-size: var(--text-2);
+  line-height: var(--line-2);
+  font-weight: var(--weight-heavy);
 }
 
 .summaryActions {
-  grid-column: 2;
-  grid-row: 1 / span 2;
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
   gap: var(--space-2);
+  margin-top: var(--space-2);
 }
 
 .copyStatus {
-  grid-column: 1 / -1;
   margin: 0;
   font-size: var(--text-4);
   line-height: var(--line-4);

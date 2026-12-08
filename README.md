@@ -54,7 +54,7 @@ All of these are checked by tests you can run yourself. The performance and Ligh
 | | Result | Budget |
 |---|---|---|
 | Backend tests | 433 passed, 100% line and branch coverage | 90% gate; the domain rules at 100% |
-| Frontend unit tests | 81 passed | |
+| Frontend unit tests | 85 passed | |
 | End to end | 76 passed: every scenario, every UI state at four sizes in both themes, visual regression | |
 | Accessibility | 0 axe violations in every state, light and dark | 0 |
 | Lighthouse | 100 in all four categories; LCP 0.2 s, CLS 0, blocking time 0 ms | Performance 90, the rest 100 |

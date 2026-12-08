@@ -16,7 +16,7 @@ const EMPTY: PlanData = {
   shields: { type: "FeatureCollection", features: [] },
   rests: { type: "FeatureCollection", features: [] },
 };
-const FIT_PADDING = 64;
+export const FIT_PADDING = 64;
 const FIT_MS = 900;
 const DRAW_MS = 700;
 const FRAME_MS = 1000 / 60;

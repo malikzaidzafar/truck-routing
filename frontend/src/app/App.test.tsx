@@ -41,7 +41,7 @@ it("lays out the trip panel, the map with its legend, and the time dock", async 
   ).toBeVisible();
   expect(screen.getByRole("main", { name: "Map" })).toBeInTheDocument();
   expect(screen.getByRole("region", { name: "Weather by hour" })).toBeInTheDocument();
-  const legend = screen.getByRole("region", { name: "Risk" });
-  expect(legend).toHaveTextContent("LowModerateHighSevereNo TravelUnknown");
+  const legend = screen.getByText("Risk key").closest("details");
+  expect(legend).toHaveTextContent("Risk keyLowModerateHighSevereNo TravelUnknown");
   await screen.findByText("Server ready");
 });
