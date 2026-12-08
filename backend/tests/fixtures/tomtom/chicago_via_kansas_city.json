@@ -1,0 +1,1604 @@
+{
+ "formatVersion": "0.0.12",
+ "routes": [
+  {
+   "summary": {
+    "lengthInMeters": 1844280,
+    "travelTimeInSeconds": 65454,
+    "trafficDelayInSeconds": 483,
+    "trafficLengthInMeters": 9243,
+    "departureTime": "2026-12-07T08:25:00-06:00",
+    "arrivalTime": "2026-12-08T01:35:53-07:00"
+   },
+   "legs": [
+    {
+     "summary": {
+      "lengthInMeters": 864110,
+      "travelTimeInSeconds": 31323,
+      "trafficDelayInSeconds": 483,
+      "trafficLengthInMeters": 9243,
+      "departureTime": "2026-12-07T08:25:00-06:00",
+      "arrivalTime": "2026-12-07T17:07:03-06:00",
+      "originalWaypointIndexAtEndOfLeg": 0
+     },
+     "encodedPolyline": "cir~FbezuOnBEVAjBAN?hA?RAr@?^Ah@A?fEB`C@jA?tD@tA?tBC`GAN?L?VA|B?N?P?^@d@?vA@pA@hBD`I?t@?tD?tA?l@@tB?zA@X?L?b@@dF?Z?HAj@C`@IpCA`@Ad@CZ?H?LErBAb@?r@@\\?N?J?h@?`AAdCAjC?T?j@@bABxB?|BCnC?t@?L?\\Az@E`CUzFOdDa@pGI`B?Z?pDJpFDlK@tA?p@D|D?p@HzT?b@?n@BfK@Z@T@hBDjFDzE@tB@PAH?J@nCHlQ?X@|DBpHAdBBvC?tC?b@?XDfN?d@@rD@hE?l@?d@BvH@~@?|A?d@DjB@~BEz@?v@@jC@lA@~EBpF?pA@dD?hD@R?VBbHHrDXdGRxCDn@HbA|@bLFx@RbCj@hHBZJpAVvDHrAFzABhBD|G@nB?NHrW@hD@jAH`V@|BFbOBrH?|A@tA@lC?xF@fB@rGBtC?x@@`B?tB?vCB~B@n@J|AZhDV~AVhAH^^tAZ~@\\`Ad@jATj@p@jBNj@^zAVrAVrBPnBBj@FhBDbFFpQ?^?\\HhZ?~A@hCBlH@dC@dFBrD?\\HzU?j@@pCBnHF`DJ|DLdCTxDB`@Dd@h@tJBbABtC@jAA`CA|@CnBMvMU~LA\\IxDMbGQjHE`AIbDGvBG~AEtAAHy@zS}@jUWjGE`CCvGMdF[rI[pGqAhTItAAPGz@MtBUdE]zHa@nIARAJ[lHEt@KrBWvFGjBEbCChB@dBDhDLpDDp@Bd@PlBTtBTzA|@vEDTlBnJTrA`@hC@Pb@fEJrAFnAJtBBl@DvCJ`Q?h@@rA?R@b@BnIBlALpDThDDd@Fx@RtBRrCNhCJ`DBjB?nAJzP@zCA|@@h@@zA?v@@pD@jA?t@BhB?`AFvN@xAFvHDzE@LFtI@bA@h@?d@@nABnBPdSDnGAjCMpEUrGExAEhA?l@@vF@zB?x@?n@FlI@f@?T?HBhA@nAJbM?h@HxH@nBBfD@x@@lBBdBFhG?b@@rA@z@DnEHlFF~C@z@H|AZ`EBPr@zFXdCX|CPrDH`D@jA?L@V?R?JHzHBpB?~AFtIEpDErAUvEW~CABIr@Q|Am@rDw@pD]tAeAfDg@rAeCbGSj@O`@GPm@bBa@nA]pAu@fDo@jDe@nD]rDOlCEfAATCxAIbEHdFNnDJ`BNbB\\`DJp@`@lCTnAb@nBx@`Dn@xBz@lCb@pA\\v@j@tAZt@d@jAv@nBpCfHTh@t@lBXp@FNFRBFP`@Vp@fClGlA~Br@lA`ArA^f@RVDFbEdEzApA^ZrBxAvAjAhDnCdEjDxAnAPP`Av@XT^Zt@l@`G~E|BhBvFvE~@t@d@`@fCvBl@b@TPtAhAvAhAlIdH`A`ApA|Ax@jAt@lAxAfC`@v@DJDHNZ\\p@zDbHbExHl@fAd@|@N`@FNZh@v@rAl@fAxB`EdBrCx@tA~@xAb@r@R^LVvA|Cj@zAv@~Av@~B`@|Ad@rBZzAJp@PpA\\fDBZJpCHvH@nCB`G@lD?fABrDBlH@lE?n@?L@jB@nAH|T@jBF`J?rA@x@F~ILtTDzE?Z?`@?j@AZ@VFfQ@z@XjFPtBJxATxBBVb@jDp@lEp@pDh@dC~@pDhDnMbGzThAdEbAxD@FlCzJv@rCpBtHjCvJXhAdBrHNr@XxAx@bE@J~@bFLv@DTX~AFZJh@RbAb@dChAhGFXLx@f@lC\\bBxEzWJp@zCtPZ~Ax@dDn@xBp@nBnCfHb@z@zAlChBdCdAnA~@bA|@z@z@t@v@j@`@^^Vn@b@t@f@dAj@r@Zp@T|Bv@^NrJpDzEhBJDLDpQ`HxMbF~GjCPF~@\\j@R|@^b@P|An@fBz@HDpBrAt@l@dB`B`@b@hB|B\\h@NTfAlBn@tAn@bBh@zARt@p@rCJ^`@zBTzA^rDVzD@ZDxCAvBKfGGdGU`QEfCClBa@~X?b@CbBS`MCxBQnOKzHClDAdC@dIDjKBnC@jFHjN@J?pCBvH?l@BnD@lB?bABzB?L@nADbGJrCN~BJdABLBTHx@\\xBPbAp@vCZfAlAnDn@jB`@`ARf@J`@`ApCdAtCJVdCbHp@vBh@jBTfADNNx@\\zBX|BRbCHfBHdC@bBA|@AzDA~DCbE?N?LElLOx]AlDC|FAlBG|NKxXErJ?|BArA?hAErGAnDI`QA|EC~B?vB?j@?TAb@?LO~TC`HArA@n@MlU?j@E|G?h@ErKAzDChFEhL?j@CtEI|T?JC`R?xLErn@?bO?d@?JAdAB`H?fBA`@Ef[?\\?t@AzD?r@?rC?hA@~@?f@?dAA|DLtMDdCNpFVtGJzCFjB@RFvA?RLtCh@zNvAv`@PdEBp@HpBRrELvC?R@XDdAZdIf@hNb@|JN|EH|BVjGXhIRrERfGHrAJ`DBxAHhATdGh@tOP|DD`BF~A^tJbAh[HxBr@rQFhBh@bLJvBDrAN~Cz@pVLvGB|@d@fTNjHJrFPnE\\|O?RHhDNtFh@lTx@`^BvAHrCf@xTJrE@XF`EX`Kb@hSDzAHtE?DPbGFtBr@j[LhFBx@`@pPPfIBx@@f@?RP~GRdIJtEBjA?LBt@@^@^@`@HfC^xQFrCD|ALxEBpAFrCJnDZrNHtBLpDJfIb@dRBh@LvEBvB@~@B`AHhBBtB@b@@d@D~@DvCJbDXlMHnC@x@FjDNzEFtCFzBBj@PrFH|Bd@lPF|C@\\Bd@@v@NpF@~@Br@HzC@f@BlABdA@|@BhAPxH@\\NvF@x@VhH?b@DrA@XD~@?`@V`K@J@j@@`@DfEFhLBhGDdGFtVB|EDrMFrSBdQFjMJbXFjR@lBHhXHvS?fA?~@@pAB|PF|P?R?L@~D@n@?X?`@@fAFzP@`DJpWBzH?~A@fB@|ABjJDdKAnBCzAMzCIlA]vCQrAi@nCc@jBk@nBEJGTYt@aGhPyCjIw@rBe@vA]jAq@tCUlASlA]xCO|A}AfVcAjPcCd`@e@vHKbBs@xKg@`Hg@hF]bDGd@gAvIkArH_@rBIb@yAlHo@rCq@rCyArFaAhDMd@wBxGw@|BcCpGgAjCcG`NuCxGaCpF_@z@_[~r@_JlSe@bAqBtEq@`BeAxCY`Ao@nCi@tCQjAMlAW|CMpCKjCgAdZC^AV?HIhBKbB[zCc@vCUhAo@pCk@lBk@`Bo@|AeAtBKRaBhCyAhB}A`Ba@^e@\\KJ_D~BKHWPe@\\oXjSkA~@gCxBkAhAqAtA_BjByC|D}HbKaQ`UaBrB{AdBe@h@s@p@}AzA}CdCaQbMyB~A_D`Cy@v@w@t@s@x@s@z@aB`Cm@bAm@jA{@dBwVjj@eA`C_E~IiEnJyJvTw@lBsAvDoAfEe@fBcAnE}@vEYjBq@vE_H|f@cCfQQnAIh@qEb\\mUxbB}@jGIj@Ih@_BnL_AzGaJ|o@c@fDcLby@wAlKyNfeAyJls@OdA{BtP{AxLkB|PSrBqF~g@mAxKe@xCUhAs@pC[dA_@bA_@bAc@~@mA~Bo@fA_B`CeBlCwIrM_AtAwDrFiEtG{BfDaBbCeaArxAEHcIrLmRlYw@rAo@jAsArCe@jAiA~C_AbDw@hDo@nDe@pDQzAMzASvDG|AGxD?dEHh_@?VFha@@b@BpT@~B?nBBjG?dALvl@BvNJxl@?bABxHRvcA@~G?x@Jve@Fb]BrH?jB?pKBhRFdG@xC?V?j@?j@@dB?t@?fAAbHEpEI|DO`GQbEg@~JOlCE~@IzA?JgC|g@APGbA?Nq@hNWlFE^Y|GK~AYxFq@fNEx@e@fK_AzQiBx_@I|BGvBCvC@jE@vBNjFHtBLtBVnDFp@R~B?BF|@Dn@@j@Dt@nAdP@RRjC@F?HJnAjDhd@V|CRlBVfDb@bG|BrZHxAP~CJbCL|CB~@LvEJpGD`OVjdB@rC@`DBjSF~]Fbc@BfPDnZ?NLziAHjw@@pDD`^AdF@zT@hE?fD@rF@vLBjRBzW?V?jG@zC@bE?bG?hI@jC@pQJhj@Bp_@D~[Dhd@L~eA@tLBrW@hKDd`@DfU?vA?tB@zS@|BHzX?pBGpDO~CUbCY|Bq@xDg@`CaI``@??w@bEkCjM}@bEsAlGiBxICNoC|MYnAg@fCa@dC_@jDQzCEjAEtBBrTJlI?x@DhE@zEExM@vKDdQ@hAFfY?hHBfI?~D@jLDvJ@vGDjMJfd@@jB?jC@zCHjc@D|I?XBzA@THtCLfDJhBnDxf@BTVhDDj@Ft@j@~HBZLfBt@`KtBrY\\rEJfAnAvPDn@NlBTfDH~@Hn@FnBhBxVp@xJVbFF~AJzDF`BHdEBbBHtT?rC@dE@lDFnHDrBC`N@zAA^@hGDxDLdCNzBJdA^nCTjAd@|Bb@bBp@|Bz@xBrCzG`@bAHPhE~J`A|BrFtMpFnMzApDvE~KbC|Fz@xBv@zBh@dB`A`Ed@hCBPFZNbA`BfLh@pDZrBrBvN~AdL`OvdAh@dDhJdp@ZzB`Mn{@hJbp@\\zBNbAv@nEf@dClA|EBFbAjDhQxj@dF`PhGrR|DlMvAfFlApFn@~CxCdP`ElTd@fCtGx]jAjGpRddA\\fBrPd}@xQpaAjApGFX`W|sAvCfOd@xBr@tCnBxHjE`PzF~Sf^xqArKn`@v_@`vAhJb]bEhOp@xBNh@jA`Ex@lChCpHfAtChArCnAtCzDzInD`I`K`UvJrTvJnT`BxD\\dA\\`AXdAd@pBBPVtA`@tCXxCHjAJzCBzAD|~@AjG?zE?xU@pE?|D?n@DdbA?J?`FBd|@@tFAhX?hL?dUAd{@?xF?X@b|@@lbA?xG?z`@@z|@?`QIfHOtHIpCwA`f@E|AQxGGbECbDApD@pDBpDDvADtD@`ADrBFhEFbFFfEP|LF|DDzC`@jX@fAFrE?NBn@?j@?tDG`FGzBStE_@|EStBYfC}En`@O~AMrAIxAK`DArA@fDDrAL~BBf@JpA^bDRrA^rBLt@jDnRxAbInBtKh@zClD|RnAfH@J~ChPvCrPhAxGZdBBH@F@HBNDPDXBL^rB`AnFrBbLh@fC\\rA~@`Db@lAjAvCpAnC|AnCvHlLdI`MjMvR`CtDz@zAx@zAv@~At@`BbBjEx@zBl@pBdAlDrAvEp@tBxFzRxYnbAzHzWrBdHpOph@nArDtAlDz@lBr@vAjBjDxBlDrAlBbBzBnAbBjHxJpQhVbOdSr@|@HLbB`C`B`Cl@bArAnCnAtCb@lA`@nA`@pAz@dDZtAVtAn@jE\\`DT`DvCrc@J~Af@nHdCd_@Dr@PzCVrDXfD`@tDd@xDjArIj@nDh@zC|@|EjBpI~BzKbEfRhBdIdHb\\@BzAfGrPrv@nB`JFXLf@tIx`@x@dELt@Jh@n@|Eh@`FNhB?DLrBTdFFrB@`@DzB@jBK|XSro@CnJ?dBFhDDrAHrAX`DNpARlAh@nC@Jv@tCZfA^fAb@bAb@`AlA`C~AfCxC|DvAjBdErFpBjClA|Ah@r@pDvEtDbFdDhEDFHLlNvQjAbB|ApBz@hAjBfCV\\hApBl@hAf@hA`AlC\\dAXfAn@rCd@tCNlALjARlC@NJpC@`A@rG?rs@?z@@vd@?z[?L@fE?hN?rv@@pC?zA?lWCpH?VARDhN?~@?|I?t@?z@?N?R?`D@nC@`g@@rK@zVBzGCdI?pO@|t@@b|@@fU@b[?|F?zABx]?fD?jRAnEG|CUbG]|Eg@`FUjBYlBSpAMx@aDdPiArFg@bCmAhGMl@oKzh@q@fDI`@g@dCsE~TAHgAtFcAbFs@tDQr@gCbMu@vDKd@k@vC_CtLyBpJi@rBu@pCa@rAu@zBeIxUqB~FaA~CYlAUhAe@tCOjA[vCKfBK`CCpDAjE?zFA`MCrk@Adj@CzY?T?pGA`e@CjGAd_@@zB@|ALxDTtD\\tDf@pD^pBTfAThA\\rA~@bDb@lA`@fAh@pAh@jA`AlB`AbBv@lAbAxAhYf_@zElGdItK~A|B~AbC`BhCbBtCdB`DfBpDvA|CTb@vB~EbChG~GbQlD`JZx@r\\xz@pKhXnJjV|F~NnJfVfLtYvMx\\`HjQd@vAd@tA`ArDz@xDr@|DT~AR~A`@bEJbBBb@NbDDbBF~EFvc@BxPFhf@?fBD|WF`]BtIDvBHtBHrBLpB`@dFh@vE|@xGvClR|BlOpDhVlExYZrBv@jFHf@n@dEtDlVBVhFr]r@vERpAfAfHnCvQHb@xDjWzAzJvGbc@lJjn@|BlOhBvL`AlGf@pDjMpz@lA~HrH~f@|CrSZrBHh@~DxWd@jDh@dFRzBNbCL`CHbCFbCD`D?xJAp]?tEAtC@bDDfGFrBR|E^|Ed@xEVlBr@tEz@pE`@fB`AvDl@tBtA`E\\~@|@|BbBtDhBlDxSn^hF|IvMfUlJfPvBfEpBnEjBtEp@lB~A~EvAdFlAjFfAnF^xB\\zBt@vFVzB^vDZdENbCJfCLhD?\\HdDDpF?fE?|A?lA@bA@lBBjGIfG?xADhH?N?NF~MAzNA`BAdADnO@xK?dK@bD?`J@jGFlDHtBHzAJzA^tDf@rDn@nDx@jD^pA`@pAhA|Cf@lAj@lAx@`BtZhj@rA`CpA|BdBpCl@z@d@r@~@lA`CpCdChCdA`AdA~@pCtBpAz@zA~@~^xRxOjIrVnMfIfEfDhB|A~@lAv@vCxBjA`Af@f@l@f@vTvTfQdQdAfAdCdC|g@|g@nC|CfBxBzArBxCnErAzBtAfClBvDlNpYpDvHlBzDlB|DJRrGzMtBjEFNzXrk@fBtD|KbU~A~CbBvCfA`BbBzBfAnApAtApAnAxAnAxAdAxBvAdCpA`CfAfCz@nCr@|Bf@hCZdDTt@B`BBjDE`COvAOdBStJoAtC_@rBY|AShCa@bJmAzH{@REfV}CbJeAr@EfCKzBCtABpCHjCP~C`@lBZvBb@pCv@rC`Aj@ThChAbCnAn@`@jAr@~B`BhA|@dA|@dCbClApAfApAdAtAJNfe@rp@j@v@tCbExFdIft@ddArHpKvBxCfDzErd@vo@~GvJbRzWhBjC~PbVBDLRpJ~MjDzEzAtBfAzArErGz@lAdIbLvLzPpDxFv@tAdBdDjAfCP\\rA~CjAzClAhDfAlD`AnDbAzDz@|D\\fB`@bCLn@v@rFXzBj@xFb@zFVrFHpBLnGFzD\\|Y@lAXvUDfCP|EZ`F`@~Ed@tDDd@XjB\\pBvBdLvV|pA|AdIlBrJpBhKTjAXbBTvA^nDPdCNdCHpDBrDAzAIxCIpB[pEg@jFU`C}BxUQdBGh@QlBsCvZMzACRC\\y@`IIv@oBxSSjCIrBEfD@xFDn@\\bE`@dDZpBb@zB~@xEN~@TxA@HL`APrA@|@?LB\\DfA?JAz@Ef@G`@M^QZIJOLWNYH_@@K?MCMCKEOIMIIIIKYa@GMK_@Mm@AQAc@?WBi@@ODYJ_@DOP[X_@TSVOLEXGfAEDAj@KH?V?TAdB?rB?L?t@?rI?pH@n@?hLA|A?jSA|A@fK?|PAjQ?pL?bCE~CQZC`@Er@IhC_@nB]~@SfCo@^MjNqEnCs@bCg@BArB[dCW`COdEKj[?fN?ta@BpB?f@?pX@bA?v@?R?P?xCAT?Z?j@@x@AbB@bB?dD?jA?~P?j@?d@?vI@`A?xi@?f@?tL?|M@lCCxDKdBI~@ExAIpAIdFi@lC]rBYlEw@n@ONEhD{@rF}AnBo@~NsFpHyCzAk@lIeDfRqH`A_@pBw@t@YbBg@tBw@pIcC`Ba@l@MjAWBAj@MvA[jAWVGhCc@n@K`Fk@bF_@vCM~DKp@AbCA`D?jH?~E?fFAjD@vK@lLAj`@AZ?pC?`P?rT?`B?|Z?jI?jp@?nA?jd@AhiA@hF@bNTdBDpBFhFPhFVhFXfBLlKr@jGd@pJr@`If@hIl@^Bdn@jErF`@zLz@zVhBpc@|CjGd@nGb@`QlAtF\\fFTdFR|DLh@BrKN`HDfH?lC?hDCxLSl_@aAjLYbTe@bFEbCCjB?bF?fODhE@dPF|CBnABjAC~CBrSJN?|C@pI@~@AjDBhC?jI@|OFzB@bMB~AChEI~BIpHe@fEe@xSuCr{@wLvG_Ax@KbEi@xD]jH_@zHQ~@?fE?|e@VdH@vDFdDJfDLfDVjIv@bO`BbAJ|PfBxCVbDRfBH`@@dEJhDB|[KlBAnJE`SGrE@lKDxCBvB?dC@nOFrD@|]Np@?L?bLFjCB`BFxG^dR~AhHn@bHd@bCJ|EHf@@bC?bCCfGMrEUdJq@xGi@lHc@lBGlFIhDAjNFfFBpRFN?N?V?F?H?tA@lABlE@fJDbGB|B@rFBtB@~MB|HDvSH`UHjBCpDMtAK~AQp^sEpBWzAOpAKvDKz@?zDD~@DdKr@hZ|B|D\\rC^tEx@pHzA|LjCpAXn@N\\Ft@PvBb@xFfA`BT~AP`BN~AJfABvBH`B@~DC~AG~AK|D]~ASzDq@pOmDdDg@lBQpBKjBCnw@UhIEvCAz@?|PEnOEfZK`OEvHBzCDbNb@|Z`A`k@dBzJXnCJpCJjCF|Sp@zCD|B@zDA|CIdI]fP}@jLq@dEQ|EMlCAnFBlKPff@r@tg@r@nEBr~@f@dDBjA?dz@d@jC@pA?fQJ|JBtVPt]NvQL|CDvCFhWt@v_@jAbHRxb@pAt@BrADt@Bn@Pn@D`AP\\Jh@VLFjAjAf@x@R^p@hBf@rATXh@d@b@V@@x@l@VZFHVh@Ld@F\\F^@P@P@jALrAApAC`I@xDA~AAfK?x@CpOAnK?vNCjOAnE?fBCvL?vRAd@@|IDxCN`GPdDR|CLlAd@|D\\fCXhBX~AZ|Al@tCBHDPh@tBBHnE|O`AdDt@pC~HrXBNBHFRHXBH`@tA~GjVV|@d@`BTv@r@dCr@pCj@vBzBhHX|@xBbGh@dAd@dAlBxD|@~ABFnB|C~BdDfCxCjCpCrCfCjA~@nCpBtCdBjAn@tCrArAj@bCz@lBj@bDt@lDn@xARzAL~BPt@DfEHbID~BFTBrBRx@NrBd@z@Xr@VfBx@x@f@`An@p@f@~PbNjCrBZT|ArApCzBvBtAx@d@v@^bDbA`AVlATTDRBnBNfCFlRg@V?fBG^AdCCnBDbBLz@LvB^tBn@pBx@lBbAt@f@r@h@bBxA|AbBvAlBh@v@f@z@hA|Bt@fBLXz@hClCbJXbAxI~YDP`FrP|HxW|@|CbWf{@jC|I|CjKPn@|@xDd@bCf@|Cb@vD\\lDDv@NbCLfDFzD?fECbBGbBQdEMnBeAbNYlFM~CGhECxB@pF@`A@v@NpFJxB^nFPvBTtBVtBZtBx@hFlA~Fl@bCl@vBh@fBt@~Bj@`B`B`EjBbEhExIdA|BBHl@|Ah@zAhArDbAxDz@|Dr@`Ej@dERbBJpAPvBJdBRlEDjBBxECxEMzEWvEwA`QEl@uCn\\Gx@i@lGqBnUy@pJmDva@OfBEb@wDvc@AHAHu@vIqAvOm@|GYnD_BzQa@rEYlDQ`CMnBQbFEtCC|DBtDFjDLrCJ`CDn@V~Cb@xEbAxJPlBFfANpCLzEB|A?~DClCKtEI|AO~BQtBa@vDIp@Mx@YdBc@~Bi@bCYjAgAbE}@vCe@rAm@dBY|@iAzCcAbDGNWbAw@jDYvAYfBQhA_@tDWvDGrAGfBC|A?|ABxDF|BPbDbAjN^zFHxBLvF@~B?d@?rACxDMrEW~EOnBQnBi@xEs@tE_CdMYdBUdBe@vDSzB[pEQrEEhBCrE?jBBhBJrEHhBNtBd@|G\\vEPfC|Bf\\fAxORhCDp@xAzSTbDTtDJpAHhAdAdO\\|DPjCb@rGPvCDnAHlE?@AnES|GCz@g@vSk@fTCnAIdDA`@[hMIfCE`BIrDChAU`JEdBGdCAPg@tSc@`QEtAEvAKvEq@vV?BC|@CdBCx@At@Af@ErAARE`AM|GEtA?NATWtKA`CBrBF`BPhCXzCn@dEH^f@zBx@pCTn@l@~Aj@lAZr@x@xAjAfBpA`BdBjBp@l@|AhA\\T`@XPHj@\\bBv@|@Zj@Pr@RvAXXDv@HrALhAD`BFTAbCEbM[nBAdCGNAt@CpCIN?jAChBCl@C`FI~FIPA|EO`@A`AC~BEvTm@jRa@x@C~@ArSm@zBE|Qc@~CGh@AX?b@AT?`@AnI[tJS~BG|GOtIUvISfUk@nEMhR]rSDdHBtMDvULt@?|@@dF?~@EtAKxASdCo@bCy@hAc@jJ}D~@a@tFuBjGeCz@[f@OtBe@nAQlBQdBCnA@zC@lB@hC@j@?x@@fF@pNBzJHvVH~A?bA@~A?`D@pHPzDNtAFv@DnELtFH~LDnB@rDBvNFzFB~QBjB?bC?n@@r@?rZRrg@JbGF|IBl@?~@?bHBzFBvB@`D@d_@NvNHbGFbB?dEBpURhAB`AJ`Ef@|Bf@dCv@`AZv@XDBv@\\fBv@bDjBr@^zGdFbBfAfAp@h@VxBt@bATpBZlAJrDBv@@`DFvr@b@zA@fCBfEB`EBbC@lA@pA@\\?~@@dA?tCB`AHjANd@Hd@F`Bb@h@Rx@`@~A|@bAt@lAdA|GnHbMxMdAhAfAjA~@`AjUrVrJbKr@t@tSvTfAjAjCrChBlBzKpL`CzBvAjA|AfA|A~@b@ThBz@hBt@fA^nA\\`B^|AXd@F\\FbBNhCLz@BL?L@n@?r@?dDKdEk@lCg@tDiA~@_@\\OpCwAzDeCdCsBvDsDdAeAjCiCfCeC~[e[jBgBnAmA^]r@i@|EsDlCuAzAu@tAs@nAo@rAo@|Ai@rD}@jDe@|@Gz@G|BIxBAlOXjNFjABX@jJJxKHlBB`DBjJJnHBpKJnKHbBBn@@vAAn@?n@@|GKlGQ`BCdD@nHBpHBfA@fGHhB@hDBxPN~EB~@@z@@fNLdCDnA?b`@PjWBrB?tB?j@?p@@fKDb_@DjJ?jAAdCAfDA`AAp@?pH@jD@~BEf@@X?zPDnB@hD?zKBlJ?`JDzF?hE@lB?pF?`A?b@@h@?\\CdE@zB@~C@~EB~C@tB@tCBrMDrB@zC@fIJ~INzBFjBFt@Bx@DrADbEBrNJvQFvB@`D@jFBnH?zA?hO?jAAlA?bS?vMB~B@nC@~F@fHG~AAbDIpHG`BA~C?l@?h@?|@?dKDf@?lA@pD@X?tG@vD@tJBt@?z@@~A?fKAfEAxOMbVDvIKVCjC@lFJlD@jC?JIzECxB?d@?Z?xC?jB?|AApCDl@@h@@zC@x@AlA?`AAn@@|A?jB?dB?bB?|D@dA?tA?fD?bBAh@?n@?LHZ@|@?dA@t@?jC?V?~EAf@@Z@xEJp@Bt@B~DNzH@n@@rFDbNH~FBxJFbBBxRJrA@rNFxE@d@@nl@TbHBtLDhD@tFBh@?vA@Z?dC@r@?n@@zZJvIH\\?pA?fA@fEBpBBb@XDFJN?rBBn@LfARx@jB|D^~@Nr@PhALfBD`B?pC@xE?N?tG?dB@pGBjAPpGB|ABH@`BEza@CdJCpPBvCLfDNrC`@lEPzAjAtGf@jBFVx@vCz@`Cz@rBxAtCnBbD\\d@`CzC`HhH|@z@xLbM~e@nf@~DrEpCvDjCbExBvDpCbG^~@l@xAxAhEh@~A|BnIvBlJdD|NdAhEnAhE~@|BrA~CfAtBbAfBrArBhBdCbC|ChBnB|CpB~EnCvEpBtEzAdB\\zBd@bBPzCPjHh@bE`@fDVjBDjAAjBKnUoBvi@iEbCU|De@fEm@xDo@tDu@nAYhAUlCw@lBi@PBtAQnF{@REDAHADANCbAQjDk@hAO`DWjHKtBA`A?tGNjDFfFLrEHZBxAB~IPnf@fAlAHlAHnC`@jB^~@TdDlAfAb@dEvBpBtAhBxAxG~FdDvCxDlDvDlDzB~B~@hA`BzBpAxB\\j@~A`D|@pBRd@d@rANd@v@rCRt@~C|Nf@hCtMbq@x@|D`C`MXpARbATxAJp@Z`DJ`DBlAC~BAzCUjPk@dn@CjDAzFFvI?dAPxIRlGRfFRxDP~CRlCDt@VdDV`CZpBDNj@fCj@jBb@fAFNd@hAR^jBbD|GfLtA|Bb@t@x@xAh@hA`@bA\\`A`@zAXpATfARnA^bDFdAH`C@bACfNA|BApEGzXOxi@?j@?d@Mzc@?~DC`LAjCGnUEbHC|BMdXCzGK`PA~@?lVEhLAp@An@K~QCvCAtEG~HCtDWze@EjIOnNy@po@QnNCzAGhFi@pa@Al@EfDGvDAjAApAKfN_@fi@A~BGjJEdD??GxAKnAMdA[vB_@hBg@fBsClIe@bBa@nBSjAQ|AKnAIvAAj@C`BAz@BpBNjCx@xI`@pD|AbP\\rD^xDz@hJNxAlArMJ|AB^D|@BvA@zB_@~QAZ{@vb@]tPCn@?\\KvECr@KfHInCKrBGj@Gl@e@nDWjAa@|Ak@dBeAnC_B|DcBdEsBdF{JrVm@xAaBdEeEfK_DnHGPs@zAa@dAuAbDaAjCg@dBc@pBiD~SeAbHQrAUxBMdCAv@CtB@p@Bh@F~APzBTjBj@vCNj@j@lBf@tA~@rBlBlDvE|If@|@dA`Cz@~Bh@nBTtAH`@NrATjDFtABhEC~`@?rJBrLFhX?x@Ht`A@jQBbY@hNDjq@?x@?fC?hA@fF@vC?X?zICbKYlZCbCC|DAr@s@lz@q@pz@EtEa@ne@CdGAnEDzHBvARzOBlEApMMxZAxDC~JGxNE~DGrDMlFKbD]lHOpDc@dNK`GS`n@?FGdP?t@AfBDzIFtBJvA^dDHdAbAvEZlA\\xAz@pBxChI|AdEbDzIHTvC`Ib@rAvA~C~A~C`A~A^p@pBjCbChCt@r@d@`@\\Vl@b@lBtA^R`Aj@TL|@`@pAh@vAd@j@PJBbB^nB\\zCVtAF~LXvAAtCGbB?bBCvBEjEQdAGbF]nG_@xBGp@?`HI`B?`C@pWB|C@tC@xD@~P@x@@jD@pIA`B@fG?fGM|I]dF[lEW~@ChDIfECzJ@dYLbIDxDBrFBn[JrKHvTFv\\P~EBjA@z@?h@?xC@vBBj@@zEDL?fBBxA@lA?zA?nSPrKDbMAnJF|@@l@?d@@tB@f@@bKFxGFvXTjA@zj@b@fg@\\|r@h@f@@b@?bEDj[Zv@?l@@j@@tBBf@?h@@bHH|IHdSTnAD`@Bb@CzDFzZZdFFdCBX?|TVpDHh@D|F@`JLnE?vGBrD@rA?~C@xEFnTThXDpB?xB@|A?b@?~F@hE@zZFzk@HlVKzJ?x@@dBA`@@|BA\\@jC@`@?zG?~A?~@@jDA`k@HbGLjCRl@FXBn@L`Ez@vBb@v@XtCtAbAj@xAbAbAv@pAjAtBtBdBpBj@z@xAxBvApCjAhCfIzSbQvc@xBlFp@`BhBrEpBhFtFrN`@`AtL|ZjHjQx@pBPb@`@bAf@jAf@nAr@dBhChHbIrSzAxD`@dAn@`BtBpFjAtCtAdDDLdXvq@~FxNpDfJ~Qle@fCnG\\z@j@zAnA~Cj@jAFNpAjCvBzD`CpDp@~@vEhGbe@zm@|LdP|AtBjClDrCtD|BvCxAjBtB|Bx@z@`@\\xAlAx@h@lBhAdAh@j@ZzAt@rFfCxCxAnG|CdHhDxVrL`EnBn@ZjIbE|BzAbEfDlBpBlBxBt@|@`ArAnAjBxRn[j@t@h@p@v@x@f@f@tAfAPLtA`An@d@dAx@bAv@dAr@dFpDbErCzB`BnDbDp@p@vB|BrAbBfDpEnIbL~MxQjA|Ax@`ALLZ^zA~Ax@r@bCxB|@t@pEvC~^`ShAt@r@l@nBdB|@~@hC~ChAfBv@rAjBzD@BnAtCjHxQ|FhNnBxEnDvIhA`Cr@rAt@nAtAlBlC|CzArAx@l@nChBtBbApBr@nBj@~A\\vBVlFl@jNpAzJ`AfAJhOzArIz@jBXv@Nz@NpBj@nC`Aj@VhCvAjAp@ZTz@p@^ZrBlBzAbBfCrC`HhI|BhCv@v@`Av@dBnAb@ZlAt@xBhA`Ab@fC`AdAXdAVfAPlANPD`@D~CTvGDlFHfBBpABrFDlXLJ@d\\NbFDnHDdSL|ZRdDBvL`@jCHvBHjOj@lDLx@JrDj@~@Tb@NbCt@HBLFxDhB~DnC@?pAhAz@z@v@z@`CxCjAbBhAlB^r@|@dBp@~ARj@^fAl@nB~Lvc@HT\\rAt@hCz@~CzMze@t@xBdA`Cn@xAn@rA|@lBJTrH`PpMpYfDnHpDhHjBxCXXz@~@~AvAjAv@pB`Aj@TxAf@XHpBj@pAPz@DlABtKDdVXx@?rA@h@@nC@nq@j@xABbFHnC?V?`CAbBKfBS`Ce@lHmBxBi@PEdHmBtEqAdBe@|EgAtHqBDCnHkBr@On@MNCvBYfAIxBIjB?fCH`BNrBZpKzBxDz@xOfDhJpBbYfGRFd]lHdDr@fAVnMlCfCl@lX~F~A^t@RfD~@~DnAn@Vz@ZtAh@`DpA|NnGNFnElBhGlCxPjHr@\\hBx@RHzBbADBzGnCzI`EHBJD~At@`@NjElBdDtAhF~BdA`@fAh@d@PhE~AvAb@n@PbAVbAPbAN`BNf@DbADjABxA?`CE|K[hIUnBGfACL?^A~GWnCKrDOjG]ZCxAMfFm@bG{@d@GzCg@f@INClCc@tEu@jBYzDm@r@MtGcAdE_@pAGL?VCfEE~BD~BJxE\\dZxBxG^tFR~FLpDDlA@~NBhX?nBB`J?hR@fDEtDOzD[pBUtCa@lB_@hCk@~JeC~A_@vAWv@M|@InBIhA?L?jBHnBPhBZhBd@bBn@bBx@nBjAvAfA`B|A`AfAZb@n@|@lAnBf@v@jOzUHLrBzCtCjEdA~AzG~J~@rAjAfBpApB~BjDbBxBX^|AzAn@j@bBlAdBbAx@`@nBt@hBh@z@Pv@NnANd@DxBHvBAz@CpBQ`AMtBe@rBo@v@]jB}@fBgA|@s@rAiAjFyE\\YdNeMdF}E~L}Krk@ih@|PqO`@_@zJ{IpG}F~[wY~JcJxAsAlHwGbb@k_@`CqBx@m@PMbCyA~@e@~@c@`C}@dCq@bAShCa@bAKdAGdAEjCAxr@XhID~SHzA?xACzAGtDUxAOzASxAWxA[pD}@vAe@pAg@rTqI`A[dBe@|@QpBWpAI`@ApB?tBHpBRx@LpBd@lBp@jBz@hBdAbBnAn@j@bBbBxHzI~UhXl@p@PVJHFHDF~@lArB`ChFzF|AzA~AnAvBpAfBx@zAh@n@PfB^dBVhBNz@Fv@@fHDdLBT@vk@PnHBjAAvBK|@KvB]rBi@fBo@bAc@t@a@jBkAdBuAp@o@~AeBxAoBrPoXnGmKXc@lAoBf@e@l@{@vCcEb@i@p@k@`Ao@ZObA_@|@Ov@I|@AhQr@x@E|DV^@fCLnBLhATxB\\FBhBb@`ElA`Bd@x_@`L~Bx@n@ZzAx@p@d@j@d@tApAf@l@jA|AdAfB~@nBx@rBXbAZrAzN|m@`D~MzGjYtNlm@~AxGTbANn@pFjUrBxIFP|BjJv@tCXfAfBzG~AnGh@vBrAvF`E~PVhADLbMvh@fFlTnDlO\\dBFVDRDNVdAFXP|@BHNl@d@`CPdAP|AJ~@NjCHtBVrHJ|B\\lFlAxKz@tHBT~@zHfAtJ^jC^zC\\rCB^|@xHf@nEtAbLHn@LzAFt@F`ADdC?~D?tD?zF@|CDnM?V?N?L?NDlBFtLDjDBxDBzE@pB?n@?vCB|E?PBrHBnA?pI@p@AxI?R?hCVzZBpD@hAHhK@d@DrFDlJ@pB@hBDxE?pBPxP@tABnG@vAJtN?PJ`ONvSBbCFlJBjDDbI@|@F|GBnBPhNBxCDrG?pEDxEBtHBvAFrCHzANnBHz@Lv@ZvA^tAd@zAh@tA`@z@bAdBx@lAjFlHvDhFlFpH~CjE~BbDfNnRrQvV`OrS|@nAf@p@fQnVlApBd@z@vA|Cx@zB|@rCf@hBj@pCz@nFb@~DPdDHjEE|UUnF]rCi@vCi@vBo@rBu@fB{D~HGNyCzFoB`E{@lB[lAk@lBs@pDYpBIzAIfBItCD|CTrDdBxQvDjZZxBb@`Cf@vBn@tBhAnCt@jB`AbCtApDt@|B@@Nd@x@|Dp@tED\\ZnDBd@DlADbF?\\EpFAtRCvKA`X?|N?rHAhF?nF?P?t@A|H?xFArE@vL@lZCpr@C~N?|@EvHGd\\CtFA~CClV@fDFnBN`EJv@PfBZzBbAfFRx@fAzDd@lApBlEl@hArC~EjAvBb@t@f@~@lBhD|A`D~@zBvBxF`AbDb@dBbAbFVhAt@pG\\pDFr@JhBFfBH`E@dBClOCvB?`BAzI@zBIvIA~@GhB@dF?tA@pD?vDF|FAfEEtSAvMEvKCdb@ChEAbIA`KC|NAzOA|CDZAdF?`@A~DAzEDt[A^EjPJpD@jCBvCLlABnAh@zBt@jDRr@BHrA~D|@pB|AvCnBlCl@p@`AfAdAfAhEhEz`@xa@fAhAj@h@~@dAj@f@lFrFjB|B|BnDxBpEz@tBrMb[lCpGZt@hAhC~AzDfAdC`B`Ex@rBx@jBvAjEn@vB\\`BjA`Ib@bHR|Pf@pa@TdMFbHDvDTvMLpIfAtz@HdG@|@JvIDzDLnJFjGBrBChIGvCClBAb@Cl@IdCEv@E`BMnDGbCQtI_@bLc@lMc@dO[xIM|E_@hMEdAEbA?dB?bALlCXbG\\|CVbBh@pCb@jB^rApArDlBbE|G~L^r@~CvFvAjCd@v@hA~BXx@z@pB@Dv@nCd@zBJp@ThAZlDZxE@nB?dECfFEvJCdFGpU?VGlNEbSIrO?lEIzLKja@CvEKvS?lf@?nA?jU@f_@AvD?nF?zMG~RCt@I`ESxDU|De@`FmFrl@q@|HgBhSsArOYhD]`EcAjLoLnsAw@lJKpAMv@UhAs@nCi@nAQl@aBtCoB|CuB~C_CbDYd@}BfD_BbCeCxDeEhGwCvE_AvA]t@yArCsAtDc@bBa@bBWrAUjBUpBW~CIbBC|@ClBAn@?lCA|D?rEApGAVEjPEjRClEC|LKpRCzIIdNCbKCvDFpHTrDBVN|Ad@hD|@zDx@rCpDpLfMja@nF`QLb@bBvF`AfEx@rEZ~BTbCXjEJpBDlAAhICpPEtOAjWElPGdAIhCYrCShB{@~FkCvPuAnJiApHyBdOiC|Pw@tEiA`E_@~@kA~Bc@r@oBfCcE`GWd@mAdC_@hAGNQd@s@dCSxAa@zDGjAAlAAtBAvDCpEEhGGdJC~FEnGEbBIvBOpBc@zDMx@kGnb@aCzPUrAoEnZiEdZIj@yHxh@aIpi@oGfc@qBhNkGnb@}BlPqBbN}I`n@SbAaAvDUt@y@nBeAfBcCrDGFgH`KkAbBm@`AYb@kAzA}AxBuHxKgDxE}CdFcAtBcA|CWrAQdAM|AQjBIrBAxB?vECxUAtTAbB?|B?VAdJEnSEfGG~P?ZAn@AdHAjJ?jCK|CA|@c@vEUtBuFt_@Ih@gCrPyBjO_ArGmAvHoAjIkChNwBhNq@tEsC|RgArHIj@o@hEcCrPy@`GkCzQ[tB_@nD]nC}@zIyAvKaBdL{Hfi@WjBo@bE}@jGeD`UaBhL{NbcAuB~NuCbSqEtZQrA}C~SkCzQ[rBo@tEQhAyEh\\e@`DiEjZKh@iFr^qCrRsD~VuFd`@?DoEzZcDzTCPaBxKsHfh@qC`SaB|Ky@xFqAdJaBhLuFp_@}BdPgHrf@mArIc@~CsIhl@aLpw@aBhLUrAy@bDi@dBs@rB{A`Du@nACFsAjBkAxAqAnA{E`EaCjBgDhC}ChCw@p@mHvFeBvAo@h@wBjBgBnB]b@Yb@m@z@m@bAiArBkAnCqA|D[rAi@zBe@bDMdAMxBQlECpBArBBdBDl@Dz@Bb@FzAbBrT\\jEDj@VjDzAjSLfBb@bGb@tG\\fEX`G@dDK~R]tq@C~BOv`@FxAJ`Cv@nLnAjRD|DA~B?|[E|SEp\\?hICxIUxf@EjHQld@AvBCtDCfECx[K|y@AhUCpJEjPAbC?z@Id^CdEIr\\ElFC|JWrZInKWte@EbLWrKAd@E`B}A~`@}@bUoAl\\g@tMoAh\\o@fPoAtZIpBMhDIlBE`AKpCWzGgF|rAs@|RExBKhOAlCGj[Mv`@?bK?zA?lACnI?Z?n@AhAAv@Kzg@?VDbDHzC@`@XvDLnAh@dEp@|D`@pBvAfFbDrLBLzBpIlAtEXhAz@xCj@`C`ElPfC|JxA~G|BlLlBzJ~@xElCzMhCjM\\lBJjATvCHzAB|@DjCErD?JG~AEl@KvAGn@a@rCYxAqApGmBhIUz@cAlGe@vCGf@UfCWzDCdA_@|O?zACpBAlAC~EWjb@EfN@HGxECjDKnDc@|HoAtLU`Bu@nE[vAI`@_AfEo@`CoAjEYbAqJr[cCrIITkK~]uI|XiFvQUx@cAzDgAlEAF]nBShBO`CIlBA\\YxRC`DK~M?lA?vCGhEEdACfFIdEE|EStQI`KAxAK~JErEEjEGrDWpYAxCBnAJxCh@zHb@bI|D~n@NbCLxBbAnQ^xGVpDNnA@Jb@`SPzHFhADr@R|BXzB^vBd@vBh@pBp@nBr@jBz@fBpAfC|@`B\\t@|@pBBF~@dCf@`BLb@h@|B`@vBL|@Lz@J|@\\zDH~BD~DC~BG~BGbAEj@ANkAhLe@bEkAnKE\\K|@wDd^a@lDkA`KkAzKw@fHmCdWe@tGkAjQQlDOjEOfGi@la@GfD[tX?REtEMfIYdROvMQ~J?Vq@vv@C|AM~Mk@no@KzHCrGAjA[bPUvQYvWKjFEhCO~OI~II~ZG`QElF[dIQdDg@|FCLo@jF_EjS{CvOUrAoAxHiAtIkAbMo@~HWfEq@pNGjBAn@CdB?BClIAvA?hLHxO@pC?lFFdZHnPDvHF|S?fBArC@|D@v@AlAH|^DzV@~@BnsABnDRpKHrADx@PxAJt@^hC~@xEZhAd@|Ad@lA`FfOrA~CrA~EfDxOjDjSbA|Gh@rFPfCJ~B@nBAvWAhO?|E@nQBv\\Bb_@Bt`@@xD?jC?dSJtyACtDApDB`D?\\C~AAxCFvG?pC@lC@tTEtf@KvQGvHElCMnOa@je@g@|n@KfJQrRMbSOrS_@|]CnCCvCExAKbRKlHEdI_@|a@]p_@O|COlBQjC@lF@xC@dA?|KC`JCfGCjMBbAA|@AhFCfADzJ@nD?p@CvDInQGlL?rS@|UDdI@`DTbNF`E?bHE|GIbNAdBm@`j@AnAEnLE`BWnWCR@^EtC_@`YAz@Wd]o@hi@k@rn@UhNKfF?~BQbHk@zWAFIrHk@tYWfK?JOxGy@t]ElBKzCAnAg@fPAz@?HInDU|G]fF_@~E?BcAtJiCpOELgNth@eChJsCrKmBjI{A~HKf@AHQz@CNAJkAjKe@fGY|Ga@nLGvBC\\GpCKzDw@|T]~Go@tIAD]zD[nCIv@a@jDe@pCQjAgAlHcFnV]`ByDjRc@|BqCnMgD~PMr@}@hEkAvFs@jDm@tCiCxMqBrJYrAk@vF]zDAt@IrA?@KzDS`J@~@b@fXh@f^T~G@d@V|N\\lON~FLbHt@b^j@b[h@zZ?T?lFBfEF`RFfL?d[BzU?vQ?pBH|PBpH@fBBlXEvO?lD?~A?|DFtL@pEFpHBz@JvTFpMPz^Cr@Pb^@tDBpC?tAXxm@BlD@nFB|G?x@@~B?lCDjLFl_AFtM?zL?X?X?N@rH@dXB~i@?J?TBfr@@xO@zi@?PBdo@GnL?f_@?tEKd}@?nJ?\\AjPEpKE`YCh]AlB?xEDnLJj_@HhNJzYBtGP`i@@fATzj@DlPFbSDpJHpXBjC?lVD~\\H~S?xT@dJ@~L?h@?~G@nC@|JHhe@ArC?vEJn\\?jEA`AIlDErA?ZA|B?zA@|C?f@@|B?d@@fD@~@?lA@~B@xG?jFDtIFtUHnTDzIAlD?jDDvI?~@AvG@nB@z@PbY?rA?fEB`ED|DBbCNr]DrCBfD@~G@vD@j@?bAFnC@xG@`M@xHGtMEzCGxHI|FAhJD`J@zG@hBDtDL|WH~IF~GBdMH`QJxIBrILhSBfIApJBlI?nJBpID`b@?rFHlU@tBFhPHzID`KFnHLvQBxEJ|PDpFFrG@x@BrCXh`@F`GHlQFfK@|CFzK?@@dBNvX?vADpl@BnAJnCL`BD^d@pD\\rBdD`Ux@jGl@nGB\\Dj@TtDPlEFbCDjC@lCLpXF`OBhEAF?bABlI@nB@dB?TDjDKfIEr@UhCOdBiA`Le@|CCNc@nEIjAMrDAx@Cn@@`ABtB@z@HdJJrFBbAV~N`@b[H|F@H?HJnFLdKFjHHtG@RRjHL|A\\hDVzAZbBb@xBv@pCh@`Bt@lB~C~Fj@z@lBxCpJ|NrApBjIlMlMfSt@hAlAnBbEfGxIhNrGbKnAxBj@bArBrCnGjJzDpFbBvBxBfCdDbDnGlF|E~Cz@d@hD~A~JlFpBdAlLzFvShK`DfB`BbAjBxAxBlBvC|CdC|CpAnC|@|BbArCPp@z@lD\\pBZvBHt@@HJ`BHlA?|@@nDAxBOnDYlDm@bE}@zDw@hC_A`CeChFy@`BYx@[|@k@lBa@bBcA`G[dDOnCGtC?lDNrLLhKDdCn@|`@v@`k@PrO?v@FxKDvDRdQHxIP|JHfHHdFl@bi@F|EL~HLvLHxGXpOLvHL|Hf@j[FzBLlKBhBBfCd@vQD`DBxABdBB`EHlEd@`VPlKz@bl@RpK@r@RdNfAdn@@dBHbH`@xSzAnu@XnTXxOPpMFhDJhD~@li@N|J?bF?f[GlX?pJ?j@?bBQlxA?j@?xC?hC?f@ApOA`NCjXChUCdQAhRApMCh]AfF?pB?|@CfTCx\\AtCApM?~JEnp@?`GCfQ?hM?~C?nMChp@G|ZAzI?zCAhA?x@AxOGppACzO?t@AN?P?dC@fr@?rAKpw@AtJ?hB?bFEhy@Ct\\?nC?tB?`FB|HTdWRfSVfXXz\\D`FVpf@NhNh@|d@RlQ?d@LhL`AlaAj@zi@JjMb@hj@Ar@@lB@vI@hDD`C?xA?p@@l@?r@?bC?lHBbMB|BBjC@nBBjDLxR@rBNvh@EfJUtFi@dHUhBo@hFe@zCeCxKgCvHsF~L_IfQuAnDYr@}IrSkAjCuA|CqAvCaDnHwB~EmE~JqG|NsFpMgBfGuAhG_A`Fk@|DKx@i@xFu@fJCjCm@pf@GlKW|f@GrOIdQE`EUrb@UzSc@re@CxCUxXApBk@zq@GtLIzMApA?dACfCSz]}@jjACvCAlAwAvlBCnDO`UY~e@q@bq@AxBAt@AxA]zf@EhEa@jl@MvRGzCc@dVIpFOlKUzPA^C`@Cz@K~Eu@n]O`K?xAEdDA\\GzCIlFI`EUhN]hSI|DGdDGvFC~@?DEtBChA?\\A`@I~Fl@DD?LATGnAc@pEuAxDiAl@OFAtAED?b@CpG@v@@`KHvA@dVT`]ZjBBP@vKPrBBlOL`@EbB?dJVhA?P@n@@R?r@@t@B|@DvCZdAN`BVlMrBfdBlXpQtChKbBVDxj@|Ihb@zGbl@hJpATlG`Av@Ldj@zInCb@fDh@zAR`Cb@xQtCfRzCp@Jd@H~Ev@|OfClUrDpt@jLv\\nFp^zF`c@`HdYpEhF~@vbAjR`LvBx^bH~_@rHlz@`Phu@pNroA`VlAT`Ex@hBb@pD`AtAb@di@~Otd@bNtFbBrBn@nCt@xNnEjFzAXHjEpAv@ZfEnAvIfC`AZRFXFpTtGPDfMxDzd@bNla@`MjCx@vc@vMzBt@zAh@fDxA`Bx@dNpHdSvKlB~@fB`ALHz@b@tGtDxGpD|GnDvGrDp@^x`@jTzGtDhE~BzElCbDbBdJbFhHxDbKtFzEjC|PjJbP|Ix@d@j@ZvBjAlGhDvJnFjAn@|F~Cn@\\~GtDlCxAXNx@b@nNxH~DzBrQvJd\\nQ|LxGZPn@ZXNlDlBd@TnGnDt@`@HDJFnKxFx@b@fAl@|BnAfDhBlUbM|DvBfDdBjOdHvh@pVrB~@jClAbUlKtmAdk@n[~Ndg@nUbNnGfIvDrJnEjLbFNHdRfIxM~FhKpEdGlCnNjGr@ZzX`MlRjI|\\bO|@^r@\\xDbBfYbMb@PfRlInCjAzDdBnM|FTJLFrJ`EzB`AjS~IjCjAhCfAnB|@dBt@vErBdMrF\\NvNnGTJd@Rh@T@@vMzF`FzB~UjK|@^xFbCpAj@vd@hS`FxBrB|@`OtGtNjGhMtFdKnEvKzEx@^TJhRjIhGnCbDvApGpClLfFp@XbEhBhGjClHbDjNfG`g@nTx@^fc@jRtCpA`Br@v@\\|@^pNjG`EhBVJfH`D~At@bL`FjCjAJDPF~@`@|Q~HfCpAtBrAx@l@`BrATRbBbBr@x@bBvBl@~@|@xA`B~CdH~MbArB`@v@FHp@lArAhC`Ql\\LT~EpJrG~LfDtG`AtBv@nBJVpAnD`@rA|@bD`A~D^fBJ^h@bCBJXjAh@dBj@xAnAlC|@dBr@fA~@jAPVHJLNNLZ\\xAtApAdApBpA|@b@bCdA|@ZlC|@hBd@dB`@dCd@tARlD\\dCLvOb@`DP|@Jx@NpBd@t@VDBp@Tz@^bAf@pAt@hKnGpIhFx@f@nAr@PJnLfHd@XFDRJj@`@jF~C`EbCzBrA|A`AnC`BfL`H~@j@jJxFpGxDnBlAdUfNFD|LnHbDnBbEdC|@j@hBfAbF|C`FxCfAn@bAd@jCpAzBfAp@^vDxBvA`AxBvAbNnI|A~@ZPx@h@~AfArAdAhAfAdAjAt@`APTn@nAhAvBxB`E^t@`DlG~CbGz@~A~CnGjAvBh@|@dBfDt@|A|@tBj@xAjA`Dd@nAh@pBx@fD`AdFBLN|@RfAXpBLz@BX@PN|@rCnS`@`CZvAhAnENd@t@|BtA`Fh@dBfDjLz@lCTn@HR`A~BjAvBn@bARXx@dAzAbBp@n@|@v@fAz@hAz@rK`Ir\\rV~DtCl@^tBpApAp@rAn@lDxArAn@l@^NJPLLJ|BnBdDvDlE`FvC`Dl@n@fAtAj@x@v@dAV`@lAvBpBrDpB~DVl@j@jAp@xA`BbDp@nAf@~@LRJTHNHLnAtBxFnJpFfJl@fA`@n@~D|G`A`BT\\b@x@NXb@x@d@hAf@vANl@FPd@vA\\zAFXXrAXjBTlB^hDVhCVbDFl@\\lFZxGV`IFjCJjKFhD?L@|A?`@FxGFpCX`E?B@BVbCFj@XvAZhAXfAfArCr@bB|AjC`@p@^l@r@v@~@`ARTn@j@tAdAf@ZhBz@~@\\rAd@rAZ|@NhAN^DVBnAPfAJpHp@|D\\h@D~BJr@@rFBrA?f`@HjIBpG@L?L?|A@zP@p@AR?N?|ADn@Fx@Nb@Ld@NrAj@nAp@hAz@lAdAbBzAJJLH\\ZTRNNhAbA`Az@zDpDlAbAr@l@jD`DlBbBnD`Dd@^hAt@x@f@~@f@n@Zj@TdA\\\\Hj@N|B`@l@DfCL|FBf@@j@?`@?^?dAE^AV@v@@dB?`C@rABz@@x@AvBBH@lA@pBBpACtA?lC]z@S`Bc@lC}@vBu@dAa@XK^Ot@]zAk@lBw@HCr@UZQzEcBnBy@ZIRGJEb@OPEfBa@dBSlAEn@?|A?J?J?J?H?fDF`@?~@@\\@|A@nBD^?f@BbDDT@R?L@rABhCDhFHx@D^Bz@Jz@RVFbBl@vAr@`At@z@t@vAfB~AfCjA~ARXhDlFf@t@JXVf@DHFLHNN^@HJ`@FVNdAFjAAjCClHGl@CvAIhDGfBGrAInE?P?ZC^Mr@ADKZGJIHKFKBO@S?UGSEOGKEIGEGEKCKCM@M@KBMFKHILEt@IrBDZ@^BL?VAj@BX?R?P?F@PFTJTNJHTTRTf@v@RR`@Z`@Rd@Pt@BlCFX@rEBvFPjAB|@BV@fABP?",
+     "encodedPolylinePrecision": 5
+    },
+    {
+     "summary": {
+      "lengthInMeters": 980170,
+      "travelTimeInSeconds": 34130,
+      "trafficDelayInSeconds": 0,
+      "trafficLengthInMeters": 0,
+      "departureTime": "2026-12-07T17:07:03-06:00",
+      "arrivalTime": "2026-12-08T01:35:53-07:00"
+     },
+     "encodedPolyline": "ctsmF~jg`QjCDZ@\\@p@@IjFANAdBCpBr@D`@@R?bCFb@?z@BT@N?Z@l@@P?`@BR?\\@V??YCmAAO?sBBaABiDAkAEy@I{@Ek@CQYoBSsBQwBM}AAMEOQs@[wC]eDQ_AW}@EKKWYe@KKOQKIQKWMSI[Gm@EI?]A_ABYDYDy@PkBd@]Du@To@Lg@FO@Q@e@@s@Bw@BgCCcAIaBQYGi@OWIME[K{@[w@a@aBaAgA]SESEG?s@@WDKBMBGB[Na@VKJ[`@MTOZOh@Ih@CPA^AdAAjAAf@?VG|CGr@?ZEhBCvACzE?XIfEEhFClDEpBAv@Az@?PAb@ApCGfG?RGxG?JAH?^?`@K|I?`@@f@?PBfA?P@dA?lH?FDxC?J@FBdA?d@?v@?l@Cn@?B?b@AHAb@ItDGvACbCArAAx@EfF?^QrP?t@KxIKnBQlBIr@Y|AaAfE{DzP]zAaA`EUv@Yz@e@hAe@`AS^k@z@u@fAgCdDOR??oBjC]h@[b@u@rAUd@Yj@INEFo@nAIN??oAhCQ`@c@`ACFQd@K`@AFGZEl@?P?H?HFr@Jf@FVHTRh@PXd@n@TRt@d@pCjAl@VzB~@VLh@VlBfAt@h@vFxEdAx@l@\\`@RRH^Nf@NbATj@HfAHvED^?jC@n@?`@?`JD\\@N?rDDrAJd@Fj@Jp@RvAn@dA^lClAJB`@P|B|@fAj@nAh@tAl@vCrAdCtAtA`Av@v@^`@jAxANNRXXXj@b@j@t@bAnAhBhC\\r@Xr@^dAJV\\xATrAN|AFh@DbA@l@?v@GnCKnBMzEQbEI`CAVEtAGvAIbCUvD]bFOdB]~CEb@e@jEUzAG^Kd@_@jBMb@Wp@iGtNmA`Dg@xAa@pAs@rCO`A_@bBKj@CNAHERGd@Gd@q@zEe@dGMjDI~BClAApAClDGxFKfDQlCOvBc@|Da@hDSpA_@zBe@|C_@pCId@]xBq@zEIj@Oj@oAjG}AzFg@zAsAlDq@vAMVyAdDWh@{@nBKTSh@_@v@w@nBkCbGa@x@sBpD{ArBYd@oAnBi@v@[h@m@pAYl@IVg@hBUhAWlBMlBCv@?R?v@?V?JFjB@\\LpAb@lDJjAHlB@h@@hB?hC@nE?nD?xDArAAfKG~DQrFKnBM`CiApRUpGKdFC|E@zEFjCD|BNpEHhANxB`@`IXzEX|FPtD@`@ZjM@lA?pAKtDE`DM|COnFGtBCz@UdI{@tXG`DExAE~AGzEGlEEnGGrPEdGAzCE|IAtAAfEC`M?t@?r@Az@GnGChM?dA?TAdB?nC@vB@vA@n@F`EDlBNpEZdHPrC|@dMHbABf@HnAX|FP|FP~IBfJ?d@?jA?dDJpOFfL?`A@nC?tA@pCXj}@@z@DpL?dFOnTYbOWbIc@fO{@j[GlBE`BOhFG|BGbCu@~W]|KEhA?\\[pKKhCIvBEfBAtAChAAVErBCxAC|F?jA?~B?J@rA@hABzB\\bZJxKL|HTdUBdBDfEHnFHlDH|KDnE@\\J~GJjJ?`BDtDJpHBbBDlCZtILhCx@zMv@|I^tDbAtI`@pCVpBXxBdBnJZ`BzF`Yj@nCh@nCf@|Bf@fCp@`D`@rBx@zDxAnHdBbIv@|DTfAh@pC~@lFV`BL`AN|@^vBdAdJj@`Eb@`E\\pDr@rHbA|JFt@B^nAjMhBjRd@tEbB~PnAhMbAzHJr@VdBnApHn@dDhBzItHx^`FfVPx@v@`EV|A\\tBTfBb@pENhBFtAN|BPnFDvCPrHDbAPlC@LVtBN~@h@bC|@xC~@nCf@|AlCxHzHvTbAhDn@nCRhA`@rCVpCR~DdEpjA??PhD\\fFNnBXbD^xD~Dj^hHpo@dClTz@|GZ~BjFv`@dNtdApEz\\`Fn_@xAfLVrBbA`InAzJd@nER~BJpADb@Fr@H~@TbCdA~M^hDb@rDRtAL`ALt@p@fF^nC@Fn@rDfAbGFXh@rDT`B`@dDZhDFz@FbAThD\\jKHrCt@bTRfGfAt\\V~Eb@|EN|@Hj@DTf@vDXbB|@rEf@xBxFpV`A~DbBbHnB|GfBtF~@jCtMl]jLrZBFFP\\|@Zv@fD`JL\\Z~@h@dBlAnE`@hB`@nBpHhb@vDbT|@pEn@vClAdFrAbFlEjOr@bCpUdx@lChJt@nClAnEX|@Vx@fAzDHZNh@|@tCvExMFPdAjCnA|CrAxCvEzJb@|@\\r@vBnErBfEbEtIhBvDfL|U~KrU|KpUdIrPxIxQnDnHjX~j@`AvBt@jBBHx@|BbAlDPr@hChKfAhEfAnDf@vArAfDj@nAn@lAdBxCx@jA~@pAhAvApC`DlC~ChCbDNRbAvA`C`E~A`DnN`Z~@rBlA`DVp@bB`FzAfFrAlFd@xBb@xBbK|k@d@jC|@fEJd@t@|Cj@vBn@tBbBhFj@zAnA`DdYjq@|DnJ~IdTp@`BhA`Dz@pCjAlE`@fB^hBF^^rBXlBfApIHl@NjAnEz]BZDThEz\\VxB\\xETxELlFB|CAnGAj@?p@AhKC|JGjWIra@?rKIrMAl@@v@?t@AxD?x@D~B@hA?RDfBB\\NrFFhALpC@P@LPzCVdD`@fE^tDHhA@TB^JpANlCNrCDb@@PFz@JlA`@rFf@|GJjAX~DLbBtA`RTxC^`Ef@lFPdBhAfLV`DR~CFv@XzD^lFP~CNzDBlBBtF@^APEtCKvDGhAGjAC`@OfBQhB[~CUfBc@rCg@tCi@jCUfAwFhYgApF{DtRy@~DUhAaGdZgCfMoApGa@~Bg@dDWrBUhBg@fFQtB_@lGOjEG~BCzCKf[ClJApBEfRa@f`BCxDEnP?`DHrGFbCJ`CJ`CP`CP`CT~Bp@hGn@`Fb@tDV~BR|BVjDPbDBf@PvFBvAD`D?zBAhDClCGnBKjGOvHIfDMbEIzEO~GeAzf@[fMI~BMvBa@lFUtB{BfRe@pDOnAoDrY_@jDW~BOlBMnBS|EEnBCnBCnCC`]G|b@?|HAzQ?|HEtE@xH@|CCfJ?|]Czk@AfJElQa@lNSxFKxCGnAsBpf@cAdWe@jLs@pQKjB]zE]bD[hCu@vEeErT{Ony@oBdKwBzK_CvLeQf~@oDfRyBlMaArGg@bDeBvLsHfh@kC|OsBpO_BbM}BvO_@`DWpCUnDGxAEbAKzDCtC@nBAnBCjACzBArIEvJ?l@AfCExMYfs@GhOCdHA`DEbKA~A@n@GjOMlKElBU|EOlBc@vEUjBo@lEe@tCkClNuFbZ}Ine@UlAa@rBoCzNqQj`AgBnJoHl`@{@lFWnBUnBQpBOpBWfFQzFI|DKnE]dOAd@A\\Y|GQvDWrDInAeArLw@`JGh@{@vJGd@AhCAv@AnCBrBHnCLhCXxCp@~Fb@nEJzAFfBBlC?\\E~BOdDOnC_@fFg@dH]~FQ`GE~BC`C?~B??DbGF`DP~E~@bQJnBn@vLVnDTpB\\pBf@zBxBbIHV`Npe@xA~En@lBJv@l@rBj@rBt@`CJZf@fB`@pAf@dBjBpGj@`B\\|@`ArBb@t@lAfBDF~AlBzCfDDDRTrMrNxP~QjIdJlBvB`AlAnBlCz@tAj@`A|OrYFJR^lJbQdExH|BbEfAjBfAdBv@fAtDbFhUjYtBlC^d@~CzDz@hA~AbC`BtCp@tAv@`Bx@rBjDtIfFlMf@nAjCvGLXXt@|AxDbCdGtDjJZ~@d@xAj@bC`@bCRhBD^LvBDbA@pA@xB@pE?fZ?bH?pF?N?JCxIAtDEt@An@CnACn@E`@EZIZITMRa@d@SNQJQHMDU?E?uAG_@Cg@CUCm@EYAy@?}AAO@g@B{@Pq@VYP[T_@\\w@|@MPO\\]bAKd@Kf@MpAGbBWjGCVQfEKtBAZE|@WnFa@dJMnBYtHQ`DI`AUnBId@Eb@i@pCa@hBo@vBk@`B[x@_AvB{@tB{AzDcBhEO\\O^k@xAo@rAc@|@c@fAmCvGi@vAqC`Hw@pBmApCwBtFcEbKuBjFkDvIcE`KaAbCi@|AWn@_AzBeArCqA`DO^{BnF{@bCoAzDMXa@lAo@fCe@xBWnASdAKp@g@`Em@lFw@pI_@lD{@bJK~@a@nC_@pBCNIXAJGXW`Ac@zAu@xBq@bBIPUf@a@|@g@|@mArBwApBeBlB{@t@YTw@p@eAr@w@h@{@d@yAp@qAd@iCv@}GfBkIxBuD`AqGdBwA^_AVgCr@mAXoNtDUFiPhE}Cx@uA`@mAZk@LmL|CwA`@_AVyEnAaBj@y@\\yAt@eAp@}AlAwAlAw@z@uAbBm@|@yAlCkB|DIPGHMTKZ_EhIGNEFWj@_ArBaC`FeApBcAdBYb@k@~@yArBs@~@yBhCmCpCyAzAgChCILaAbAURk@d@{@h@sAn@kBx@cDvAuAl@y@f@w@p@gAhAm@t@e@v@[n@Qb@g@vAYdAWtAU~AGbAGzA?zAFfBLvAF`@Lt@l@bEFx@FVDf@FtATzC@lDBdK@pE?|EDnENhITxI?VpBry@N`GN~CRtBVvBRjAXxAvEfS^pB`@tCTpCB`@J~CBbB@nG@hBEvDD~JArA?d@?^AdEGvBKhD[hH[tGEv@i@dK[hGWzEYnEMdBSdBYbCg@fDY`B[|AgAzEm@~By@jCiBzFCJaBdF{EjOaAhDcA|D_@xAoAfGs@zDs@nE?@k@|Dk@~EWhCi@nH]~FUxGIxE?TCdD?bL?xG?|@?R?hI?hG?|F?b@?t@?|I?hGCzFC`G@dKFnFFnC?H?`A@xDBxHD`IJb\\D`J@rF@zDE~GC~AOhJI`FKvHCpEIpf@Gr_@GdX?lACbM?b@AzACfIGvG?fB@vD?nH?hG?X?ZAtD?fCC`DA`IEtTAhFAx^AjZAnUAhC?pC?vBAhAEhF?tL?dA@nUBhN?r@AzH?`EA`L?xDC|Y?lLG~fAA`\\AlPA`FCtq@?nNAbE?NArH?j@@lB?p@CdQAp@@hC?xQ?`@?pLAxGG|JA\\QxJKxHE`FGlEEdL@xC?r@@bGCjKAjA?x@?`AAlD@vB?xJAdT@zFAzC@jFE`X@~A@|@C`G?rA?vAAdB?zC?zI?vA?jPAhU?~FBb[Af_@?vI?x|@Hje@DlYBvIBjL@tE@xF?nB@vG?zLDhE@nK?j@@x@?p@?tABnJDdL@bK@bHBbJ?hA@rF?fBIxDMrCItAOxAOxASxAUpAi@vCe@pBc@dBi@nBsApF[|A]rBOvAKhAKfCAtA?rA@`AL~BL~ANzAfAxIpA~JjCnT|AlM^xDZfENlDLpo@?~@?rH?~MArC?~G?vB?h@AbD?jEAxCDdO@jC@tM@l[?jEAtIC|CEhAK`DKlBWrD_@|DQ|Ak@zDWzAYxA}@~Di@vBAFiAzDgAzDgK|]IXGPEPyEpPiC`J[dAo@lCIb@GZO`AiAhIM|@UfCUbDWtEMtE?z@?fA@LA|@AjCBrC@~@?Z@fBBbI?lJ?nE?jAFrYFpU@hB@`H@~BFh]@nA?fDJ|e@?rARvaAB`Q?H?xB@h@?nD@zG?fA?N?HA`UCrN?nAC|ICnMAfC?LApCA^AlEAvL?~AEpQCtF?BMtm@?`@ChJS|z@CrL?nAA|@?F?|@AjCG~VCvJCvJAlDDnI?tBBrQ?`HDdc@LdjA?~Y@hJ@tP?bE?`CBdW@`o@@dS?X@lAHrX@zE@~B?b@DlV@nJ@lJ?tC?|C?|G?hD@dZBzf@BjR?nE?|A?fCB~F@dDCnM?`SBbC?tE@|H?|JAfCBtA?zL?~ABlk@H|{ABhb@BhRDbILvIZjMfBln@p@vUJzFBrD?vFItFOvF[zFe@xG}AhPGp@kAvLKt@s@rHk@jFIv@E\\StBQnBm@vGe@|EgAbLIr@SzBo@vGmDp^c@jFYbEg@xIOhDMhDMlEMrHIvI?\\?lCDvINtIJjDLjDVdGXtEXlEXhDv@rInAhL~AlMF`@@DBPr@vFf@tDPhA@NRzAzA|LDZn@fFn@zE|@jH`ArH`A|Hp@hFb@lDd@jDv@lGf@jEn@|GVdDNvB^|GNnDTjIDzCD`HAtC?xL?hI?hC?|B?hI?fC?fD?~X?X@t@C`GAtH?tE@jG@pEA`FAfEC|BGrGIfEOdE_@lKiEfy@]zGYdFeBn\\ItA_Cbd@AXCXC^Ch@SzD_@|HGtAWnGOxFGpCMjJCbF?`A@nJDfGJ|LXrXf@dj@X|YV`WBzCAnFCbDEjDSjHWrGCXE~@MpBa@jHoBn]qAjU_@tGUvDUvFMtECxC?rH@~@LbJXnPRvNNvJ@h@`@lXXvQDjCDvADjCXzSFhB?XVxNPzLRjNJhHrBdqAn@lb@P~GNfGT~G\\|I`@|IvAdZtApYtAdZ`C|f@n@pMtAjZ\\nIDr@Dl@NdDRjEBf@Dz@Dz@h@nLx@hPVnFFhABb@TnFLrB\\zFj@tLJjBFdBRjFj@hLTxCP~A`@fDL~@TxATrAr@nDv@lDZjAVdA^nAN^T|@Z|@t@hBTn@vAbD|@fBTb@zApCtBdDnAdB`BtBvA`B`BbBpBhB|VzSjQzNtGpF`Ax@lLrJdCrB|E|DnAdArGvG`D|DrAbB^f@r@bAvAxBrAvBZl@f@|@|CbG~ChHrAfD|BfGbArCr@vB`CrHrAvEt@rCb@bB|@rDhAxELl@bBnIj@`Dv@hEPbATnAp@vDhA~GV~AHl@`AhH~ApNn@nFHr@d@fE\\tC|BbSnBjQLhAV~Bl@xFPrA@NHp@DZPtAdAhJXrBd@fCf@tBd@bB`AnCP^b@dAf@`AR^l@dALRbAvAhEdFn@x@~DfFt@|@tGjIHLrExFjExF^f@l@r@zObSX\\tCrDpAfBj@|@j@hA`@z@l@tAN\\xGrP~@~Bz@vB~AbEf@jAvAnD~CtHVl@p@`BjCfHnDvIzCxHjCpGtHbRdBtE`@bApC|GbAfC~AbEdA`Dh@jB^jBRvAHf@JfATlCH~AF|B?`G?~@?t@AxFAdY?j@GjLAnCG~AEjCExBa@dKOtCANKtBa@vJI|B_@tHE|@Cn@a@dIKxG?HKrM?dB@XDhJAxBGvKAtP?rI?dHEbTId_@ApD?bLAzQElLBpM?pDEnEIrMBfHD`D\\pJNbDj@zILfBpCz_@HbAvAzRp@jJtCh`@Df@Bf@h@|Gd@rGrAtPb@`Gj@~Hj@`IH`AtAhRXbEtBnYdEtj@p@nJJtAtB`Y|@|LhDde@rAzQfDpd@v@tK@RRnClArORfDLbDPxFJnEHfJF`M@xCCbo@?rDAv[A`Y?`FAvI?bMAjL?vBArH?xD@hA@r@@h@PnE@RHzARpCRbCLlAjArIh@lCr@fDf@nBt@jChAlD~@fChMf[`G~NnDlITl@hHbS|BdHdCxHvA|Er@~B\\jA`DtK`Kb_@xLrc@zIt[p@bCrBrHzQ~p@hRxp@`@tAb@tAtGxTFTvTlv@tC`Kd@dBVv@d@|At@jC~B`INj@hC`JlBzGhFfQbB|FrGzTdEvN|HhXrArEfBhGvSts@rAvEtE`Pz@bDd@vB\\fBXbB\\|BDTThBd@nEBd@@FLdBTnEFpBDzBBrH?z]?V@~K?vF?`I@vA?X?pU@vOA`G@nNAzK@j[@r\\?nP@fP@pLFjGLbF@XXlH^dGb@bGr@jHf@pErBxO`BdMzBxPPvA`@fCZdCx@dGf@vDBR@L~@fHLz@ZjC^vCJ`AbAvHTdBVtBxA~KZtCLnAj@vIJjCF`EBxBFdHHtIDbFBhCJ~QL~JZvYBfB?|AHlFJxNL~LDhIBvBDlC@z@JnCp@tJPpBT|B@JtBfMb@dBfAbERr@v@bCpDnMt@tCRv@Rt@\\fAtBlHzEpPrCzJj@nBb@dBZ`B`@bCJn@|@nGh@vETzBLbDLxDDbE@v]?jDBn~@?xSFjh@@hXB|@DtB?~I@tDFtG@dHDlF?dAFnVLbj@Tj{@BjI@rEHhNAnMBdIFlECzEF`BDdDC|DH`RAjD@dC?xCBbC@`DDbCBlC?hG?tB?`C?X?p@B`SBnCDfG?TCjSBnF?~@@hCDxPCrCB`K?tC?R@lK@\\@~H?fBBzKF|DJtCV~D\\dEZvC^lCBP@J@Dt@jEJb@`@pB\\tAn@hC~@vC`BtEx@rBzBvEdAnBp@lAZj@d@x@zB|DzB|DHPnPtYzMvUhM~T|LlTJN~LlTlAzB|@jBdBbEtAvDh@~AhA~D`@`B|@fEr@lEVfBJ`AFd@b@pELhBR`DHrCHtE@bK?p]@`P?|b@?jD?l@?jF@zP?xMBlz@HxMFpG^xTD~CJlJF~M@rE@zECjQBjL@`IArK?fC@`K?dI@nJBnIPhbA?|@Nhr@@fEFz`@BlKD|BLzEHlBJlB^jE~B`UhGzk@`@pDl@xFBVjAxK~BzThC~U`@`Et@lGVpBZnB\\nB^lB~@~Dp@bCj@jBt@|BjHpRvC~HfPfc@Rn@dVlo@nFvNbBnE~G|QvD`K`KfXHRhB~EhBvErBvFd@zAfBdFtFvNDLxAtDlClHxAxDv@jBz@~BfAxCdDrIhA~Ch@zAJZNh@Pj@Rt@r@~C^jBJn@XxBFXVpCFbAPfDDbB?NNpHZjN?P?RFfBJzERnILjGD~AHnD`@~RJhELfFFxCNhGt@x^h@nVb@`SPbHFtCDjCd@zSBdDB~@@V@`@DrA@r@@h@`@~PB|@BfE?zBItEUxFSvCSbCiBjQg@zE}BjUGh@c@dF_@zCCPwBnSGz@A@y@fIeAlKIfAUbCIhAGjAI|BGtBCzBCzB?nV?r_AAja@?z]?t\\?|@?jY?`M?v`A?nG?dE?b[?v[?|Z?xa@@rJAxBAlX?vRA~L?N?nJ?R?x@?~AAjC?xHAvR?jE?vLAzL?`M?bE?fAAn\\AdI?t@?r]CnN@n\\Cte@AbJAxn@?z@?bUCfYCzGA|HC~GCnJe@hhCMbk@CpVI~]EjXCvK?NCdEEjCOdIEvE]hNYdOKbEGdCMlGC`BAd@E~CA|B?|BB|BD|BH|BZvFxAxTB`@l@xJPdDJbDPjIDdD@dDAdDEjJQrUE|CQt[QtT?Jq@`eAA|F@|FHxPDzGBjBL|SFxJFxI\\fh@BlG?~UC`h@?\\?|B?b]?tI?xE?`U?lG?xD?tAApABhBAdIA~HAzP?xA?xP?n@Avi@?hjAAhaAA~S@dLBxBDvBLhDRxDZrDNzAn@xETxAjAlHfD`TtDrU`@jCZdCf@vE\\zEJnBNbFBhCCdTC|L?nAClHG`\\?xN@jBDbBRdEL`B^bER~An@`EZ|A\\|Ab@dBhDpLtIrYNf@lC~IrB~GT~@Tx@b@lB`@jBl@`Dh@jDZnCTrB\\rEJhBHlBFvBFdC@`D@pNAxN@lh@?xTDfEFvAPlDJvAZpCDXf@hDTpAXrAx@~C^jAdAxClApCh@fAfB~CfA`B`DtE`OnTvAbClA`C`@|@~@`CNb@LZ~@dDz@xDXpA^tBx@fGtBnNb@vC`@fC^bCp@fEn@bEr@vF\\`D\\|GHlCHpDH|W@pH@d@@jI@~B@jA@nGJhY@xD@hEL`HBb@NzCVfD^fEl@nEXhB\\jB^hBdApElAjEj@bBj@`Bn@`BfB~DlCjFTb@x@~Aj@fAP\\d@bAz@lBp@`Bn@bBl@bBpAlEd@dBb@hB|@pEZhBn@tEf@xERtCPtDHnBF~E@lCDpI@fF@~EBxCFfOB~H@vC@hA@zA?vABpIBbHBdODbGBfI@bKZh`AD`Nf@vfBHjQ?BD|K@xE@|CExHMbJWxKIzBGhB]fNcA|^GtBQfGUrKOvHEnD?v@Ovr@Uny@C`IAzE?rAAtBC~NAvHFlb@B|QBnF?bADxQ@fK?hB?~@@dEBdI?hD?PF`W@nL?`EH``@Fjc@@lDJdc@DtKPlUv@ny@@bAThYBzJ@nI?vI?ft@@rW@nWAjK?lDBxkA?dQ?lN?hB@`E?rFCjNGjNIzQOvSCfEAfC?dAI|QAzAGhKCxAEfG?lFCfHIn]G|i@ApJArFBtC?rAF`EH|DL|DbAbXDdCDvF?pFIpFOzDo@hNc@xJIlCIfDKzIApDAlDApJAjICtSDtSBxJTd}@BzJBtI@~C?jB@nAFnPD|J@vA?vB?fB?tA@pH@`C@tBFfV?^D|Q?p@FlS@p@@tJ@fCA`CI`Lo@bb@i@|\\WrOAPIlCM`Da@zHk@|Hu@xHe@bEwGth@wA~KoAvJiDrXgAxIo@`F_AvHiAbJo@fGi@~GShDWxEQbE_Bfj@k@xR}Aji@o@jUa@vMWpLGhGCvDAxD@lGF~NLr]D~LNf^@tCJbQ@\\@tHBzHDpN@pABlEFbO@xF?R@jAFrMH|RLx^DpLA~V?r@?t@C`W?lGAvQ?rAAbVApOAbFGpGa@pTCdB]hRIzHEhI?z`B?xB@~h@@fJ?jCA|L@||@?zB@`_@?hQ@~h@?fKCbEUtNEtDAh@Ar@CfDAxGAzEChJ?`SAdE?f@@dA?DBjBLjGRhLDtDBvH?~GC`W?dICf_@CpRAd^Cdk@Ct^G~jACr\\AlV?j@?vHBvDFtCHdCT|ETpERfDF|AH`BNvGBtBA~CCnCQjFO|D_@`KItDE~BCjEAt@@zE?r`@?X@fU@xV@vMCjGEhCQnEMdBOdBi@nEGb@CJi@~DE\\SvA_C~PaAbHu@tFKj@CTIn@SrA}AbLkOnhAmD~Vm@|Ei@xFOlBKlBInBEnBEpBAhCAh^?pG?dI?V?nU?\\@pA?zDA~LAzG?~C@`CAtG?~SAnl@@rQ?tDApa@?vdA?vH?hV?tA@|dA?zK?xr@ArQ@fIApD@vGAvB@~M?hC@xIDdD@n@HpEVbHXhH|@dUNjELbEHpEDpE@rG@xCD|{@Blf@?fC?`DFd~@BrSBr^?hF?tGAZEbHc@b`@IdIGzIAzI?dX?|^A~DEjWCjICrMCrHAtBErNAdHCfIAjBE~J?~CEvLAlDAxFQ|m@?pA?lAE|TG~OIjZCjI?Z?`IDfJF~DJrEnCjhAXtLT`JBr@FtB?DT`L\\nL@|A?d@@bCCzBCnACd@MjBSjBWhBe@hCUbA[fAiF~Pq@zBiD`LeCjIiChJ{CpLaAxDwHfZ_BpGoQxr@eA~DsDzN{@fD{FbUELkFxSm@rCc@zB]nBq@|EMjAEd@a@`FMrBKrBGxBGpCAtB?zPE`o@?t@Alb@?~IE~P@tLA`F?~L?vEAzAYnWC`CWfUK`IKbFAj@kBrv@mAzg@gAnc@EfBKbE[fOC`C?~FHbGz@r]^|OLlF@NFtBP|ID~GArDKv[EfN?vBBvBJpDNpD|AjWB^`AbPHnADbAJhCFfCBhCBrPBh^?jC?dCAnBBtFBnJ?zG@nG?pB@zA@tF@jC?fEFrg@Dv^BhP?|C@lKCzDCbAGnBIlBSxC[nD]~CKx@s@vE]jB[xAm@lCm@~BGTIRENc@nAkInVaB|EwEvMuCnIm@jBeDtJgCjHmApDQd@_EpLyAdEm@dBGTIRwKp[qGdRuGnRi@xAqAxDeJ`Xo@jBcCdHcAvCUl@W|@e@nAu@zBg@vAmAhDq@lBcAxCQd@oF|Ou@vBOd@mAnDoDjKyCzIoBfG{@pCuA`FaAxDyAxFcIv[iD~M{B|IyBvImF~S_ApDaBtGm@bCsBfI_@vA_@|Ag@lBKb@K^]vAm@zBCJwBnIYdAyA`GoA`Fc@fBw@vCy@dDa@bBU`AQp@}AhGmE`QsQts@aAxD_BpGk@dCiArFa@|Bi@dDo@vE[`CU~Bi@bG?@MtBOpCMbCIbCMlGAhF?`@?bUBnp@Bj_@Bxv@@nf@EpGGbCSnEKbBO~A]pDUdBk@xDObAEP{B|LqAhHs@fEQ~@Kb@}BzLkAvGsUnpAKf@w@hEGXa@|BcZv`BqEtV_@pBqClO_@vB{EvWiJ|g@qLxo@WtAsIpe@{Pn_AoHfa@{AfIaGn\\ETo@|Dw@dGm@pGSfCa@rGKjCIjCGlCEvCAhDD~MN`V@nCHzNPxYHzNDbO?xHEjLKpJC`C?f@GlFG`CCjBAfBKhK?H?PMfIItHAbCChBAXGvEM~KK~JAnHAjS?tC?nFAbU?zOA~YA|^C|A?l@AfAGfCO`DK~AATWtCe@lEo@hEw@hEsAbGkB~HyFpVqDnOsI~^qGrX?Bc@fB}CvM_DpNy@|DmAdGyInd@SdAcXfvAUfAGXa@vBo@dD_D|OyC`P[dBuCrNG\\Id@cCtMgHb_@yDbSs@tDk@xCqOjx@UnAkLfm@qFjYOx@c@jCy@~Fq@`GMzAEf@S`C[tFOvCQvGyA`dAEpBErDIlFe@xZy@fk@Ah@ErAWbGc@`Gm@fGa@|CqF~^yAzJuBvN_@hCQhAa@rCiAlHYrByB`OWhBqBzM_@jCqEvZoC~QqR~qAo@dEkJbo@_AhGWdBU~AcEzXsAxIYlB}@nG_ElX]zBqA`JcA`H}@xG}@pHc@jEMdAy@xI}Cr[WnCU~B_C`VcDr\\{@`Jy@jIgAbL}Dda@aGjn@kDd^{BlUKbAmKjgA}Cv[]nDk@pF_CrRUnBaBfNS|Ay@~G{@~GaA|Hk@|ES|AsAzKe@rDc@rDkEb^Gb@g@bEWtB}@jHOnAUhBAHcBtMqAjL]lCOlAGb@EVGl@kAlJGh@aEn\\yB|QcEz\\q@tFqIlr@}Jry@g@~Do@`GQjBMdBM~BErAARGdBEpBApBAzFBrdA?vC@vN?`J?hP@rEBnz@?pDBt`ABpiAGbKc@p^S`RGnEKbJEpEQpOE|F@jDDjDFjDXdNb@xRPrK@fB?l@BbDC`N?lBC|PAxLAjDKvnAA~OEpl@Gnp@Ehi@Ct]Exc@?DA`LAzMEth@C`[Ctd@EnI{@no@ElDEbF?\\AzD?dA?vCE`KA|HCzHAfKAzGEbYExVErS?pB?|QNfhA@zY@RBbK?~@D~MFdb@BjWAlDE`COtEYlEOtBYhCUfBIn@q@fE]bB}@fEe@fBqAjE]bAOb@kKhYeU`n@_Qfe@qJpWeZzx@wTdm@EL{FtOsFdOqE~LmH`Sud@foAwC`IyAzDaAfCc@jAEHABIXqCxH[|@Sf@eGtPa@~@mCpHmBjF_EzKcZpx@}EzMWp@Un@eKzXwEnMyDfKuVpq@_CpGiDfJaExKwA|DwEnMsL~[qL~[uZ|y@_AfCIR{ErM_Sti@yErMiB~EuB|FuB|FwAlEe@`BcAbE_@bBw@jEo@nEc@~DAN_@xEIdBQhEEfCArB?vOB~RFns@@jVBrSB`P@|ZDv^?bD@tFBrS?nE@xL@hJ@`B?fBBda@HvfAHjaAB|T@lM?`HEbFIdEKrDQpEG|Ae@~HW~CY~CY|Cs@nGo@rFc@nDSrBM~@e@dEoDd[ShBy@`Hy@jH_D`Y_@bDWxBm@hF[dC}BhS}BjSgAnJa@jDIv@eDrYOtAmBlPaAxI_OnqAu@lGw@`Hq@bGkBdPiA`Kc@rDQzAiAzJ{@hIk@rGg@~GALQzDOhDOtFKrGChEOvu@Ohs@GhWAfIMlq@AvCG`_@EpXBdRRvv@L`k@HlZHhYLpf@D~P?vD?`QCrdA?zXC~r@ChtAA|i@@rW?nCA|BAnN?hR?zF?zF?\\?zHAvL?r@AreAAhr@At|AArj@?~SAjHAtGo@faBA|BUpm@a@heAGpOGbROta@G~RC~CCpCGzMAjN@lA?bL@bG?x@Dj[Dtk@?j@?r@Hlz@Hrt@?jAD~fA@hHBp`@AjFCbBMbDWlD_@jDg@hDq@bD[nA_@nA_@lAa@jAiArCqAjCk@bAk@`A_B~ByCfDkBhBg@d@eDpCaAx@qFvEWXcBxAyEdEeDtC{ApAyAnAwD`DKLGHmD|C_JzHmi@je@QN_EhDaNrLio@pj@c@^aLxJwObNsIpHeDjCaFpDiJnGgAt@sXbRmQvLsaAtp@yHfFqBtA_C`B}AjAsDbDWT_A|@yAzAcCnCe`@dd@uElF{IfKi@n@}@dAw@t@sJbLcDtDiE`FsA`BeAhA[b@iFdGa@d@qI|JYXkE`FGFmEnEoE~DqCzBaAx@mBtAmBpAcF~CmWjOyLfH{^fTcr@da@yQpKuBpAcFlDKHuB|Aof@v_@iCpB}QtNeEdDua@t[gJhH{m@ze@mRbOie@v^MJwLjJiF`EiEfD}J|Hkc@b]qGbFyAlAs@d@gF`E{EnDyC~B_GtEUPk@b@wAlAcGvEwBdBcAt@}VzRya@|[og@p`@aOjLcVdRkCpB_EhDe@b@yBvBaCrCkBdCORsBbDw@rAiBlDcBrDyAzDi@~AmAbEoGfViR~s@s@`C_@lAuAxD{ApDo@vAiBfDu@pAqBzC{@lAaCtCcChCoBhBqm@pi@gKfJoa@n^wFbF_@Zae@za@gO|Myf@jc@s_@|\\oAhAeAdAeCnC_AjA}@lA{@nAmBzCEHmBlDq@xAkAlCaAfC{AxEcAnDw@bDo@zC_@xBUxAq@xF]tDQvCKbBCXMvEE~DAfB?vd@@xE?XAxABxC?XClN?J?P@dNAlEAlB@zA@xAAhA?dD?hIAtH@ta@BdZ@fLBjo@C~ROtv@Mxl@I|^Mbr@ClGQp_ACzHCxDUlT?NS`TKbMSnTK`JEtCAzB?~AG`M@lO?bGAhB@xHBhU?Z@fQBzX?\\?^A|JAdG]jxACbIEdTG|WAtHC~QApHAlI@~@GdR@dJ?lBA|E@lCCtIEr\\AnMClb@A`NAfPCnZI|z@Ezp@CrTMtrBCzSAhN?lECxSAx_@@bh@?fJ@rH@za@?bX?pM@`HB~BBxBFrBX`F`@~ERnBXxBT`BZjBZjB`@hB`@hBb@dBf@fBvAnEnCnHdQ~d@bS`i@l@`BhFhNvQhf@vRfh@dHbRrP|c@JTpQxe@n@bBrCpH^bAlA`DjCbHtCfIhF~MdClG\\`A~BrGdAnC|HtSfArClElLzA|D`BpErAdE^pAj@vB|@hEZbBh@hD\\lC?@b@nERjCHfAPvEFjBDpFBdk@Brd@B`h@?vJBzm@BdUBpL?hPFfsA?RJ|oB?dQ@rDDr_@@pLLbl@?\\J`l@@hCJzh@DnVPrbAFl\\BxQ@fkAAdG?rC?bE?x@@xAAvPBzR?zJ?xF?pZBvh@?fGDhsB?vK?xTBppA@p^@jA@~p@?lX?fA?h@Bjy@B|u@?tBBziA?xBBtd@@hf@?`]ElISxRg@fg@QtTCtI@jL@tR?fD?xT?fA?V@p@?Z?pS?d@?nD?lFDf_@Bbn@@pJBzI?PBjBFnBXbG|@bOhBxZVrERhCBb@Dh@HpAz@pO?NZdEJlBLtCDdC@z@@hA?f@?lA?P?j@AnCKpDQlEo@vPUvGuBzk@a@`LKtDG|CE~CCjJ@zXBhr@?dLKbq@AtDC~OCfH]phBEpUErWHl`ABvNBtG?lJ?hG?`BAjF@t@?pA?T?fA@t@BtJ?d@?`A@lL@zI@rK@vK@vRDtc@Ftz@@tS?p[AvK?rN?zJ?zEBdDFdEVjJBdADbA@h@PlFFfCXpJ@bAR`H@L\\~HHjBHnBb@fJFfBHhE@dBCzAClA?`@WbGa@~JI~BE|BAhGBzH@pECfFAbAQ|DKlAuAdNc@fEOlBQzCEhC?dA@dANfDPfCbBzSX`ELnBDzABvA@`DAvAAlAElBKxBSjEM|CGhCEhCAjCApM?vS?hB@rk@?bB?zc@@da@@te@?dA?jX?dhA?tHAtL?jIAl]?fDCr~@AlcAAr[AxTAvm@ChFQpSEzCGlE?\\K`IIxFInHQ~NKnFSzQEpC_@~[EbCEnEAtGF~K@v@Xz`@B|EDbFDbEDhFt@x`AJbIDbFHpDLjE\\hHdBt[xCbk@|Bbc@jCnf@vCdk@|Drt@lAhU~Czl@bDtm@lAnU`AxQt@lMVrDVhDx@dItBrRtBfS\\nDLxBJnBN`FBbC@`BA~N?`@BjDDlDL`GFrA`@rJjJbfB`A`RnE~y@dBz[jBj]`B|ZjBl]tG~mAdIh{ArAnVh@hJNjBPnBRhBJ|@p@rEXfB~@jE\\|Af@hBHXZfAf@~AtAzD|AtDdBnD|@`BxAbCd@v@|AdCvEvHd@v@z@rAJPVb@|AfCh@x@`A|A`@p@pApB`BjCxDlGvJxOtA~B`DlFt@pAx@`B?@Vh@fA`CzAxDh@|A~@~Cr@dC`@bB|@jEZhBb@vC\\pCNtA`@~EJlBHpBFrCDpB@pD@|ADpHHzV?tFFrM?tA?vA@dNAvECzLGbt@AjHAhZA~GE|^?rLArLIbmAEjq@CpYC~_@AjZAb\\AzFB|IBhO?bVF~p@?|GRj_CFro@Hnv@Bd`@BlZBpP@zE@zAAxBDxX@lKA`F@`E?lD@tEBfK?~A@tKBtDDhDHhE@b@HbB\\lITbEdAxOPdDXfIJdDD~DBnH?bDGhIIbDYhIGvAg@xKyA|\\u@|PKrC_A|S]xIIjDGlDClD?pD?lQ?hF@dLAvT@rm@?lo@@rD@~eAAxMB~g@?zCDlbBAn\\@lG?`N@tc@BptA?pRB`gA@tl@?fGBdT?jN?`O?pGDhU?v\\@|A?dG?tC@vG?rAA~YBpu@?rPBrKDjDFnDDhBjA~e@~Abo@PxJBfE@dDApOAjIErr@Cne@AhHAjOAhO?dD?`HCxn@CnJ?lWCjOAd[ApO?lKApFIja@Ops@AxLCdMEjOCvUEvX?jBC`I?jB?jACbTElL?nC?fEC|C?jE?z@CrS?zAIdd@AxSIjc@UhgAElQInc@AbIU`dASfcAKzg@?nE@jCXd^f@hn@D`Fh@no@lAxwADvF?vIAxZ@zPBnL?fD?vE?dE@nA@|OApI@nJ@nCDrFT~JNfDRtDJnBThDXjDZhD`AfJt@bHJdAdJd{@bKn`AxAlNhDp[dDxZl@vFD`@tFvi@fCnUxJv}@@NpFtg@tKjcAfDh[dEf`@tBvRtNhsA|Db_@PpBZvEHjBLxEBxE?lBEjCEhBOrDYdEg@hF]lCkGha@eAzGwLpv@yCtRwGnb@qErY_AdGwHnf@oFr]k@~D[dCk@bF]nDYbDg@jHo@rMW`F{A~YOnCElAs@pMi@`L_@tHu@xNSrECX]bGq@zMIbAC\\EdAMhC[vGEn@E|@_@hJKvDGrDCvDC~HBrF@lAGhq@@~Q@pPBdTHxl@DrOAl^AhUCluA?`I@hGFrLPzQx@~{@T|TBxE@jF@zF?L@nJFpLFxEp@ts@T~Vp@tp@H|IDdFRzQJjMzAn|A@lBnAloANxPJtIDnDJjMFnGfChhCVpXP|MHxDR~FNdDLfBLpBHxAFp@RrC`@rGV`DRhDPfDVvI@|@DjBDjDBtG?tAA|CCrEGrGIzIUhU?j@I~IErHA~F?lIHtL`@xa@hChhCdA`eAL|Kb@hd@LfMBvAZz[b@b`@b@zb@FxFJxFj@lV?JHlFR~Q@pAx@zu@d@nd@@hALtL?x@LzIPxIHvDLvFt@|[@p@JtEBfAj@fWNxFNxLCtIAfAC`AAd@QdKOhLCdF@|FPnQZtXt@hr@h@nh@RjQZxXL|KFpI\\d[r@|n@HdHV~UNlLT|UTjS?LPtRf@vc@JbEVzELhBPjBXjCTdBlA`JPpA`@rCNnAb@bEL`BNbCHpBJdDFxI?^Rh\\BhANzGRxEPbDJhAVpCd@lEv@`GlAjH|@dFN|@n@|DzH`e@ZjBjEpWpBnM^nCt@|G\\bD~AvRdCpZhCl[BRnDhc@p@pInCd\\f@|GRhDBt@JhBJxCTnHDvCDnH?zCAvDCxAAv@c@`WMbH]dTSjLSlL_@zTq@n_@g@nZEtB{CbiBOhJAXsAly@q@b`@QjLS~KGhFE|DAvB@rBDpBPbFJnBP~BLlAT`Cl@zEXjB\\jB^hB`@hBnAvE~B~Hj@tBn@tC\\xAr@tDHf@p@xEz@hIV|BJ`AlA|Kl@bG~@jJD^lBfS^nDj@bFRbBvBbTHt@TrCFnADjA@pA?bCEbBEhAStCO|AQjAYdBg@zBe@hBSr@Wv@Qf@aA~Bs@rAS`@q@xAeApBkBlDoCjFKNINOXYf@uFnKg@`AiBhD}@fBgBdDkCbFuG`MeBhDGJ{AxC{@jByAvDq@nBu@dCy@lDWnA_@rBEXUvAYzBE\\a@jEKdBIfBGfBEfB?JAvE?tB?\\?lD?fC@dG@lP@hD?tH@zP@zN@t@AfHDjK@rDBhT?bAAxH@lD?`A@nF@fI@rWBdVFlo@AjACrBAdAMpDIhBMfB_@pEYjCGj@eB~LaOtfAqD~W_AzGoLf{@kA~HoAxHy@pEoCnNiApFkDpOUfA{BzJ_@|AmJnb@wAtFi@fBkAhDM`@o@bBs@bB}@pBgDdHwD`Is@xAyA~CuCbGmFdL{@dB}B`FWf@sDtHoBdEaKjT{HbPaP`]}E|JsAdCcDpFkDhFoD`FwDvE_BfB}BdCSRaA`AuDjD}AtAi@b@oAbAeClBoDdCqErC}FbDs@`@cHxDoAn@cDfBoDtBmE`Cm@ZyTxLgH|DcJ~Ekb@nUUL}JrFiFrCqJnF_CxAoEvCqEhDeBxAk@d@_DtCaB~AkBpBcDnDkBxByAlBqD~EuArBsAtBqAvB_DrFkA|BkA~BgA`CgAbCmWxm@qDhIyBjF}AxDUf@kAjC{BpFqHdQs@|AmClF_CxDaAvAm@x@_AlAgCrCgAhAoAhAqAhAyC~BuCtBmD~BmC`BgCrAyCzAaElB{]rOyD`BqRrI}@^qHbD_Bn@_Bl@cEtAgEnA_GtAaDn@i@J{eArQwCh@kBb@qA^sA`@cDlAqAj@e@T{@b@qkAdp@kBdAmBfAeGhDuErCiBlAeBpAmEhDeErDaEzDeBfBcC~BwCtCmDnDoDjDuCtCoKnK}BxBaLzKmX`XsEtEqFjFoAfAqAdAsA`AsA|@oDpB{@b@yErBgZ~MYLaL`Fw\\fOqM|Fu@ZyLpFePlHcFvBsK|EiHbDq@ZwK~E{B`A_IjDaAd@}BdAqRtI{LpFyDbByFhCaDzAcCpAsBjAoErCeBjAgE~CiBzA{G~F{PjOmMbL_@\\cJbI{T~RqCdCkBhBiBhBeBjBmFbGeF`Gk@n@aH`IoInJaA~@aA~@eAz@gAv@oAz@{A~@_CxAqD~Bw@f@ySxMuChBsBnAqInFeAr@yBpAi@\\oGbEoMhIoBnA{CpByCrBcHdFwEbD{CpByWpPeUzNoN~IyA~@aM|HwEpCkO~IyNtI{M|HcCvA}M`Ica@~UoBhAi@ZsGxDa~@hi@{D~BgYrP}A~@uAx@aOxIq@^mI`FmC~A_CtAmC|AoI`FqhAnp@qLbHcFvC}MbI}BpAwAr@sAj@uAh@g@Py@XUFs@T{A^{Bf@ufAdUqHbBiBf@s@TgBp@w@Zw@\\kCpAmAj@cFzC_FzCq@`@wD|BgDpBCBu@b@sDzBy@f@{BrAc@ViP|J_Aj@cKfGaHdEcL~GsKrGyA~@oA|@oAbAkAbAmAfAeBdBeChC{MhN}TvUyF~FcInIED}DdEcJlJu@x@mPzPo{@l}@EFeFlFcNpN{LhMuBxBaCpCyBxCuB`DqBrDcFzJ{CfGgUdd@qCrFa@z@iDzGqUxd@yArCuHfOeGvL}IdQ}AzCOZ{@`BuJxRe@`AcBjDu@~AcBbEm@dBiB|Fa@tAw@hCu@zCaBpHeAvEWlA_@bBwJzc@Qt@uMbm@cDfOyHx]sM|l@wBvJc@bC_@|B[|BmC`TuHpm@kRl|AmBpOc@pDUhB_AzG]xBa@xBS~@Ov@g@tBi@rBcMzc@aOzh@wNbh@K`@yAhFc@xAq@|BeBlGmAvFeBfKo@~DeBnKo@nEoBbMO|@]tBIh@CPQbAW|AYfBUxAmArH{Fr^YbBo@zDKn@Mv@g@pCaBdJcFn[sCpQeLhs@gB`LqEhYId@wEpYcDvS{@lFkBnLe@xD[nDU~COtCOlFErF@pD@^HxDDz@HvB`@tGPrCJpDB`EA`CGxBS~D[nD}Gjr@_Dd\\gBlQeDl]a@rESbCUdEa@~ISnHMxGCbAIfEOtEg@bZ?Bu@d]EjCUdMEzD?vGD|HDlC`@jRF~B~@`c@^xQjCbmA^lQd@~T\\hPBlB?|BAxBCxBSpFI|AIdAeCbZkFjn@_@rEy@dJ_@pEsAbPsE|h@uBbUa@|Ea@bF]pFKnBIfCIhDE|C?r@C`F?f@?V?d@?Z?^?lB?tPApC?|E?hBAbN@vEAf@?nLAxO?bJ?hJ?bD?zKAvBA~I?`@?xIApRAna@AhU?`[?zBAbEGnTBj\\Ap[?j@?b@Ajb@A~R?l@AlD@zGAvg@CxXAzs@?bAAf_@AzDKnVW`c@KbME`IEnG?t@ChD?`AMzOKvPClEUla@MdQYfg@?h@o@ddAGzKMv]?rBC~CEzNA|Aa@jvAAp@?lAA^EdPIxWOxg@EpL?tAIrR?XAhDChKAhKCdTAvG?|@?tC?hCC`HC`D@jD?pAO`r@@`BLfFTfFLhB`@nEd@|Dd@xCL~@nBlKDTHb@Nv@ZfBf@nDXvCJ|ABz@DvA?nCAlAClAGtAi@pJkCfc@cB`Yu@|LO`CYzDKpBGbAYnFKjCIbDEdCAlDBnE@Z^`\\BfADfGBfG?fL?xG?~IBhS?Z?zAAnBEtLA~WApH?tDA`J?hA?bEAvB?`@?rIFvUAp@?rFAhH?j@AtSAbQ@fE?zO?tB?n@?pA?r@?bDAhV?b@?|HAvD?z@@jE?|@AdE?~A?`J@vICj@AbAAvFCz@SlDS|B{@jIwAfMK~@StA[bBg@fBWx@c@~@Wn@a@|@Yh@eDzGiBpDMTQ`@yJzRwC`GyArCuAjCgEpIqNjYaDpG}@hBa@x@mAfCq@dB_@rAkAtE}@nDuJv`@gF~S{@hDkAxEQx@Sv@WdA[nAo@jC}DbPs@nCI`@uCpLc@lBiBrHYhA_CpJOn@aCrJaCrJwAxFcAlEc@bBiCrKYhACHgEdQOl@iCvKoD~N_CrJoAhFa@`B[tAqAtGq@tDc@nCCL_@bC_AnHY`C_@vDQhBUpCQxB]|EAFEh@Ch@IxBSzEAn@g@lMmAtZQjFIlB]|I[|HYrHOxDWrGClADd@@d@GjBOpDEh@WbGCl@]bJUdG{At^a@bK_@rIKdEIvBk@tKC\\UvHq@|QEbAMnCMvCq@bPm@vOKrCc@xKaApWAVA\\Cf@AJ_Bla@u@lRKfCM~CAj@gBde@AXATATCl@]lIk@zLUvHqAp]c@tMIfE?z@AL?f@CjACrFApEAT?\\?b@?|ABhM?R?^?b@?h@?lL?ne@?vB?pA?pCBz[AVOx@?lAAfDCtEE|AEfAA^W`EGn@c@dEo@~F_@rCCTH\\@JAHw@lHaAvIKxAOtBKzACrA?dDBfM?vICdHAdBGrDEjACpBAbACbAIjEAd@CjAOnFErEArAAfK@~@?|H?n@HnJ?lC@dA?t@?vC?X?z@?xB?N@nE?vD?z@?b@?~BAt@?dA?|AAbA?x@A~F?nB@r@@dA@~@H`E?NSjAFdCB`A@THnBFxADnD@V@XHjFBx@PxFJdCBh@BrABbBFfC@r@DhA@Z@V@`@D|ABhANtFFfCGb@CZA`@ArC?z@Af@?NCrCAdA?p@EhB[vKCzBA~AAxDBpG?XAvAAbAGvAQbAMj@mAzDGRKd@?BEZCRALAz@Bd@Db@@DDZBHJ^DJ^r@NTXZ\\VVL??f@NXDL?^AVC`@IvBq@dDgAt@Qx@Gv@?\\?^@tADf@H|AXpANxAZp@Ln@BfBBbBBd@D|A^x@VdChAvB`A~@z@p@j@RPn@t@dAxA|@xA`AlBP`@bAfCJ`@BPL`@Tr@|B`INf@BHDNTr@J`@Lb@BJ^nAn@rB`@bAh@pAx@vAZf@lA~AbAbAnBbB~DfDjEjDnB`B^\\\\XXXj@l@h@n@RXTV|@lARXhA`BzA|Bl@nA|@rAp@hAV^Z`@nApBl@bAPVZf@r@fATXjAlBh@x@|@xA~BfDbCtDHJTZPVBDzCpEfB`C^`@hBnBVTjBrAr@f@~@h@d@Rt@\\VJb@PfCx@nEzArBn@v@Tb@L\\JpAV`ANhADz@@n@Ab@EF?~@O`AUj@Oj@Wx@a@NIFEDE|CqCXWX_@HIDEDEZAJAJIJKNOTWZ[Xa@VWh@c@DEb@U\\KJC\\CF?bA?^?`@DJBR?l@?rABR@?a@@_A?O@S@gA?o@?k@?g@?]?]B{DBgA?O?Q?uABgD@yA?K@cB@eDBsCBqB?e@?I@G?o@@KBmCBoBBaBBkAB]@a@?K@s@@a@?aB?a@?qB?uF?mD?g@@cA?e@?oA?wB?a@?a@?K?W@WAw@@m@?e@?qA?M?gC?mA?i@?_@?}@@YA_@?sB?M?eA?wA?S?O?y@?O?_@?iB?aA@yA?uC?O@_BPINCPCB?l@@V?`@@",
+     "encodedPolylinePrecision": 5
+    }
+   ],
+   "sections": [
+    {
+     "startPointIndex": 0,
+     "endPointIndex": 13528,
+     "sectionType": "TRAVEL_MODE",
+     "travelMode": "truck"
+    },
+    {
+     "startPointIndex": 13528,
+     "endPointIndex": 13535,
+     "sectionType": "TRAVEL_MODE",
+     "travelMode": "other"
+    }
+   ],
+   "guidance": {
+    "instructions": [
+     {
+      "routeOffsetInMeters": 0,
+      "travelTimeInSeconds": 0,
+      "point": {
+       "latitude": 41.8781,
+       "longitude": -87.62978
+      },
+      "pointIndex": 0,
+      "instructionType": "LOCATION_DEPARTURE",
+      "street": "S Federal St",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "DEPART"
+     },
+     {
+      "routeOffsetInMeters": 267,
+      "travelTimeInSeconds": 92,
+      "point": {
+       "latitude": 41.8757,
+       "longitude": -87.6297
+      },
+      "pointIndex": 9,
+      "instructionType": "TURN",
+      "street": "W Ida B. Wells Dr",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": 90,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "TURN_RIGHT"
+     },
+     {
+      "routeOffsetInMeters": 1168,
+      "travelTimeInSeconds": 210,
+      "point": {
+       "latitude": 41.87564,
+       "longitude": -87.64054
+      },
+      "pointIndex": 30,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-290 W"
+      ],
+      "street": "Interstate Highway 290 W",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "junctionType": "BIFURCATION",
+      "turnAngleInDecimalDegrees": -45,
+      "possibleCombineWithNext": true,
+      "drivingSide": "RIGHT",
+      "maneuver": "KEEP_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 1309,
+      "travelTimeInSeconds": 219,
+      "point": {
+       "latitude": 41.87563,
+       "longitude": -87.64225
+      },
+      "pointIndex": 34,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-290 W"
+      ],
+      "street": "Interstate Highway 290 W",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "signpostText": "West Suburbs",
+      "junctionType": "BIFURCATION",
+      "turnAngleInDecimalDegrees": -45,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "KEEP_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 1619,
+      "travelTimeInSeconds": 240,
+      "point": {
+       "latitude": 41.87575,
+       "longitude": -87.64598
+      },
+      "pointIndex": 48,
+      "instructionType": "DIRECTION_INFO",
+      "roadNumbers": [
+       "I-290 W"
+      ],
+      "street": "Interstate Highway 290 W",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "signpostText": "Aurora",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "FOLLOW"
+     },
+     {
+      "routeOffsetInMeters": 23288,
+      "travelTimeInSeconds": 1605,
+      "point": {
+       "latitude": 41.8739,
+       "longitude": -87.90403
+      },
+      "pointIndex": 388,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-88 W"
+      ],
+      "exitNumber": "15A",
+      "street": "Interstate Highway 88 W",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "signpostText": "Aurora",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": -45,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "BEAR_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 26326,
+      "travelTimeInSeconds": 1721,
+      "point": {
+       "latitude": 41.85646,
+       "longitude": -87.93014
+      },
+      "pointIndex": 444,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-88 W"
+      ],
+      "street": "Interstate Highway 88 W",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": 0,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "STRAIGHT"
+     },
+     {
+      "routeOffsetInMeters": 28136,
+      "travelTimeInSeconds": 1783,
+      "point": {
+       "latitude": 41.84552,
+       "longitude": -87.94603
+      },
+      "pointIndex": 477,
+      "instructionType": "DIRECTION_INFO",
+      "roadNumbers": [
+       "I-88 W"
+      ],
+      "street": "Interstate Highway 88 W",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "signpostText": "Aurora",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "FOLLOW"
+     },
+     {
+      "routeOffsetInMeters": 59743,
+      "travelTimeInSeconds": 2867,
+      "point": {
+       "latitude": 41.79737,
+       "longitude": -88.30318
+      },
+      "pointIndex": 846,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-88 W"
+      ],
+      "street": "Interstate Highway 88 W",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "signpostText": "I-PASS",
+      "junctionType": "BIFURCATION",
+      "turnAngleInDecimalDegrees": -45,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "KEEP_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 60785,
+      "travelTimeInSeconds": 2903,
+      "point": {
+       "latitude": 41.79657,
+       "longitude": -88.31567
+      },
+      "pointIndex": 859,
+      "instructionType": "DIRECTION_INFO",
+      "roadNumbers": [
+       "I-88 W"
+      ],
+      "street": "Interstate Highway 88 W",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "FOLLOW"
+     },
+     {
+      "routeOffsetInMeters": 110741,
+      "travelTimeInSeconds": 4616,
+      "point": {
+       "latitude": 41.89991,
+       "longitude": -88.87011
+      },
+      "pointIndex": 1221,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-88 W"
+      ],
+      "street": "Interstate Highway 88 W",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": 0,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "STRAIGHT"
+     },
+     {
+      "routeOffsetInMeters": 111715,
+      "travelTimeInSeconds": 4649,
+      "point": {
+       "latitude": 41.89985,
+       "longitude": -88.88185
+      },
+      "pointIndex": 1227,
+      "instructionType": "DIRECTION_INFO",
+      "roadNumbers": [
+       "I-88 W"
+      ],
+      "street": "Interstate Highway 88 W",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "signpostText": "ELECTRONIC TOLL ONLY",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "FOLLOW"
+     },
+     {
+      "routeOffsetInMeters": 158768,
+      "travelTimeInSeconds": 6262,
+      "point": {
+       "latitude": 41.82349,
+       "longitude": -89.42261
+      },
+      "pointIndex": 1477,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-88 W"
+      ],
+      "street": "Interstate Highway 88 W",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "signpostText": "ELECTRONIC TOLL ONLY",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": 0,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "STRAIGHT"
+     },
+     {
+      "routeOffsetInMeters": 159666,
+      "travelTimeInSeconds": 6293,
+      "point": {
+       "latitude": 41.82306,
+       "longitude": -89.43341
+      },
+      "pointIndex": 1484,
+      "instructionType": "DIRECTION_INFO",
+      "roadNumbers": [
+       "I-88 W"
+      ],
+      "street": "Interstate Highway 88 W",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "signpostText": "Peoria",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "FOLLOW"
+     },
+     {
+      "routeOffsetInMeters": 249735,
+      "travelTimeInSeconds": 9381,
+      "point": {
+       "latitude": 41.53596,
+       "longitude": -90.34219
+      },
+      "pointIndex": 2165,
+      "instructionType": "TURN",
+      "exitNumber": "1A",
+      "street": "Chicago-Kansas City Expressway W",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "signpostText": "Peoria",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": 45,
+      "possibleCombineWithNext": true,
+      "drivingSide": "RIGHT",
+      "maneuver": "MOTORWAY_EXIT_RIGHT"
+     },
+     {
+      "routeOffsetInMeters": 250428,
+      "travelTimeInSeconds": 9420,
+      "point": {
+       "latitude": 41.53531,
+       "longitude": -90.34176
+      },
+      "pointIndex": 2213,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-80 E"
+      ],
+      "street": "Interstate Highway 80 E",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": 0,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "STRAIGHT"
+     },
+     {
+      "routeOffsetInMeters": 250963,
+      "travelTimeInSeconds": 9438,
+      "point": {
+       "latitude": 41.5305,
+       "longitude": -90.34177
+      },
+      "pointIndex": 2219,
+      "instructionType": "DIRECTION_INFO",
+      "roadNumbers": [
+       "I-80 E"
+      ],
+      "street": "Interstate Highway 80 E",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "signpostText": "Chicago",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "FOLLOW"
+     },
+     {
+      "routeOffsetInMeters": 311548,
+      "travelTimeInSeconds": 11524,
+      "point": {
+       "latitude": 40.98759,
+       "longitude": -90.33646
+      },
+      "pointIndex": 2573,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "US-34 W"
+      ],
+      "exitNumber": "46A",
+      "street": "US Highway 34",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "signpostText": "Monmouth",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": 45,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "MOTORWAY_EXIT_RIGHT"
+     },
+     {
+      "routeOffsetInMeters": 312270,
+      "travelTimeInSeconds": 11561,
+      "point": {
+       "latitude": 40.98391,
+       "longitude": -90.34242
+      },
+      "pointIndex": 2600,
+      "instructionType": "DIRECTION_INFO",
+      "roadNumbers": [
+       "US-34 W"
+      ],
+      "street": "US Highway 34",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "signpostText": "Henderson St",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "FOLLOW"
+     },
+     {
+      "routeOffsetInMeters": 390995,
+      "travelTimeInSeconds": 14588,
+      "point": {
+       "latitude": 40.50487,
+       "longitude": -90.67462
+      },
+      "pointIndex": 3405,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "IL-336"
+      ],
+      "street": "State Highway 336",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": 90,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "TURN_RIGHT"
+     },
+     {
+      "routeOffsetInMeters": 391282,
+      "travelTimeInSeconds": 14608,
+      "point": {
+       "latitude": 40.50377,
+       "longitude": -90.67751
+      },
+      "pointIndex": 3413,
+      "instructionType": "DIRECTION_INFO",
+      "roadNumbers": [
+       "IL-336"
+      ],
+      "street": "State Highway 336",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "FOLLOW"
+     },
+     {
+      "routeOffsetInMeters": 436062,
+      "travelTimeInSeconds": 16234,
+      "point": {
+       "latitude": 40.41525,
+       "longitude": -91.10808
+      },
+      "pointIndex": 3797,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "IL-336"
+      ],
+      "street": "N State Highway 94",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "junctionType": "BIFURCATION",
+      "turnAngleInDecimalDegrees": -45,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "KEEP_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 436582,
+      "travelTimeInSeconds": 16252,
+      "point": {
+       "latitude": 40.41277,
+       "longitude": -91.11328
+      },
+      "pointIndex": 3802,
+      "instructionType": "DIRECTION_INFO",
+      "roadNumbers": [
+       "IL-336"
+      ],
+      "street": "N State Highway 94",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "signpostText": "Hannibal",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "FOLLOW"
+     },
+     {
+      "routeOffsetInMeters": 519187,
+      "travelTimeInSeconds": 19132,
+      "point": {
+       "latitude": 39.75846,
+       "longitude": -91.30271
+      },
+      "pointIndex": 4508,
+      "instructionType": "TURN",
+      "exitNumber": "0",
+      "street": "Chicago-Kansas City Expressway W",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "signpostText": "Hannibal",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": 45,
+      "possibleCombineWithNext": true,
+      "drivingSide": "RIGHT",
+      "maneuver": "MOTORWAY_EXIT_RIGHT"
+     },
+     {
+      "routeOffsetInMeters": 519989,
+      "travelTimeInSeconds": 19163,
+      "point": {
+       "latitude": 39.75191,
+       "longitude": -91.30042
+      },
+      "pointIndex": 4521,
+      "instructionType": "ROAD_CHANGE",
+      "roadNumbers": [
+       "I-72 W",
+       "US-36 W",
+       "IL-79 S"
+      ],
+      "street": "Illinois State Route 79 S",
+      "countryCode": "USA",
+      "stateCode": "IL",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "ENTER_FREEWAY"
+     },
+     {
+      "routeOffsetInMeters": 679486,
+      "travelTimeInSeconds": 24739,
+      "point": {
+       "latitude": 39.77147,
+       "longitude": -93.06781
+      },
+      "pointIndex": 5687,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "US-36 W",
+       "MO-5"
+      ],
+      "street": "Highway 36",
+      "countryCode": "USA",
+      "stateCode": "MO",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": 0,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "STRAIGHT"
+     },
+     {
+      "routeOffsetInMeters": 680021,
+      "travelTimeInSeconds": 24758,
+      "point": {
+       "latitude": 39.77196,
+       "longitude": -93.07402
+      },
+      "pointIndex": 5690,
+      "instructionType": "DIRECTION_INFO",
+      "roadNumbers": [
+       "US-36 W",
+       "MO-5"
+      ],
+      "street": "Highway 36",
+      "countryCode": "USA",
+      "stateCode": "MO",
+      "signpostText": "Kansas City",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "FOLLOW"
+     },
+     {
+      "routeOffsetInMeters": 781088,
+      "travelTimeInSeconds": 28309,
+      "point": {
+       "latitude": 39.75392,
+       "longitude": -94.22134
+      },
+      "pointIndex": 6281,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-35 S"
+      ],
+      "street": "Interstate Highway 35 S",
+      "countryCode": "USA",
+      "stateCode": "MO",
+      "signpostText": "Kansas City",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": -90,
+      "possibleCombineWithNext": true,
+      "drivingSide": "RIGHT",
+      "maneuver": "TURN_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 781516,
+      "travelTimeInSeconds": 28340,
+      "point": {
+       "latitude": 39.75019,
+       "longitude": -94.2202
+      },
+      "pointIndex": 6293,
+      "instructionType": "ROAD_CHANGE",
+      "roadNumbers": [
+       "I-35 S"
+      ],
+      "street": "Interstate Highway 35 S",
+      "countryCode": "USA",
+      "stateCode": "MO",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "ENTER_FREEWAY"
+     },
+     {
+      "routeOffsetInMeters": 781616,
+      "travelTimeInSeconds": 28343,
+      "point": {
+       "latitude": 39.74929,
+       "longitude": -94.22021
+      },
+      "pointIndex": 6293,
+      "instructionType": "DIRECTION_INFO",
+      "roadNumbers": [
+       "I-35 S"
+      ],
+      "street": "Interstate Highway 35 S",
+      "countryCode": "USA",
+      "stateCode": "MO",
+      "signpostText": "Kansas City",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "FOLLOW"
+     },
+     {
+      "routeOffsetInMeters": 862290,
+      "travelTimeInSeconds": 31144,
+      "point": {
+       "latitude": 39.10719,
+       "longitude": -94.5694
+      },
+      "pointIndex": 6929,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-35 S"
+      ],
+      "street": "Interstate Highway 35 S",
+      "countryCode": "USA",
+      "stateCode": "MO",
+      "signpostText": "Topeka",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": 45,
+      "possibleCombineWithNext": true,
+      "drivingSide": "RIGHT",
+      "maneuver": "MOTORWAY_EXIT_RIGHT"
+     },
+     {
+      "routeOffsetInMeters": 862651,
+      "travelTimeInSeconds": 31160,
+      "point": {
+       "latitude": 39.10661,
+       "longitude": -94.57337
+      },
+      "pointIndex": 6942,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "MO-9"
+      ],
+      "exitNumber": "2F",
+      "street": "Heart of America Brg",
+      "countryCode": "USA",
+      "stateCode": "MO",
+      "signpostText": "Oak St",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": 45,
+      "possibleCombineWithNext": true,
+      "drivingSide": "RIGHT",
+      "maneuver": "MOTORWAY_EXIT_RIGHT"
+     },
+     {
+      "routeOffsetInMeters": 862989,
+      "travelTimeInSeconds": 31177,
+      "point": {
+       "latitude": 39.10687,
+       "longitude": -94.57726
+      },
+      "pointIndex": 6951,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "MO-9"
+      ],
+      "street": "Heart of America Brg",
+      "countryCode": "USA",
+      "stateCode": "MO",
+      "signpostText": "Oak St",
+      "junctionType": "BIFURCATION",
+      "turnAngleInDecimalDegrees": 45,
+      "possibleCombineWithNext": true,
+      "drivingSide": "RIGHT",
+      "maneuver": "KEEP_RIGHT"
+     },
+     {
+      "routeOffsetInMeters": 863398,
+      "travelTimeInSeconds": 31210,
+      "point": {
+       "latitude": 39.10582,
+       "longitude": -94.57714
+      },
+      "pointIndex": 6985,
+      "instructionType": "TURN",
+      "street": "Oak St",
+      "countryCode": "USA",
+      "stateCode": "MO",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": 45,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "BEAR_RIGHT"
+     },
+     {
+      "routeOffsetInMeters": 864110,
+      "travelTimeInSeconds": 31323,
+      "point": {
+       "latitude": 39.0997,
+       "longitude": -94.57856
+      },
+      "pointIndex": 7008,
+      "instructionType": "LOCATION_WAYPOINT",
+      "street": "Oak St",
+      "countryCode": "USA",
+      "stateCode": "MO",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "WAYPOINT_RIGHT"
+     },
+     {
+      "routeOffsetInMeters": 864248,
+      "travelTimeInSeconds": 31346,
+      "point": {
+       "latitude": 39.09846,
+       "longitude": -94.57862
+      },
+      "pointIndex": 7012,
+      "instructionType": "TURN",
+      "street": "E 13th St",
+      "countryCode": "USA",
+      "stateCode": "MO",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": 90,
+      "possibleCombineWithNext": true,
+      "drivingSide": "RIGHT",
+      "maneuver": "TURN_RIGHT"
+     },
+     {
+      "routeOffsetInMeters": 864451,
+      "travelTimeInSeconds": 31385,
+      "point": {
+       "latitude": 39.09855,
+       "longitude": -94.58096
+      },
+      "pointIndex": 7016,
+      "instructionType": "TURN",
+      "street": "Grand Blvd",
+      "countryCode": "USA",
+      "stateCode": "MO",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": -90,
+      "possibleCombineWithNext": true,
+      "drivingSide": "RIGHT",
+      "maneuver": "TURN_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 864768,
+      "travelTimeInSeconds": 31457,
+      "point": {
+       "latitude": 39.09569,
+       "longitude": -94.58112
+      },
+      "pointIndex": 7031,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-670 E"
+      ],
+      "street": "Interstate Highway 670 E",
+      "countryCode": "USA",
+      "stateCode": "MO",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": -90,
+      "possibleCombineWithNext": true,
+      "drivingSide": "RIGHT",
+      "maneuver": "TURN_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 865288,
+      "travelTimeInSeconds": 31499,
+      "point": {
+       "latitude": 39.09622,
+       "longitude": -94.5752
+      },
+      "pointIndex": 7047,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "US-71 N"
+      ],
+      "exitNumber": "2N",
+      "street": "United States Highway 71 N",
+      "countryCode": "USA",
+      "stateCode": "MO",
+      "signpostText": "St Joseph",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": -45,
+      "possibleCombineWithNext": true,
+      "drivingSide": "RIGHT",
+      "maneuver": "MOTORWAY_EXIT_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 865868,
+      "travelTimeInSeconds": 31530,
+      "point": {
+       "latitude": 39.0997,
+       "longitude": -94.5722
+      },
+      "pointIndex": 7072,
+      "instructionType": "ROAD_CHANGE",
+      "roadNumbers": [
+       "US-71 N"
+      ],
+      "street": "United States Highway 71 N",
+      "countryCode": "USA",
+      "stateCode": "MO",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "ENTER_FREEWAY"
+     },
+     {
+      "routeOffsetInMeters": 866427,
+      "travelTimeInSeconds": 31566,
+      "point": {
+       "latitude": 39.10456,
+       "longitude": -94.57143
+      },
+      "pointIndex": 7091,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-70 W",
+       "US-40 W"
+      ],
+      "street": "Interstate Highway 70 W",
+      "countryCode": "USA",
+      "stateCode": "MO",
+      "signpostText": "Topeka",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": -45,
+      "possibleCombineWithNext": true,
+      "drivingSide": "RIGHT",
+      "maneuver": "MOTORWAY_EXIT_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 866897,
+      "travelTimeInSeconds": 31589,
+      "point": {
+       "latitude": 39.10664,
+       "longitude": -94.57477
+      },
+      "pointIndex": 7116,
+      "instructionType": "ROAD_CHANGE",
+      "roadNumbers": [
+       "I-35 S",
+       "I-70 W",
+       "US-24 W",
+       "US-40 W"
+      ],
+      "street": "Interstate Highway 70 W",
+      "countryCode": "USA",
+      "stateCode": "MO",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "ENTER_FREEWAY"
+     },
+     {
+      "routeOffsetInMeters": 868024,
+      "travelTimeInSeconds": 31640,
+      "point": {
+       "latitude": 39.10702,
+       "longitude": -94.58778
+      },
+      "pointIndex": 7141,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-70 W",
+       "US-24 W",
+       "US-40 W"
+      ],
+      "street": "Interstate Highway 70 W",
+      "countryCode": "USA",
+      "stateCode": "MO",
+      "junctionType": "BIFURCATION",
+      "turnAngleInDecimalDegrees": -45,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "KEEP_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 870606,
+      "travelTimeInSeconds": 31742,
+      "point": {
+       "latitude": 39.11355,
+       "longitude": -94.61512
+      },
+      "pointIndex": 7199,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-70 W",
+       "US-169 S",
+       "US-24 W",
+       "US-40 W"
+      ],
+      "street": "Interstate Highway 70 W",
+      "countryCode": "USA",
+      "stateCode": "KS",
+      "signpostText": "Topeka",
+      "junctionType": "BIFURCATION",
+      "turnAngleInDecimalDegrees": -45,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "KEEP_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 871006,
+      "travelTimeInSeconds": 31763,
+      "point": {
+       "latitude": 39.11225,
+       "longitude": -94.61842
+      },
+      "pointIndex": 7219,
+      "instructionType": "DIRECTION_INFO",
+      "roadNumbers": [
+       "I-70 W",
+       "US-169 S",
+       "US-24 W",
+       "US-40 W"
+      ],
+      "street": "Interstate Highway 70 W",
+      "countryCode": "USA",
+      "stateCode": "KS",
+      "signpostText": "7th St Trfwy",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "FOLLOW"
+     },
+     {
+      "routeOffsetInMeters": 876462,
+      "travelTimeInSeconds": 31963,
+      "point": {
+       "latitude": 39.09782,
+       "longitude": -94.66163
+      },
+      "pointIndex": 7330,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-70 W",
+       "US-24 W",
+       "US-40 W"
+      ],
+      "street": "Interstate Highway 70 W",
+      "countryCode": "USA",
+      "stateCode": "KS",
+      "junctionType": "BIFURCATION",
+      "turnAngleInDecimalDegrees": -45,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "KEEP_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 876997,
+      "travelTimeInSeconds": 31981,
+      "point": {
+       "latitude": 39.09938,
+       "longitude": -94.66747
+      },
+      "pointIndex": 7338,
+      "instructionType": "DIRECTION_INFO",
+      "roadNumbers": [
+       "I-70 W",
+       "US-24 W",
+       "US-40 W"
+      ],
+      "street": "Interstate Highway 70 W",
+      "countryCode": "USA",
+      "stateCode": "KS",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "FOLLOW"
+     },
+     {
+      "routeOffsetInMeters": 889126,
+      "travelTimeInSeconds": 32399,
+      "point": {
+       "latitude": 39.10618,
+       "longitude": -94.80468
+      },
+      "pointIndex": 7476,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-70 W",
+       "US-24 W",
+       "US-40 W"
+      ],
+      "street": "Interstate Highway 70 W",
+      "countryCode": "USA",
+      "stateCode": "KS",
+      "junctionType": "BIFURCATION",
+      "turnAngleInDecimalDegrees": -45,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "KEEP_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 889661,
+      "travelTimeInSeconds": 32417,
+      "point": {
+       "latitude": 39.10662,
+       "longitude": -94.81084
+      },
+      "pointIndex": 7482,
+      "instructionType": "DIRECTION_INFO",
+      "roadNumbers": [
+       "I-70 W",
+       "US-24 W",
+       "US-40 W"
+      ],
+      "street": "Interstate Highway 70 W",
+      "countryCode": "USA",
+      "stateCode": "KS",
+      "signpostText": "110th St",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "FOLLOW"
+     },
+     {
+      "routeOffsetInMeters": 906790,
+      "travelTimeInSeconds": 33005,
+      "point": {
+       "latitude": 39.07161,
+       "longitude": -95.00205
+      },
+      "pointIndex": 7618,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-70 W"
+      ],
+      "street": "Interstate Highway 70 W",
+      "countryCode": "USA",
+      "stateCode": "KS",
+      "signpostText": "KTAG",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": 0,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "STRAIGHT"
+     },
+     {
+      "routeOffsetInMeters": 907820,
+      "travelTimeInSeconds": 33040,
+      "point": {
+       "latitude": 39.0692,
+       "longitude": -95.01352
+      },
+      "pointIndex": 7632,
+      "instructionType": "DIRECTION_INFO",
+      "roadNumbers": [
+       "I-70 W"
+      ],
+      "street": "Interstate Highway 70 W",
+      "countryCode": "USA",
+      "stateCode": "KS",
+      "signpostText": "South Topeka",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "FOLLOW"
+     },
+     {
+      "routeOffsetInMeters": 960386,
+      "travelTimeInSeconds": 34842,
+      "point": {
+       "latitude": 39.03176,
+       "longitude": -95.5851
+      },
+      "pointIndex": 8024,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-470 W"
+      ],
+      "street": "Interstate Highway 470 W",
+      "countryCode": "USA",
+      "stateCode": "KS",
+      "signpostText": "South Topeka",
+      "junctionType": "BIFURCATION",
+      "turnAngleInDecimalDegrees": -45,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "KEEP_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 960921,
+      "travelTimeInSeconds": 34861,
+      "point": {
+       "latitude": 39.03121,
+       "longitude": -95.5912
+      },
+      "pointIndex": 8032,
+      "instructionType": "DIRECTION_INFO",
+      "roadNumbers": [
+       "I-470 W"
+      ],
+      "street": "Interstate Highway 470 W",
+      "countryCode": "USA",
+      "stateCode": "KS",
+      "signpostText": "Salina",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "FOLLOW"
+     },
+     {
+      "routeOffsetInMeters": 971111,
+      "travelTimeInSeconds": 35210,
+      "point": {
+       "latitude": 38.99171,
+       "longitude": -95.69041
+      },
+      "pointIndex": 8137,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-470 W"
+      ],
+      "exitNumber": "177",
+      "street": "Interstate Highway 470 W",
+      "countryCode": "USA",
+      "stateCode": "KS",
+      "signpostText": "Salina",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": 45,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "MOTORWAY_EXIT_RIGHT"
+     },
+     {
+      "routeOffsetInMeters": 971869,
+      "travelTimeInSeconds": 35247,
+      "point": {
+       "latitude": 38.99665,
+       "longitude": -95.69431
+      },
+      "pointIndex": 8173,
+      "instructionType": "DIRECTION_INFO",
+      "roadNumbers": [
+       "I-470 W"
+      ],
+      "street": "Interstate Highway 470 W",
+      "countryCode": "USA",
+      "stateCode": "KS",
+      "signpostText": "Salina",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "FOLLOW"
+     },
+     {
+      "routeOffsetInMeters": 981380,
+      "travelTimeInSeconds": 35575,
+      "point": {
+       "latitude": 39.04879,
+       "longitude": -95.77082
+      },
+      "pointIndex": 8315,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-70 W",
+       "US-40 W",
+       "KS-4 W"
+      ],
+      "street": "Kansas State Highway 4 W",
+      "countryCode": "USA",
+      "stateCode": "KS",
+      "signpostText": "Salina",
+      "junctionType": "BIFURCATION",
+      "turnAngleInDecimalDegrees": -45,
+      "possibleCombineWithNext": true,
+      "drivingSide": "RIGHT",
+      "maneuver": "KEEP_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 982665,
+      "travelTimeInSeconds": 35619,
+      "point": {
+       "latitude": 39.05352,
+       "longitude": -95.78188
+      },
+      "pointIndex": 8348,
+      "instructionType": "ROAD_CHANGE",
+      "roadNumbers": [
+       "I-70 W",
+       "US-40 W",
+       "KS-4 W"
+      ],
+      "street": "Kansas State Highway 4 W",
+      "countryCode": "USA",
+      "stateCode": "KS",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "ENTER_FREEWAY"
+     },
+     {
+      "routeOffsetInMeters": 982765,
+      "travelTimeInSeconds": 35623,
+      "point": {
+       "latitude": 39.05351,
+       "longitude": -95.78303
+      },
+      "pointIndex": 8349,
+      "instructionType": "DIRECTION_INFO",
+      "roadNumbers": [
+       "I-70 W",
+       "US-40 W",
+       "KS-4 W"
+      ],
+      "street": "Kansas State Highway 4 W",
+      "countryCode": "USA",
+      "stateCode": "KS",
+      "signpostText": "Manhattan",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "FOLLOW"
+     },
+     {
+      "routeOffsetInMeters": 1821109,
+      "travelTimeInSeconds": 64378,
+      "point": {
+       "latitude": 39.77116,
+       "longitude": -104.8117
+      },
+      "pointIndex": 13080,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-70 W",
+       "US-36 W"
+      ],
+      "street": "United States Highway 36 W",
+      "countryCode": "USA",
+      "stateCode": "CO",
+      "signpostText": "Denver",
+      "junctionType": "BIFURCATION",
+      "turnAngleInDecimalDegrees": -45,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "KEEP_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 1822513,
+      "travelTimeInSeconds": 64430,
+      "point": {
+       "latitude": 39.77254,
+       "longitude": -104.82799
+      },
+      "pointIndex": 13091,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-70 W"
+      ],
+      "street": "Interstate Highway 70 W",
+      "countryCode": "USA",
+      "stateCode": "CO",
+      "junctionType": "BIFURCATION",
+      "turnAngleInDecimalDegrees": -45,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "KEEP_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 1823018,
+      "travelTimeInSeconds": 64448,
+      "point": {
+       "latitude": 39.77298,
+       "longitude": -104.83384
+      },
+      "pointIndex": 13099,
+      "instructionType": "DIRECTION_INFO",
+      "roadNumbers": [
+       "I-70 W"
+      ],
+      "street": "Interstate Highway 70 W",
+      "countryCode": "USA",
+      "stateCode": "CO",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "FOLLOW"
+     },
+     {
+      "routeOffsetInMeters": 1831015,
+      "travelTimeInSeconds": 64743,
+      "point": {
+       "latitude": 39.77938,
+       "longitude": -104.92666
+      },
+      "pointIndex": 13172,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-70 W"
+      ],
+      "street": "Interstate Highway 70 W",
+      "countryCode": "USA",
+      "stateCode": "CO",
+      "junctionType": "BIFURCATION",
+      "turnAngleInDecimalDegrees": -45,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "KEEP_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 1834181,
+      "travelTimeInSeconds": 64861,
+      "point": {
+       "latitude": 39.78037,
+       "longitude": -104.96346
+      },
+      "pointIndex": 13227,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-70 W"
+      ],
+      "street": "Interstate Highway 70 W",
+      "countryCode": "USA",
+      "stateCode": "CO",
+      "junctionType": "BIFURCATION",
+      "turnAngleInDecimalDegrees": 45,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "KEEP_RIGHT"
+     },
+     {
+      "routeOffsetInMeters": 1835269,
+      "travelTimeInSeconds": 64901,
+      "point": {
+       "latitude": 39.7797,
+       "longitude": -104.9761
+      },
+      "pointIndex": 13253,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "US-85 S",
+       "US-6 W"
+      ],
+      "exitNumber": "274",
+      "street": "United States Highway 85 S",
+      "countryCode": "USA",
+      "stateCode": "CO",
+      "signpostText": "Fort Collins",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": 45,
+      "possibleCombineWithNext": true,
+      "drivingSide": "RIGHT",
+      "maneuver": "MOTORWAY_EXIT_RIGHT"
+     },
+     {
+      "routeOffsetInMeters": 1836052,
+      "travelTimeInSeconds": 64931,
+      "point": {
+       "latitude": 39.78001,
+       "longitude": -104.98522
+      },
+      "pointIndex": 13269,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-25 S",
+       "US-87 S",
+       "US-85 S",
+       "US-6 W"
+      ],
+      "street": "I-25",
+      "countryCode": "USA",
+      "stateCode": "CO",
+      "signpostText": "Colo Spgs",
+      "junctionType": "BIFURCATION",
+      "turnAngleInDecimalDegrees": -45,
+      "possibleCombineWithNext": true,
+      "drivingSide": "RIGHT",
+      "maneuver": "KEEP_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 1836338,
+      "travelTimeInSeconds": 64944,
+      "point": {
+       "latitude": 39.78072,
+       "longitude": -104.98836
+      },
+      "pointIndex": 13278,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "US-85 S",
+       "US-6 W"
+      ],
+      "street": "United States Highway 85 S",
+      "countryCode": "USA",
+      "stateCode": "CO",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": -45,
+      "possibleCombineWithNext": true,
+      "drivingSide": "RIGHT",
+      "maneuver": "MOTORWAY_EXIT_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 1837605,
+      "travelTimeInSeconds": 65000,
+      "point": {
+       "latitude": 39.77083,
+       "longitude": -104.99137
+      },
+      "pointIndex": 13323,
+      "instructionType": "ROAD_CHANGE",
+      "roadNumbers": [
+       "I-25 S",
+       "US-87 S",
+       "US-85 S",
+       "US-6 W"
+      ],
+      "street": "I-25",
+      "countryCode": "USA",
+      "stateCode": "CO",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "ENTER_FREEWAY"
+     },
+     {
+      "routeOffsetInMeters": 1841639,
+      "travelTimeInSeconds": 65149,
+      "point": {
+       "latitude": 39.74365,
+       "longitude": -105.01654
+      },
+      "pointIndex": 13426,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-70 Bus W",
+       "US-287 N",
+       "US-40 W"
+      ],
+      "exitNumber": "210A",
+      "street": "W Colfax Ave",
+      "countryCode": "USA",
+      "stateCode": "CO",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": 45,
+      "possibleCombineWithNext": true,
+      "drivingSide": "RIGHT",
+      "maneuver": "MOTORWAY_EXIT_RIGHT"
+     },
+     {
+      "routeOffsetInMeters": 1842026,
+      "travelTimeInSeconds": 65185,
+      "point": {
+       "latitude": 39.74045,
+       "longitude": -105.01543
+      },
+      "pointIndex": 13449,
+      "instructionType": "TURN",
+      "roadNumbers": [
+       "I-70 Bus E",
+       "US-287 S",
+       "US-40 E"
+      ],
+      "street": "W Colfax Ave",
+      "countryCode": "USA",
+      "stateCode": "CO",
+      "signpostText": "General",
+      "junctionType": "REGULAR",
+      "turnAngleInDecimalDegrees": -90,
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "TURN_LEFT"
+     },
+     {
+      "routeOffsetInMeters": 1844190,
+      "travelTimeInSeconds": 65436,
+      "point": {
+       "latitude": 39.74,
+       "longitude": -104.99034
+      },
+      "pointIndex": 13528,
+      "instructionType": "LOCATION_ARRIVAL",
+      "street": "N Bannock St",
+      "countryCode": "USA",
+      "stateCode": "CO",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "ARRIVE"
+     },
+     {
+      "routeOffsetInMeters": 1844280,
+      "travelTimeInSeconds": 65454,
+      "point": {
+       "latitude": 39.7392,
+       "longitude": -104.99027
+      },
+      "pointIndex": 13535,
+      "instructionType": "LOCATION_ARRIVAL",
+      "street": "N Bannock St",
+      "countryCode": "USA",
+      "stateCode": "CO",
+      "possibleCombineWithNext": false,
+      "drivingSide": "RIGHT",
+      "maneuver": "ARRIVE"
+     }
+    ],
+    "instructionGroups": [
+     {
+      "firstInstructionIndex": 0,
+      "lastInstructionIndex": 4,
+      "groupLengthInMeters": 23288
+     },
+     {
+      "firstInstructionIndex": 5,
+      "lastInstructionIndex": 13,
+      "groupLengthInMeters": 226447
+     },
+     {
+      "firstInstructionIndex": 14,
+      "lastInstructionIndex": 16,
+      "groupLengthInMeters": 61813
+     },
+     {
+      "firstInstructionIndex": 17,
+      "lastInstructionIndex": 18,
+      "groupLengthInMeters": 79447
+     },
+     {
+      "firstInstructionIndex": 19,
+      "lastInstructionIndex": 22,
+      "groupLengthInMeters": 128192
+     },
+     {
+      "firstInstructionIndex": 23,
+      "lastInstructionIndex": 26,
+      "groupLengthInMeters": 261901
+     },
+     {
+      "firstInstructionIndex": 27,
+      "lastInstructionIndex": 34,
+      "groupLengthInMeters": 83160
+     },
+     {
+      "firstInstructionIndex": 35,
+      "lastInstructionIndex": 54,
+      "groupLengthInMeters": 117132
+     },
+     {
+      "firstInstructionIndex": 55,
+      "lastInstructionIndex": 62,
+      "groupLengthInMeters": 853889
+     },
+     {
+      "firstInstructionIndex": 63,
+      "lastInstructionIndex": 70,
+      "groupLengthInMeters": 9011
+     }
+    ]
+   }
+  }
+ ]
+}
