@@ -1,0 +1,125 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.caption {
+  margin-bottom: var(--space-2);
+  text-align: left;
+  font-size: var(--text-4);
+  line-height: var(--line-4);
+  font-weight: var(--weight-bold);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-2) 0;
+  text-align: left;
+  vertical-align: top;
+  font-size: var(--text-4);
+  line-height: var(--line-4);
+}
+
+.table thead th {
+  padding-bottom: var(--space-1);
+  font-size: var(--text-5);
+  line-height: var(--line-5);
+  font-weight: var(--weight-bold);
+  color: var(--ink-2);
+  border-bottom: var(--line) solid var(--hairline);
+}
+
+.table .number {
+  text-align: right;
+}
+
+.route {
+  border-bottom: var(--line) solid var(--hairline);
+}
+
+.route[data-selected="true"] {
+  background: var(--plane);
+  box-shadow: inset var(--focus-ring) 0 0 var(--accent);
+}
+
+.routeCell {
+  width: var(--target);
+}
+
+.routeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target);
+  min-height: var(--target);
+  margin: calc(-1 * var(--space-2)) 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--text-3);
+  cursor: pointer;
+}
+
+.sub {
+  display: block;
+  font-size: var(--text-5);
+  line-height: var(--line-5);
+  color: var(--ink-2);
+}
+
+.table .barCell {
+  padding-top: var(--space-1);
+  padding-bottom: var(--space-3);
+}
+
+.bar {
+  display: flex;
+  gap: var(--line);
+  height: var(--space-2);
+  overflow: hidden;
+  border-radius: var(--line);
+}
+
+.barSegment {
+  flex-basis: 0;
+  min-width: var(--focus-ring);
+}
+
+.barSegment[data-level="low"] {
+  background: var(--risk-low);
+}
+.barSegment[data-level="moderate"] {
+  background: var(--risk-moderate);
+}
+.barSegment[data-level="high"] {
+  background: var(--risk-high);
+}
+.barSegment[data-level="severe"] {
+  background: var(--risk-severe);
+}
+.barSegment[data-level="no_travel"] {
+  background: var(--risk-no-travel);
+}
+
+.barSegment[data-level="unknown"] {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--risk-unknown) 0 var(--focus-ring),
+    transparent var(--focus-ring) calc(2 * var(--focus-ring))
+  );
+}
+
+/* High contrast themes drop background colours and shadows: the bar keeps its risk
+   colours (the row's text gives the miles), and the shown route gets an outline. */
+@media (forced-colors: active) {
+  .bar {
+    forced-color-adjust: none;
+    outline: var(--line) solid CanvasText;
+  }
+
+  .route[data-selected="true"] {
+    outline: var(--focus-ring) solid Highlight;
+    outline-offset: calc(-1 * var(--focus-ring));
+  }
+}

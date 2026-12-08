@@ -1,0 +1,39 @@
+.progress {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: var(--focus-ring) solid var(--accent);
+  background: var(--plane);
+}
+
+.error {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: var(--focus-ring) solid var(--ink);
+  background: var(--plane);
+  font-weight: var(--weight-bold);
+}
+
+.visuallyHidden {
+  composes: visuallyHidden from "../../../design/a11y.module.css";
+}
+
+.notices {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notice {
+  padding: var(--space-2) var(--space-3);
+  border-left: var(--focus-ring) solid var(--ink-2);
+  background: var(--plane);
+  font-size: var(--text-4);
+  line-height: var(--line-4);
+}
+
+.plan {
+  display: grid;
+  gap: var(--space-5);
+}

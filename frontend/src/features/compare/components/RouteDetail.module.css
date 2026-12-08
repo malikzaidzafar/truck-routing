@@ -1,0 +1,167 @@
+.detail {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-3);
+  line-height: var(--line-3);
+  font-weight: var(--weight-bold);
+}
+
+.stripBlock {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.strip {
+  position: relative;
+  height: var(--space-3);
+  overflow: hidden;
+  border-radius: var(--line);
+  background: var(--plane);
+}
+
+.run {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: var(--line);
+}
+
+.run[data-level="low"] {
+  background: var(--risk-low);
+}
+.run[data-level="moderate"] {
+  background: var(--risk-moderate);
+}
+.run[data-level="high"] {
+  background: var(--risk-high);
+}
+.run[data-level="severe"] {
+  background: var(--risk-severe);
+}
+.run[data-level="no_travel"] {
+  background: var(--risk-no-travel);
+}
+.run[data-level="unknown"] {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--risk-unknown) 0 var(--focus-ring),
+    transparent var(--focus-ring) calc(2 * var(--focus-ring))
+  );
+}
+
+/* A rest: a full-height post in ink, outlined so it reads on any risk colour. */
+.rest {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--focus-ring);
+  margin-left: calc(-1 * var(--line));
+  background: var(--ink);
+  box-shadow: 0 0 0 var(--line) var(--surface);
+}
+
+.stripEnds {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-5);
+  line-height: var(--line-5);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.runs,
+.stops {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-4);
+  line-height: var(--line-4);
+}
+
+.runs li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.plan {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: var(--focus-ring) solid var(--accent);
+  background: var(--plane);
+  font-size: var(--text-4);
+  line-height: var(--line-4);
+}
+
+.note {
+  margin: 0;
+  font-size: var(--text-4);
+  line-height: var(--line-4);
+  color: var(--ink-2);
+}
+
+.stop {
+  display: grid;
+  font-variant-numeric: tabular-nums;
+}
+
+.stopName {
+  font-weight: var(--weight-bold);
+}
+
+.details {
+  border-top: var(--line) solid var(--hairline);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--target);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-5);
+  line-height: var(--line-5);
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-1);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  color: var(--ink-2);
+  border-bottom: var(--line) solid var(--hairline);
+}
+
+.table .number {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* High contrast themes drop background colours. The strip keeps its risk colours, which
+   the list under it also names in text, and draws its edge and rests in system colours. */
+@media (forced-colors: active) {
+  .strip {
+    forced-color-adjust: none;
+    outline: var(--line) solid CanvasText;
+  }
+
+  .rest {
+    background: CanvasText;
+    box-shadow: 0 0 0 var(--line) Canvas;
+  }
+}
