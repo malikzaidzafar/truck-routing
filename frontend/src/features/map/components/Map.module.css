@@ -21,6 +21,14 @@
   font-weight: var(--weight-bold);
 }
 
+summary.legendTitle {
+  cursor: pointer;
+}
+
+.legend:not([open]) .legendTitle {
+  margin: 0;
+}
+
 .legendList {
   display: grid;
   gap: var(--space-1);
@@ -39,8 +47,16 @@
 
 @media (max-width: 47.99rem) {
   .legend {
-    top: var(--space-3);
-    bottom: auto;
+    /* Above the attribution, which runs along the bottom edge. */
+    bottom: calc(var(--space-6) + var(--space-3));
+    max-width: calc(100% - 2 * var(--space-3));
+  }
+
+  summary.legendTitle {
+    display: flex;
+    align-items: center;
+    min-height: var(--target);
+    margin: 0;
   }
 
   .legendList {
