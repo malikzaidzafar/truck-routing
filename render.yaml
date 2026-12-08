@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: truck-routing-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      # Optional: an Upstash Redis URL. Leave empty to use the in-memory cache.
+      - key: REDIS_URL
+        sync: false
+      # Truck routing. Render prompts for it when the Blueprint is created.
+      - key: TOMTOM_API_KEY
+        sync: false
