@@ -54,7 +54,38 @@ The brief is the spec. "Prioritize correctness and clarity over extra features."
 - No stubs, placeholders, `TODO`s, dead code or commented-out code.
 - No new dependency without a reason, and ask before adding one.
 
-Commands for running, testing and linting are added with the scaffold in Phase 2.
+## Commands
+
+Backend, from `backend/`:
+
+| Task | Command |
+|---|---|
+| Install | `uv sync` |
+| Run | `DJANGO_DEBUG=1 uv run python manage.py runserver` |
+| Test with coverage | `uv run pytest --cov` |
+| Lint and format | `uv run ruff check . && uv run ruff format .` |
+| Types | `uv run mypy` |
+| Layering contracts | `uv run lint-imports` |
+| Regenerate the OpenAPI schema | `DJANGO_DEBUG=1 uv run python manage.py spectacular --format openapi-json --validate --fail-on-warn --file openapi.json` |
+| Re-record provider fixtures | `uv run python scripts/record_fixtures.py` (TomTom needs `TOMTOM_API_KEY`) |
+| Re-record the scenario routes | `uv run python scripts/record_scenarios.py` (OSRM, network) |
+
+Frontend, from `frontend/`:
+
+| Task | Command |
+|---|---|
+| Install | `npm install` |
+| Run (proxies `/api` to `localhost:8000`) | `npm run dev` |
+| Test | `npm test` |
+| Lint, format, types | `npm run lint`, `npm run format`, `npm run typecheck` |
+| Regenerate API types (after the schema) | `npm run gen:api` |
+| Build | `npm run build` |
+| End-to-end, axe and visual tests (starts the API and a production build) | `npm run e2e` |
+| Re-record the visual tests' plan, then their screenshots | `RECORD_HAR=1 npx playwright test visual && npx playwright test visual --update-snapshots` |
+| Performance budgets, written to `perf-report.json` (quiet machine, GPU) | `npm run perf` |
+| Lighthouse CI (API running on 8000) | `npm run lighthouse` |
+
+After changing an endpoint, regenerate the schema and then the API types; CI fails if either is stale.
 
 ## Git
 
