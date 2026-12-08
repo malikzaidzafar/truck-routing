@@ -1,0 +1,14 @@
+# Full stack locally: http://localhost:8080 (web), API behind /api.
+services:
+  api:
+    build: ./backend
+    environment:
+      DJANGO_DEBUG: "1"
+      REDIS_URL: redis://redis:6379/0
+    depends_on: [redis]
+  web:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [api]
+  redis:
+    image: redis:7-alpine
