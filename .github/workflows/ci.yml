@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - run: uv sync --frozen
+      - name: Lint
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Types
+        run: uv run mypy
+      - name: OpenAPI schema is up to date
+        run: |
+          DJANGO_DEBUG=1 uv run python manage.py spectacular --format openapi-json --validate --fail-on-warn --file openapi.json
+          git diff --exit-code openapi.json
+      - name: Architecture rules
+        run: uv run lint-imports && uv run pytest -q tests/test_architecture.py
+      - name: Domain rules fully covered
+        run: uv run pytest -q tests/domain --cov=services.domain --cov-report=term-missing --cov-fail-under=100
+      - name: Tests with coverage gate
+        run: uv run pytest -q --cov --cov-report=term-missing
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Lint
+        run: npm run lint && npm run format:check
+      - name: Types
+        run: npm run typecheck
+      - name: Generated API types are up to date
+        run: npm run gen:api && git diff --exit-code src/api/schema.d.ts
+      - name: Tests
+        run: npm test
+      - name: Build
+        run: npm run build
+
+  e2e:
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: astral-sh/setup-uv@v10
+      - run: uv sync --frozen
+        working-directory: backend
+      - run: npm ci
+        working-directory: frontend
+      # Starts the API and a production build itself, and drives the runner's Chrome.
+      - name: End-to-end, accessibility and visual tests
+        run: npm run e2e
+        working-directory: frontend
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            frontend/playwright-report
+            frontend/test-results
+          retention-days: 7
+
+  docker:
+    needs: [backend, frontend, e2e]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t truck-routing-api ./backend
+      - run: docker build -t truck-routing-web ./frontend
