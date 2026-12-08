@@ -1,0 +1,72 @@
+.verdict {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* The last beat of the plan arriving: the verdict shows as the routes finish drawing in. */
+@media (prefers-reduced-motion: no-preference) {
+  .verdict {
+    animation: arrive 300ms var(--ease) 500ms backwards;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+.headline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  font-size: var(--text-1);
+  line-height: var(--line-1);
+  font-weight: var(--weight-heavy);
+}
+
+.detail {
+  margin: 0;
+}
+
+.whyTitle {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-4);
+  line-height: var(--line-4);
+  font-weight: var(--weight-bold);
+}
+
+.why {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: var(--space-5);
+  font-size: var(--text-4);
+  line-height: var(--line-4);
+}
+
+.source {
+  margin: 0;
+  font-size: var(--text-5);
+  line-height: var(--line-5);
+  color: var(--ink-2);
+}
+
+.later {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.laterButton {
+  min-height: var(--target);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
