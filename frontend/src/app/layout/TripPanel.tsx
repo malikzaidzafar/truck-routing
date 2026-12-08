@@ -1,11 +1,13 @@
 import type { RefObject } from "react";
 
 import { useHealth } from "../../api/hooks/useHealth";
+import { usePlan } from "../../api/hooks/usePlan";
 import { PlanSection } from "../../features/status/components/PlanSection";
 import { TripForm } from "../../features/trip-form/components/TripForm";
 import { useTripStore } from "../../state/tripStore";
 import { ThemeToggle } from "../ThemeToggle";
 import type { Snap } from "./sheet";
+import { SheetVerdict } from "./SheetVerdict";
 import styles from "./Shell.module.css";
 import type { Layout } from "./useLayout";
 import type { useSheet } from "./useSheet";
@@ -31,6 +33,8 @@ export function TripPanel(props: Props) {
   const { layout, snap, sheetRef, handleProps, drawerOpen, closeRef, onClose } = props;
   const health = useHealth();
   const editing = useTripStore((state) => state.editing);
+  const plan = usePlan();
+  const verdict = layout === "mobile" && !editing && !plan.isFetching ? plan.data : undefined;
   return (
     <section
       id="trip-panel"
@@ -51,9 +55,10 @@ export function TripPanel(props: Props) {
         </button>
       )}
       <header className={styles.panelHeader}>
-        <h1 id="trip-title" className={styles.title}>
+        <h1 id="trip-title" className={verdict ? styles.visuallyHidden : styles.title}>
           Weather-aware truck routing
         </h1>
+        {verdict && <SheetVerdict plan={verdict} />}
         <ThemeToggle />
         {layout === "tablet" && (
           <button ref={closeRef} type="button" className={styles.quietButton} onClick={onClose}>
