@@ -70,3 +70,27 @@
   font-weight: var(--weight-bold);
   cursor: pointer;
 }
+
+/* The answer as a highway guide sign: light on green when there is a route to take, light
+   on black when there isn't, with the sign's inset border. */
+.sign {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5);
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--on-accent);
+  outline: var(--line) solid var(--on-accent);
+  outline-offset: calc(-1 * var(--space-2));
+}
+
+.sign[data-tone="stop"] {
+  background: var(--ink);
+  color: var(--surface);
+  outline-color: var(--surface);
+}
+
+.sign .headline {
+  font-size: var(--text-1);
+  line-height: var(--line-1);
+}
