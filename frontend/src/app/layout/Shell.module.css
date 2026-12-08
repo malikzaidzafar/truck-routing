@@ -1,0 +1,200 @@
+/* Desktop: side panel, map, time dock under the map. Tablet: drawer. Phone: bottom sheet.
+   The breakpoints match useLayout.ts. */
+
+.shell {
+  display: grid;
+  height: 100dvh;
+  grid-template-columns: var(--panel-width) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) var(--dock-height);
+  grid-template-areas:
+    "panel map"
+    "panel dock";
+}
+
+.panel {
+  grid-area: panel;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--surface);
+  border-right: var(--line) solid var(--hairline);
+  z-index: var(--layer-panel);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  border-bottom: var(--line) solid var(--hairline);
+}
+
+.title {
+  flex: 1;
+  margin: 0;
+  font-size: var(--text-2);
+  line-height: var(--line-2);
+  font-weight: var(--weight-heavy);
+}
+
+.panelBody {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+.intro {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.status {
+  margin: 0;
+  font-size: var(--text-5);
+  line-height: var(--line-5);
+  color: var(--ink-2);
+}
+
+.map {
+  grid-area: map;
+  position: relative;
+  min-width: 0;
+  background: var(--plane);
+}
+
+.mapFailed {
+  max-width: 30rem;
+  margin: 0;
+  padding: var(--space-8) var(--space-5);
+  color: var(--ink-2);
+}
+
+.quietButton,
+.drawerToggle {
+  min-height: var(--target);
+  padding: 0 var(--space-3);
+  border: var(--line) solid var(--hairline);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-4);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+
+.quietButton[aria-pressed="true"] {
+  background: var(--plane);
+  border-color: var(--ink-2);
+}
+
+.drawerToggle {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  padding: 0 var(--space-4);
+}
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  border: 0;
+  background: var(--scrim);
+  z-index: var(--layer-scrim);
+}
+
+.handle {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--target);
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+/* The handle spans the sheet, whose overflow would clip an outside ring. */
+.handle:focus-visible {
+  outline-offset: calc(-1 * var(--focus-ring));
+}
+
+.grip {
+  width: var(--handle-width);
+  height: var(--handle-height);
+  border-radius: var(--handle-height);
+  background: var(--ink-2);
+}
+
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "map"
+      "dock";
+  }
+
+  .panel {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(var(--panel-width), 90vw);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform var(--duration) var(--ease),
+      visibility 0s linear var(--duration);
+  }
+
+  .panel[data-open="true"] {
+    transform: none;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) var(--dock-height) var(--sheet-peek);
+    grid-template-areas:
+      "map"
+      "dock"
+      ".";
+  }
+
+  .panel {
+    --sheet-visible: var(--sheet-peek);
+
+    position: fixed;
+    inset: auto 0 0;
+    /* The sheet's height is what shows, so its content scrolls within what's visible. */
+    height: var(--sheet-visible);
+    border-right: 0;
+    border-top: var(--line) solid var(--hairline);
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+    transition: height var(--duration) var(--ease);
+  }
+
+  .panel[data-snap="half"] {
+    --sheet-visible: 50dvh;
+  }
+
+  .panel[data-snap="full"] {
+    --sheet-visible: calc(100dvh - var(--sheet-gap));
+  }
+
+  .panel[data-dragging] {
+    transition: none;
+  }
+
+  .panelHeader {
+    padding-top: 0;
+  }
+}
+
+.visuallyHidden {
+  composes: visuallyHidden from "../../design/a11y.module.css";
+}
